@@ -1,4 +1,6 @@
 // The one save module. IndexedDB, a versioned schema and migrations.
+import { gardenSeedPacketId } from '../data';
+import { fromSpots } from '../game/decor';
 import { SCHEMA_VERSION } from '../game/newGame';
 import type { GameState } from '../game/types';
 
@@ -14,7 +16,24 @@ interface Envelope {
 
 /** migrations[n] upgrades a save from schema n to n + 1. */
 export const migrations: Record<number, (s: any) => any> = {
-  // 1: (s) => ({ ...s, newField: default, schemaVersion: 2 }),
+  // 1 → 2: decor is placed freely (slot → item maps become placed things at those spots, the spot id as
+  // the uid so veggie-bed plot ids still match), and the garden has two starter plots instead of three.
+  1: (s) => {
+    s.placed = { home: fromSpots('home', s.placed?.home), garden: fromSpots('garden', s.placed?.garden) };
+    const plots = s.garden?.plots ?? {};
+    const third = plots['plot-3'];
+    delete plots['plot-3'];
+    if (third) {
+      // A crop in the old third plot moves to a free plot, or goes back into its seed packet.
+      const free = ['plot-1', 'plot-2'].find((k) => plots[k] === null);
+      if (free) plots[free] = third;
+      else {
+        const k = gardenSeedPacketId(third.crop);
+        s.inventory.gardenSeeds[k] = (s.inventory.gardenSeeds[k] ?? 0) + 1;
+      }
+    }
+    return s;
+  },
 };
 
 export function migrate(env: { schemaVersion: number; state: any }): GameState {

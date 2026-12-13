@@ -16,7 +16,7 @@ Everything the build needs from the design, exported from the "Pocket Pip redesi
 | `data/places.json` | The 7 Map C places: host lines, daily tasks, sticker positions, games. |
 | `data/games.json` | The 18 mini-games: controls label, Energy cost, seed range, need effects, care stat, locks. |
 | `data/friends.json`, `data/stages.json`, `data/traits.json`, `data/garden-tasks.json`, `data/starter.json` | Hosts, growth stages, personality traits, the garden task pool and the starter kit. |
-| `data/slots.json` | Fixed decor slots for Home and the Garden, the planting plots, and where Pip stands in every scene. |
+| `data/slots.json` | Default spots for decor in Home and the Garden (players then place things freely), the zones things can be dragged in, the planting plots, and where Pip stands in every scene. |
 | `sprites/manifest.json` | Every sprite id, its file, viewBox, anchors and flags. Load sprites through this only. |
 | `sprites/…` | 301 SVG sprites (see below). |
 | `screens/*.png` | Each canvas screen at 2x, for layout reference. Their numbers (Lv 12, 2,480 seeds, Day 9) are sample values. |
@@ -48,5 +48,5 @@ To replace any of these, draw the SVG at the same viewBox, save it over the file
 - The canvas's Garden board has the newer campfire (C2b) and flowerpot Menu button. The campfire sprite here is the newer one.
 - The Home board's Menu button is the older yellow one; the newer flowerpot Menu button is only on the Garden board.
 - The Veggie bed drawing has carrots and cabbages built in; crops planted on it are drawn on top.
-- Slot positions, the three starter plots and the two Veggie-bed plots come from where things sit on the canvas mock-ups. Tune them in `slots.json`.
+- Default spots and the Veggie-bed plots come from where things sit on the canvas mock-ups; the game has two starter plots, on the left in front of the Pot House. Tune them in `slots.json`.
 - `sprites/coat-colour-maps.json` records the colour swaps used for the generated coats.

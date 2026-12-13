@@ -7,7 +7,7 @@ Choices the brief didn't cover, and places where the sources disagreed. Every nu
 - **Hatch taps.** The design notes say the seed hatches on the 8th tap; the brief says 5 to 8. I followed the brief: each save rolls a number from 5 to 8 (`hatchTap`).
 - **Sand bath starting Clean.** The bath screen mock shows Clean starting at 20%. The bath starts from Pip's real Clean need instead, so the meter always matches the needs bar.
 - **Sand bath reward.** Joy and seeds are paid only if Clean was below 60% when the bath started (`bath.rewardIfCleanBelow`), so the bath can't be farmed while already clean. The result card shows the reward chips only when they were paid.
-- **plot-1 and plot-2 overlap.** In `slots.json` the two starter plots are only 18 px apart, so their crops overlap and their tap areas collided. I kept the positions and split the shared patch at the midpoint, each half at least 48 px wide.
+- **Starter plots.** The canvas had three plots (two overlapping by the door, one on the hill bush). The garden now has two, evenly spaced on the left of the path in front of the Pot House; tap areas split at the midpoint, each at least 48 px wide.
 - **"Pip's Pot House".** `places.json` hard-codes "Pip's". The map shows the player's chosen name instead.
 - **Final-form descriptions say "it"** ("Hums when you pet it"). They come straight from the data and aren't run through the pronoun tokens; changing the data to use `{him}` will fix it with no code change.
 - **Home Menu button.** The mock's Menu button is a tall yellow tile; the garden mock's is a flowerpot. I used the yellow tile on Home and a terracotta tile on the garden, matching each mock.
@@ -38,9 +38,9 @@ Choices the brief didn't cover, and places where the sources disagreed. Every nu
 
 ## Shop and decorating
 
-- **One of each item**, except the veggie bed (two, one per bed slot). Food and garden seeds come in stacks up to 20 per purchase.
+- **One of each item**, except the veggie bed (two). Food and garden seeds come in stacks up to 20 per purchase.
 - **Veggie beds** add two plots each. A bed can't be removed while its plots are planted; "Dig up" on a plot clears it first.
-- **Fixed slots** (bed, wheel, mailbox) can be swapped but not emptied.
+- **Fixed kinds** (bed, wheel, mailbox, watering can) can be moved and swapped but not put away.
 - **Rest boosts** from sofas apply at any time; boosts marked `atNight` only at night. Boosts stack to the 50% cap.
 - **Buying seeds and dewdrops** (the + buttons) shows "Coming soon".
 
@@ -76,3 +76,18 @@ Choices the brief didn't cover, and places where the sources disagreed. Every nu
 - Side tabs follow the canvas markup (36 px wide, chevron, vertical label, icon; straight side on the edge).
 - Home and the Garden both use the Garden board's flowerpot Menu button (M6a), from `handover/sprites/ui/ui.menu-pot.svg`.
 
+## Free decorating and garden plots (Dec 13, 2026)
+- **Place anything anywhere.** Decor has no fixed slots. Each placed item is saved with its own point (`placed.home` / `placed.garden` are lists of `{ uid, item, x, y }`). In Decorate, touching an item picks it up (dragging moves it straight away); with an item picked up, dragging anywhere on the screen moves it, so small things are easy to grab. Nothing is saved until **Place**; **Cancel** leaves everything as it was. **Put away** returns an item to storage, **Swap** trades it for another owned item of the same kind, and **Add** lists owned items that aren't out yet.
+- **Zones.** To keep the room sensible, wall pieces (pictures, windows, clocks, the hanging fern) stay on the wall and everything else stands on the floor; in the garden, lights stay in the sky and everything else on the grass. Zones are in `slots.json` (`zones`).
+- **Layers.** Things can overlap freely. By default they're drawn by depth: where their feet are (lower on screen = in front), with rugs under everything and wall pieces behind anything standing. In Decorate, **Send back** and **Bring forward** move the picked item past the next thing it overlaps, including Pip and the garden's crops (things level with each other are passed together). The preview shows the real layer; while a finger is dragging, the item is drawn on top. The chosen layer is saved as the item's `z` (same scale as foot y) and kept when it's moved; Cancel throws it away. Pip in bed is drawn just in front of the bed, and veggie-bed crops just in front of their bed.
+- **Scene layer.** All scene art (decor, Pip, the wheel, yarn, soil and crops) is drawn inside one `.scene-layer`, so its fine-grained paint order (`zOf` in `Placed.tsx`) never mixes with the interface's: the top bar, needs bar, dock and side tabs always paint above it. (Before, a picture hung high on the wall could paint over the name card.)
+- **The placing bar** moves to the top of the screen when the item is low down, so it never covers what's being placed.
+- **slots.json entries are default spots now**: where the starter kit goes, where old saves' items are put, and where a newly added item first appears. Each kind's anchor and scale still come from its spot, so a sofa is drawn at the same size wherever it goes.
+- **The fence** is one item drawn twice side by side (`copies`), as it was in its old two-position slot.
+- **Buying.** After buying furniture or decor, the shop's **Place it** button opens the room (or the garden, for garden pieces) in Decorate with the item in hand. Once it's placed, the button becomes **Move it**. Bundles go to storage (Decorate › Add).
+- **Wheel, bed, yarn, mailbox** follow wherever they're placed: Pip runs on the wheel, sleeps in the bed and bats the yarn at their spots. Entering Decorate hops Pip off the wheel.
+- **Veggie beds** can go anywhere on the grass; their two plots sit on the bed and move with it, crops and all.
+- **Old saves** (schema 1) convert on load: each slot's item becomes a placed item at that slot's spot (the slot id as its uid, so veggie-bed plots still match). The old third plot is removed; its crop moves into a free plot, or back into its seed packet if both are in use.
+- **Soil patches.** Each starter plot is drawn as a mound of dug soil (`soil` in `slots.json` is its width) with a seed hole while empty. Veggie-bed plots get no patch: the bed is the soil.
+- **Growing stand-ins.** While a crop's sprout or growing art is still a placeholder, a drawn seedling stands in (small for sprout, taller with a bud for growing); a regrowing apple tree shows the tree. Real art shows automatically when the flag is dropped.
+- **Tool rings.** With Water, Plant or Harvest chosen, only the plots that tool works on get a pulsing ring, drawn above everything (veggie beds included). Plot bubbles are kept inside the screen.

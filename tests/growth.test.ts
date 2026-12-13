@@ -88,7 +88,7 @@ describe('care stats', () => {
     const t = at(10);
     let s = sproutling(t);
     s.inventory.items['lemon-tree'] = 1;
-    s.placed.home['plant-1'] = 'lemon-tree'; // Appetite ++
+    s.placed.home.push({ uid: 'lemon', item: 'lemon-tree', x: 115, y: 375 }); // Appetite ++
     s.needs.tummy = 10;
     s = feed(s, t, 'pea-flakes').state;
     expect(s.care.stats.appetite).toBeCloseTo(BALANCE.appetitePerFood * 1.2);

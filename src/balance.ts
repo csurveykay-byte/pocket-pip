@@ -124,7 +124,7 @@ export const BALANCE = {
   /** Grow times in minutes, watered on time. Overrides garden-seeds.json if set. */
   gardenGrowMinutes: { sunflower: 60, 'flower-bush': 120, 'apple-tree': 180 } as Record<string, number>,
   gardenRegrowMinutes: { 'apple-tree': 120 } as Record<string, number>,
-  starterPlots: 3,
+  starterPlots: 2,
   plotsPerVeggieBed: 2,
 
   // ── Inventory ────────────────────────────────────────────────────────

@@ -3,9 +3,10 @@ import { STARTER, TRAITS } from '../data';
 import { pickDistinct, randInt, type Rand } from './rng';
 import { dayKey } from './time';
 import type { GameState } from './types';
+import { fromSpots } from './decor';
 import { pickGardenTasks } from './sim';
 
-export const SCHEMA_VERSION = 1;
+export const SCHEMA_VERSION = 2;
 
 export function newGame(now: number, rand: Rand = Math.random): GameState {
   const items: Record<string, number> = {};
@@ -52,8 +53,8 @@ export function newGame(now: number, rand: Rand = Math.random): GameState {
       scarves: [...STARTER.ownedScarves],
     },
     placed: {
-      home: { ...STARTER.placed.home },
-      garden: { ...STARTER.placed.garden },
+      home: fromSpots('home', STARTER.placed.home),
+      garden: fromSpots('garden', STARTER.placed.garden),
     },
     wheel: { running: false, startedAt: 0 },
     yarn: { playingUntil: 0, cooldownUntil: 0 },

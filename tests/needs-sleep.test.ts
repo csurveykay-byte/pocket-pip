@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { BALANCE } from '../src/balance';
-import { goToSleep, placeItem, startWheel, wake } from '../src/game/actions';
+import { goToSleep, placeThing, startWheel, wake } from '../src/game/actions';
 import { advance } from '../src/game/sim';
 import { at, H, hatched, M } from './helpers';
 
@@ -29,7 +29,7 @@ describe('need drain', () => {
     const t0 = at(8);
     let s = hatched(t0);
     s.inventory.items['cactus-trio'] = 1;
-    s = placeItem(s, t0, 'home', 'plant-1', 'cactus-trio').state;
+    s = placeThing(s, t0, 'home', null, 'cactus-trio', 115, 375).state;
     const joy = advance(s, t0 + 2 * H).state.needs.joy;
     expect(joy).toBeCloseTo(100 - 50 * 0.9, 0);
   });
@@ -38,10 +38,8 @@ describe('need drain', () => {
     const t0 = at(8);
     let s = hatched(t0);
     // Joy ++ twice plus two Joy + plants: 20+20+10+10 = 60%, capped at 50%.
-    s.placed.home['plant-1'] = 'bird-of-paradise';
-    s.placed.home['plant-2'] = 'bird-of-paradise';
-    s.placed.garden['plant-g1'] = 'cactus-trio';
-    s.placed.garden['plant-g2'] = 'fiddle-leaf-fig';
+    s.placed.home.push({ uid: 'a', item: 'bird-of-paradise', x: 115, y: 375 }, { uid: 'b', item: 'bird-of-paradise', x: 232, y: 373 });
+    s.placed.garden.push({ uid: 'c', item: 'cactus-trio', x: 40, y: 418 }, { uid: 'd', item: 'fiddle-leaf-fig', x: 362, y: 606 });
     const joy = advance(s, t0 + 2 * H).state.needs.joy;
     expect(joy).toBeCloseTo(100 - 50 * 0.5, 0);
   });

@@ -1,5 +1,5 @@
 {
- "_doc": "Fixed decor slots, in the scene's 390x844 design space. \"anchor\" is where an item sits: \"bottom\" = the bottom-centre of the item's viewBox goes on the anchor; \"center\" = its centre does. Draw the item at its own viewBox size times \"scale\". \"origin\" slots (wheel, Pip) put the sprite's (0,0) at (x,y) and scale it. \"types\" lists the item slot types a slot accepts (items.json \"slot\"). \"default\" is what the canvas mock-up shows there, for reference only: the starter kit decides what is placed at the start. \"fixed\" slots can be swapped but never emptied. Positions are a first pass; tune them here.",
+ "_doc": "Default spots and placement zones, in the scene's 390x844 design space. Players place decor freely: each entry under \"home\" and \"garden\" is a default spot, used for the starter kit, for converting old saves, and as where a newly added item first appears (the entry whose \"default\" is that item, else the first entry whose \"types\" list its kind). Its \"anchor\" and \"scale\" also say how every item of that kind is drawn: \"bottom\" = the bottom-centre of the item's viewBox goes on the point; \"center\" = its centre does; \"origin\" (wheel, Pip) puts the sprite's (0,0) there. \"types\" lists the item kinds (items.json \"slot\") a spot stands for. \"fixed\" kinds can be moved and swapped but never put away. \"copies\" draws one item more than once, offset from its point. \"zones\" limit where things can be dragged (see its _doc). Planting plots (\"plot\") stay where they are; \"soil\" is the width of the soil patch under the crop.",
  "home": {
   "hearth": {
    "types": [
@@ -183,11 +183,11 @@
     "plant"
    ],
    "anchor": "bottom",
-   "x": 372,
-   "y": 372,
+   "x": 232,
+   "y": 373,
    "scale": 0.62,
    "default": null,
-   "note": "No item here on the canvas; position chosen for the handover"
+   "note": "No item here on the canvas; under the round window, clear of the bookshelf"
   },
   "wheel": {
    "types": [
@@ -215,22 +215,22 @@
     "fence"
    ],
    "anchor": "bottom",
-   "x": 271.9,
+   "x": 309.55,
    "y": 357.4,
    "scale": 0.82,
    "default": "picket-fence",
    "width": 98.4,
-   "repeat": [
+   "note": "One fence item is drawn twice, side by side",
+   "copies": [
     [
-     271.9,
-     357.4
+     -37.65,
+     0
     ],
     [
-     347.2,
-     357.4
+     37.65,
+     0
     ]
-   ],
-   "note": "One fence item is drawn at both positions"
+   ]
   },
   "mailbox": {
    "types": [
@@ -279,14 +279,14 @@
    "plots": [
     [
      39.2,
-     498.2
+     491.5
     ],
     [
      93.8,
-     498.2
+     491.5
     ]
    ],
-   "note": "When a Veggie bed is placed here, its two plots are at \"plots\" (crop bottom-centres, crops drawn at scale 0.6)"
+   "note": "When a Veggie bed is placed here, its two plots are at \"plots\" (crop bottom-centres on the soil line along the top of the front board; crops drawn at scale 0.6, in front of the bed's built-in carrots and cabbages)"
   },
   "veggie-bed-2": {
    "types": [
@@ -301,14 +301,14 @@
    "plots": [
     [
      39.2,
-     576.2
+     569.5
     ],
     [
      93.8,
-     576.2
+     569.5
     ]
    ],
-   "note": "When a Veggie bed is placed here, its two plots are at \"plots\" (crop bottom-centres, crops drawn at scale 0.6)"
+   "note": "When a Veggie bed is placed here, its two plots are at \"plots\" (crop bottom-centres on the soil line along the top of the front board; crops drawn at scale 0.6, in front of the bed's built-in carrots and cabbages)"
   },
   "yard-sign": {
    "types": [
@@ -360,36 +360,26 @@
     "plot"
    ],
    "anchor": "bottom",
-   "x": 202.0,
-   "y": 384.6,
+   "x": 40.0,
+   "y": 450.0,
    "scale": 0.9,
    "default": null,
    "width": 45.0,
-   "note": "Starter planting plot (bottom-centre of the crop goes here)"
+   "note": "Starter planting plot, left of the path in front of the Pot House (bottom-centre of the crop goes here)",
+   "soil": 42
   },
   "plot-2": {
    "types": [
     "plot"
    ],
    "anchor": "bottom",
-   "x": 220.4,
-   "y": 386.9,
-   "scale": 0.82,
-   "default": null,
-   "width": 41.0,
-   "note": "Starter planting plot (bottom-centre of the crop goes here)"
-  },
-  "plot-3": {
-   "types": [
-    "plot"
-   ],
-   "anchor": "bottom",
-   "x": 336.0,
-   "y": 306.6,
+   "x": 92.0,
+   "y": 450.0,
    "scale": 0.9,
    "default": null,
-   "width": 104.4,
-   "note": "Starter planting plot (bottom-centre of the crop goes here)"
+   "width": 45.0,
+   "note": "Starter planting plot, left of the path in front of the Pot House (bottom-centre of the crop goes here)",
+   "soil": 42
   },
   "plant-g1": {
    "types": [
@@ -468,6 +458,52 @@
     "x": 140.0,
     "y": 466.0,
     "scale": 0.46
+   }
+  }
+ },
+ "zones": {
+  "_doc": "Where things can be dragged, as [left, top, right, bottom]. A zone with \"kinds\" takes those kinds; the zone without takes the rest. Centre-anchored things keep their whole picture inside the zone; standing things keep their feet (the bottom-centre) inside it and their picture within its sides.",
+  "home": {
+   "wall": {
+    "rect": [
+     0,
+     10,
+     390,
+     372
+    ],
+    "kinds": [
+     "wall",
+     "hanging"
+    ]
+   },
+   "floor": {
+    "rect": [
+     0,
+     372,
+     390,
+     626
+    ]
+   }
+  },
+  "garden": {
+   "sky": {
+    "rect": [
+     0,
+     160,
+     390,
+     330
+    ],
+    "kinds": [
+     "lights"
+    ]
+   },
+   "ground": {
+    "rect": [
+     0,
+     300,
+     390,
+     696
+    ]
    }
   }
  }
