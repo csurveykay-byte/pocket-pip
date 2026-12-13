@@ -1,0 +1,47 @@
+{
+ "_doc": "Pool for the 3 daily garden tasks. Each pays 10 seeds.",
+ "tasks": [
+  {
+   "id": "water-3",
+   "text": "Water 3 plants",
+   "action": "water",
+   "target": 3
+  },
+  {
+   "id": "water-5",
+   "text": "Water 5 plants",
+   "action": "water",
+   "target": 5
+  },
+  {
+   "id": "plant-1",
+   "text": "Plant 1 seed",
+   "action": "plant",
+   "target": 1
+  },
+  {
+   "id": "plant-2",
+   "text": "Plant 2 seeds",
+   "action": "plant",
+   "target": 2
+  },
+  {
+   "id": "harvest-1",
+   "text": "Harvest 1 crop",
+   "action": "harvest",
+   "target": 1
+  },
+  {
+   "id": "harvest-2",
+   "text": "Harvest 2 crops",
+   "action": "harvest",
+   "target": 2
+  },
+  {
+   "id": "decorate-1",
+   "text": "Place a garden decoration",
+   "action": "place-garden-item",
+   "target": 1
+  }
+ ]
+}

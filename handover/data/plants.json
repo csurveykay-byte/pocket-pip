@@ -1,0 +1,170 @@
+{
+ "_doc": "Boost plants (shop Plants tab). Boost works while the plant is placed, in the room or the garden.",
+ "plants": [
+  {
+   "id": "snake-plant",
+   "name": "Snake plant",
+   "unlockLevel": 5,
+   "price": 180,
+   "currency": "seeds",
+   "slot": "plant",
+   "boost": {
+    "target": "clean",
+    "strength": 1,
+    "atNight": false
+   },
+   "sprite": "item.snake-plant"
+  },
+  {
+   "id": "cactus-trio",
+   "name": "Cactus trio",
+   "unlockLevel": 6,
+   "price": 140,
+   "currency": "seeds",
+   "slot": "plant",
+   "boost": {
+    "target": "joy",
+    "strength": 1,
+    "atNight": false
+   },
+   "sprite": "item.cactus-trio"
+  },
+  {
+   "id": "fiddle-leaf-fig",
+   "name": "Fiddle-leaf fig",
+   "unlockLevel": 8,
+   "price": 360,
+   "currency": "seeds",
+   "slot": "plant",
+   "boost": {
+    "target": "joy",
+    "strength": 1,
+    "atNight": false
+   },
+   "sprite": "item.fiddle-leaf-fig"
+  },
+  {
+   "id": "golden-pothos",
+   "name": "Golden pothos (on stand)",
+   "unlockLevel": 10,
+   "price": 220,
+   "currency": "seeds",
+   "slot": "plant",
+   "boost": {
+    "target": "clean",
+    "strength": 1,
+    "atNight": false
+   },
+   "sprite": "item.golden-pothos"
+  },
+  {
+   "id": "pine-bonsai",
+   "name": "Pine bonsai",
+   "unlockLevel": 12,
+   "price": 480,
+   "currency": "seeds",
+   "slot": "plant",
+   "boost": {
+    "target": "rest",
+    "strength": 1,
+    "atNight": false
+   },
+   "sprite": "item.pine-bonsai"
+  },
+  {
+   "id": "lavender-pail",
+   "name": "Lavender pail",
+   "unlockLevel": 14,
+   "price": 200,
+   "currency": "seeds",
+   "slot": "plant",
+   "boost": {
+    "target": "rest",
+    "strength": 2,
+    "atNight": false
+   },
+   "sprite": "item.lavender-pail"
+  },
+  {
+   "id": "moth-orchid",
+   "name": "Moth orchid",
+   "unlockLevel": 16,
+   "price": 320,
+   "currency": "seeds",
+   "slot": "plant",
+   "boost": {
+    "target": "affection",
+    "strength": 2,
+    "atNight": false
+   },
+   "sprite": "item.moth-orchid"
+  },
+  {
+   "id": "moss-terrarium",
+   "name": "Moss terrarium",
+   "unlockLevel": 18,
+   "price": 260,
+   "currency": "seeds",
+   "slot": "plant",
+   "boost": {
+    "target": "rest",
+    "strength": 1,
+    "atNight": false
+   },
+   "sprite": "item.moss-terrarium"
+  },
+  {
+   "id": "lemon-tree",
+   "name": "Lemon tree",
+   "unlockLevel": 20,
+   "price": 650,
+   "currency": "seeds",
+   "slot": "plant",
+   "boost": {
+    "target": "appetite",
+    "strength": 2,
+    "atNight": false
+   },
+   "sprite": "item.lemon-tree"
+  },
+  {
+   "id": "bird-of-paradise",
+   "name": "Bird of paradise",
+   "unlockLevel": 22,
+   "price": 720,
+   "currency": "seeds",
+   "slot": "plant",
+   "boost": {
+    "target": "joy",
+    "strength": 2,
+    "atNight": false
+   },
+   "sprite": "item.bird-of-paradise"
+  },
+  {
+   "id": "moonflower-trellis",
+   "name": "Moonflower trellis",
+   "unlockLevel": 25,
+   "price": 900,
+   "currency": "seeds",
+   "slot": "plant",
+   "boost": {
+    "target": "rest",
+    "strength": 3,
+    "atNight": true
+   },
+   "sprite": "item.moonflower-trellis"
+  },
+  {
+   "id": "glowcap-jar",
+   "name": "Glowcap jar",
+   "unlockLevel": 30,
+   "price": 40,
+   "currency": "dewdrops",
+   "slot": "plant",
+   "boost": null,
+   "sprite": "item.glowcap-jar",
+   "note": "Full-moon helper (secret form hint); no effect in this build"
+  }
+ ]
+}

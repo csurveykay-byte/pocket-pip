@@ -1,0 +1,424 @@
+{
+ "_doc": "Mini-games. In this build every game opens the shared 30-second stub. seeds = [min,max] payout, scaled by stars. careStat.amount is the nudge at 3 stars (Sproutling only). locks: fromHour (local 24 h clock), months (1-12), level.",
+ "games": [
+  {
+   "id": "kite-flight",
+   "name": "Kite Flight",
+   "place": "lantern-hill",
+   "controls": "Hold to climb · 60 s",
+   "description": "Fly Pip's kite on the evening breeze.",
+   "energyCost": 6,
+   "seeds": [
+    30,
+    80
+   ],
+   "needEffects": {
+    "joy": 12
+   },
+   "careStat": {
+    "stat": "affection",
+    "amount": 6,
+    "assignedInReview": true
+   },
+   "locks": {},
+   "card": "card.game.kite-flight"
+  },
+  {
+   "id": "toboggan-run",
+   "name": "Toboggan Run",
+   "place": "lantern-hill",
+   "controls": "Tap to hop · endless",
+   "description": "Whizz down the snowy hill in a walnut-shell sled.",
+   "energyCost": 10,
+   "seeds": [
+    40,
+    120
+   ],
+   "needEffects": {
+    "joy": 15
+   },
+   "careStat": {
+    "stat": "affection",
+    "amount": 6,
+    "assignedInReview": true
+   },
+   "locks": {
+    "months": [
+     12,
+     1,
+     2
+    ]
+   },
+   "prizeNotInBuild": "Snowy scarf",
+   "card": "card.game.toboggan-run"
+  },
+  {
+   "id": "light-the-lanterns",
+   "name": "Light the Lanterns",
+   "place": "lantern-hill",
+   "controls": "Watch & repeat · 7 rounds",
+   "description": "Light the lantern walk in the order the fireflies show you.",
+   "energyCost": 6,
+   "seeds": [
+    25,
+    60
+   ],
+   "needEffects": {},
+   "careStat": {
+    "stat": "rest",
+    "amount": 8,
+    "assignedInReview": false
+   },
+   "locks": {
+    "fromHour": 19
+   },
+   "card": "card.game.light-the-lanterns"
+  },
+  {
+   "id": "seed-shower",
+   "name": "Seed Shower",
+   "place": "sunflower-meadow",
+   "host": "buzzby",
+   "controls": "Drag to catch · 45 s",
+   "description": "Shake the sunflowers and catch seeds in Pip's cheeks.",
+   "energyCost": 6,
+   "seeds": [
+    20,
+    50
+   ],
+   "needEffects": {
+    "tummy": 6
+   },
+   "careStat": {
+    "stat": "appetite",
+    "amount": 6,
+    "assignedInReview": true
+   },
+   "locks": {},
+   "prizeNotInBuild": "Golden seeds as caught",
+   "card": "card.game.seed-shower"
+  },
+  {
+   "id": "pollen-path",
+   "name": "Pollen Path",
+   "place": "sunflower-meadow",
+   "host": "buzzby",
+   "controls": "Draw a path · puzzle",
+   "description": "Guide Buzzby the bee to every flower in one trip.",
+   "energyCost": 6,
+   "seeds": [
+    20,
+    50
+   ],
+   "needEffects": {
+    "joy": 8
+   },
+   "careStat": {
+    "stat": "affection",
+    "amount": 6,
+    "assignedInReview": false
+   },
+   "locks": {},
+   "prizeNotInBuild": "Flower decor unlocks",
+   "card": "card.game.pollen-path"
+  },
+  {
+   "id": "meadow-hide-and-seek",
+   "name": "Meadow Hide & Seek",
+   "place": "sunflower-meadow",
+   "host": "buzzby",
+   "controls": "Find · 90 s",
+   "description": "Friends hide among the sunflowers. Can Pip find them all?",
+   "energyCost": 6,
+   "seeds": [
+    20,
+    40
+   ],
+   "needEffects": {},
+   "careStat": {
+    "stat": "affection",
+    "amount": 6,
+    "assignedInReview": false
+   },
+   "locks": {},
+   "card": "card.game.meadow-hide-and-seek"
+  },
+  {
+   "id": "lily-pad-hop",
+   "name": "Lily Pad Hop",
+   "place": "lily-pond",
+   "host": "freddie",
+   "controls": "Tap to hop · timing",
+   "description": "Hop across drifting lily pads to reach Freddie the frog.",
+   "energyCost": 6,
+   "seeds": [
+    20,
+    50
+   ],
+   "needEffects": {},
+   "careStat": {
+    "stat": "affection",
+    "amount": 6,
+    "assignedInReview": true
+   },
+   "locks": {},
+   "prizeNotInBuild": "Lily-pad rug for a full set of perfect hops",
+   "card": "card.game.lily-pad-hop"
+  },
+  {
+   "id": "leaf-boat-regatta",
+   "name": "Leaf Boat Regatta",
+   "place": "lily-pond",
+   "host": "freddie",
+   "controls": "Steer · race",
+   "description": "Race Freddie across the pond in leaf boats.",
+   "energyCost": 6,
+   "seeds": [
+    30,
+    70
+   ],
+   "needEffects": {
+    "joy": 10
+   },
+   "careStat": {
+    "stat": "affection",
+    "amount": 6,
+    "assignedInReview": true
+   },
+   "locks": {},
+   "prizeNotInBuild": "Petal sails",
+   "card": "card.game.leaf-boat-regatta"
+  },
+  {
+   "id": "frog-chorus",
+   "name": "Frog Chorus",
+   "place": "lily-pond",
+   "host": "freddie",
+   "controls": "Listen & repeat · music",
+   "description": "The frogs sing a tune. Sing it back!",
+   "energyCost": 6,
+   "seeds": [
+    20,
+    40
+   ],
+   "needEffects": {},
+   "careStat": {
+    "stat": "rest",
+    "amount": 6,
+    "assignedInReview": false
+   },
+   "locks": {},
+   "prizeNotInBuild": "Tunes for the room radio",
+   "card": "card.game.frog-chorus"
+  },
+  {
+   "id": "mushroom-bounce",
+   "name": "Mushroom Bounce",
+   "place": "toadstool-woods",
+   "host": "shelly",
+   "controls": "Tilt or drag · climb",
+   "description": "Bounce from cap to cap up to the treetops.",
+   "energyCost": 10,
+   "seeds": [
+    30,
+    90
+   ],
+   "needEffects": {
+    "joy": 12
+   },
+   "careStat": {
+    "stat": "affection",
+    "amount": 6,
+    "assignedInReview": true
+   },
+   "locks": {},
+   "prizeNotInBuild": "Height records",
+   "card": "card.game.mushroom-bounce"
+  },
+  {
+   "id": "firefly-catch",
+   "name": "Firefly Catch",
+   "place": "toadstool-woods",
+   "host": "shelly",
+   "controls": "Tap when they glow · 60 s",
+   "description": "Catch fireflies the moment they light up, then let them go.",
+   "energyCost": 6,
+   "seeds": [
+    20,
+    50
+   ],
+   "needEffects": {},
+   "careStat": {
+    "stat": "rest",
+    "amount": 8,
+    "assignedInReview": false
+   },
+   "locks": {},
+   "prizeNotInBuild": "Firefly jar lamp",
+   "card": "card.game.firefly-catch"
+  },
+  {
+   "id": "foragers-basket",
+   "name": "Forager's Basket",
+   "place": "toadstool-woods",
+   "host": "molly",
+   "controls": "Find · list",
+   "description": "Search the leaves for everything on Molly's baking list.",
+   "energyCost": 6,
+   "seeds": [
+    15,
+    30
+   ],
+   "needEffects": {},
+   "careStat": {
+    "stat": "appetite",
+    "amount": 6,
+    "assignedInReview": true
+   },
+   "locks": {},
+   "prizeNotInBuild": "Ingredients",
+   "card": "card.game.foragers-basket"
+  },
+  {
+   "id": "bramble-bake-off",
+   "name": "Bramble Bake-off",
+   "place": "bramble-market",
+   "host": "molly",
+   "controls": "Follow the recipe · 3 steps",
+   "description": "Bake a pie with Molly the mouse before the judges arrive.",
+   "energyCost": 6,
+   "seeds": [
+    20,
+    50
+   ],
+   "needEffects": {
+    "tummy": 20
+   },
+   "careStat": {
+    "stat": "appetite",
+    "amount": 6,
+    "assignedInReview": false
+   },
+   "locks": {},
+   "prizeNotInBuild": "Pie and rosettes; Berry Pip bonus",
+   "card": "card.game.bramble-bake-off"
+  },
+  {
+   "id": "market-rush",
+   "name": "Market Rush",
+   "place": "bramble-market",
+   "host": "rosie",
+   "controls": "Tap to fill orders · 90 s",
+   "description": "Help Rosie and Molly at their stalls when the market gets busy.",
+   "energyCost": 6,
+   "seeds": [
+    40,
+    100
+   ],
+   "needEffects": {
+    "joy": 8
+   },
+   "careStat": {
+    "stat": "appetite",
+    "amount": 6,
+    "assignedInReview": true
+   },
+   "locks": {},
+   "prizeNotInBuild": "Shop discounts",
+   "card": "card.game.market-rush"
+  },
+  {
+   "id": "fair-scales",
+   "name": "Fair Scales",
+   "place": "bramble-market",
+   "host": "rosie",
+   "controls": "Drop to balance · puzzle",
+   "description": "Weigh out Rosie's berry orders to just the right amount.",
+   "energyCost": 6,
+   "seeds": [
+    20,
+    40
+   ],
+   "needEffects": {},
+   "careStat": {
+    "stat": "appetite",
+    "amount": 4,
+    "assignedInReview": false
+   },
+   "locks": {},
+   "card": "card.game.fair-scales"
+  },
+  {
+   "id": "word-burrow",
+   "name": "Word Burrow",
+   "place": "old-oak-library",
+   "host": "professor-hoot",
+   "controls": "Swipe letters · words",
+   "description": "Link letter seeds to dig out words.",
+   "energyCost": 6,
+   "seeds": [
+    25,
+    60
+   ],
+   "needEffects": {},
+   "careStat": {
+    "stat": "rest",
+    "amount": 6,
+    "assignedInReview": false
+   },
+   "locks": {
+    "level": 15
+   },
+   "prizeNotInBuild": "Journal pages",
+   "card": "card.game.word-burrow"
+  },
+  {
+   "id": "shelf-sort",
+   "name": "Shelf Sort",
+   "place": "old-oak-library",
+   "host": "professor-hoot",
+   "controls": "Drag to sort · puzzle",
+   "description": "Put the books back by colour for Professor Hoot.",
+   "energyCost": 6,
+   "seeds": [
+    20,
+    50
+   ],
+   "needEffects": {},
+   "careStat": {
+    "stat": "rest",
+    "amount": 6,
+    "assignedInReview": false
+   },
+   "locks": {
+    "level": 15
+   },
+   "prizeNotInBuild": "Books for the bookcase",
+   "card": "card.game.shelf-sort"
+  },
+  {
+   "id": "story-time",
+   "name": "Story Time",
+   "place": "old-oak-library",
+   "host": "professor-hoot",
+   "controls": "Choose · cosy",
+   "description": "Professor Hoot reads a bedtime story, and Pip chooses what happens.",
+   "energyCost": 6,
+   "seeds": [
+    20,
+    50
+   ],
+   "needEffects": {},
+   "careStat": {
+    "stat": "rest",
+    "amount": 15,
+    "assignedInReview": false
+   },
+   "locks": {
+    "level": 15
+   },
+   "prizeNotInBuild": "Story stickers",
+   "card": "card.game.story-time"
+  }
+ ]
+}

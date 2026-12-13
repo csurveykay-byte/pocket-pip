@@ -1,0 +1,193 @@
+{
+ "_doc": "Map C places. sticker = {x,y,r}: the sticker centre and radius in scene.map's 340x372 space. hostLines speak in the place screen's bubble (\"pip\" = Pip speaks). Daily tasks take 3 stub rounds in this build, whatever the target.",
+ "places": [
+  {
+   "id": "pot-house",
+   "name": "Pip's Pot House",
+   "mood": null,
+   "canvasTimeOfDay": null,
+   "hosts": [],
+   "hostLines": {},
+   "dailyTask": null,
+   "sticker": {
+    "x": 83,
+    "y": 236,
+    "r": 35
+   },
+   "unlockLevel": null,
+   "scene": null,
+   "games": [],
+   "label": "home sweet home",
+   "opens": "garden"
+  },
+  {
+   "id": "bramble-market",
+   "name": "Bramble Market",
+   "mood": "busy",
+   "canvasTimeOfDay": "Afternoon",
+   "hosts": [
+    "rosie",
+    "molly"
+   ],
+   "hostLines": {
+    "rosie": "Fresh blackberries, picked this morning!",
+    "molly": "Pies at three. Come and bake with me!"
+   },
+   "dailyTask": {
+    "text": "Deliver 2 orders",
+    "target": 2
+   },
+   "sticker": {
+    "x": 270,
+    "y": 193,
+    "r": 36
+   },
+   "unlockLevel": null,
+   "scene": "scene.place.bramble-market",
+   "games": [
+    "bramble-bake-off",
+    "market-rush",
+    "fair-scales"
+   ],
+   "shopButton": true
+  },
+  {
+   "id": "sunflower-meadow",
+   "name": "Sunflower Meadow",
+   "mood": "sunny",
+   "canvasTimeOfDay": "Midday",
+   "hosts": [
+    "buzzby"
+   ],
+   "hostLines": {
+    "buzzby": "Bzz! The seeds are ripe today!"
+   },
+   "dailyTask": {
+    "text": "Collect 20 golden seeds",
+    "target": 20
+   },
+   "sticker": {
+    "x": 165,
+    "y": 150,
+    "r": 32
+   },
+   "unlockLevel": null,
+   "scene": "scene.place.sunflower-meadow",
+   "games": [
+    "seed-shower",
+    "pollen-path",
+    "meadow-hide-and-seek"
+   ]
+  },
+  {
+   "id": "lily-pond",
+   "name": "Lily Pond",
+   "mood": "calm",
+   "canvasTimeOfDay": "Morning",
+   "hosts": [
+    "freddie"
+   ],
+   "hostLines": {
+    "freddie": "Ribbit! Race you to the reeds?"
+   },
+   "dailyTask": {
+    "text": "Spot 3 dragonflies",
+    "target": 3
+   },
+   "sticker": {
+    "x": 239,
+    "y": 291,
+    "r": 31
+   },
+   "unlockLevel": null,
+   "scene": "scene.place.lily-pond",
+   "games": [
+    "lily-pad-hop",
+    "leaf-boat-regatta",
+    "frog-chorus"
+   ]
+  },
+  {
+   "id": "toadstool-woods",
+   "name": "Toadstool Woods",
+   "mood": "misty",
+   "canvasTimeOfDay": "Twilight",
+   "hosts": [
+    "shelly"
+   ],
+   "hostLines": {
+    "shelly": "Shh… the fireflies are waking up."
+   },
+   "dailyTask": {
+    "text": "Catch 5 fireflies",
+    "target": 5
+   },
+   "sticker": {
+    "x": 66,
+    "y": 90,
+    "r": 34
+   },
+   "unlockLevel": null,
+   "scene": "scene.place.toadstool-woods",
+   "games": [
+    "mushroom-bounce",
+    "firefly-catch",
+    "foragers-basket"
+   ]
+  },
+  {
+   "id": "lantern-hill",
+   "name": "Lantern Hill",
+   "mood": "breezy",
+   "canvasTimeOfDay": "Dusk",
+   "hosts": [],
+   "hostLines": {
+    "pip": "The wind is just right for kites!"
+   },
+   "dailyTask": {
+    "text": "Find 3 lost kite ribbons",
+    "target": 3
+   },
+   "sticker": {
+    "x": 257,
+    "y": 60,
+    "r": 33
+   },
+   "unlockLevel": null,
+   "scene": "scene.place.lantern-hill",
+   "games": [
+    "kite-flight",
+    "toboggan-run",
+    "light-the-lanterns"
+   ]
+  },
+  {
+   "id": "old-oak-library",
+   "name": "Old Oak Library",
+   "mood": "quiet",
+   "canvasTimeOfDay": "Evening",
+   "hosts": [
+    "professor-hoot"
+   ],
+   "hostLines": {
+    "professor-hoot": "Hoo! Every book here has a game inside."
+   },
+   "dailyTask": {
+    "text": "Return 4 books",
+    "target": 4
+   },
+   "sticker": {
+    "x": 87,
+    "y": 328,
+    "r": 31
+   },
+   "unlockLevel": 15,
+   "scene": "scene.place.old-oak-library",
+   "games": [
+    "word-burrow",
+    "shelf-sort",
+    "story-time"
+   ]
+  }
+ ]
+}

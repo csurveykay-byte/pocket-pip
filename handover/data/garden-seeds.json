@@ -1,0 +1,78 @@
+{
+ "_doc": "Garden seed packets (shop Plants tab, \"Garden seeds\" group). Times are starting values; balance.ts may override.",
+ "seeds": [
+  {
+   "id": "sunflower",
+   "name": "Sunflower",
+   "price": 25,
+   "growMinutes": 60,
+   "regrowMinutes": null,
+   "waterings": [
+    "planting",
+    "halfway"
+   ],
+   "harvest": {
+    "food": {
+     "sunflower-seeds": 5
+    },
+    "seeds": 5
+   },
+   "clearsPlot": true,
+   "sprites": {
+    "sprout": "crop.sunflower.sprout",
+    "growing": "crop.sunflower.growing",
+    "ready": "crop.sunflower.ready"
+   },
+   "scale": 0.9
+  },
+  {
+   "id": "flower-bush",
+   "name": "Flower bush",
+   "price": 60,
+   "growMinutes": 120,
+   "regrowMinutes": null,
+   "waterings": [
+    "planting",
+    "halfway"
+   ],
+   "harvest": {
+    "food": {
+     "flower-bloom": 1
+    },
+    "seeds": 8
+   },
+   "clearsPlot": true,
+   "sprites": {
+    "sprout": "crop.flower-bush.sprout",
+    "growing": "crop.flower-bush.growing",
+    "ready": "crop.flower-bush.ready"
+   },
+   "scale": 0.9
+  },
+  {
+   "id": "apple-tree",
+   "name": "Apple tree",
+   "price": 300,
+   "growMinutes": 180,
+   "regrowMinutes": 120,
+   "waterings": [
+    "planting",
+    "halfway",
+    "before each crop"
+   ],
+   "harvest": {
+    "food": {
+     "apple": 2
+    },
+    "seeds": 10
+   },
+   "clearsPlot": false,
+   "sprites": {
+    "sprout": "crop.apple-tree.sprout",
+    "growing": "crop.apple-tree.growing",
+    "ready": "crop.apple-tree.ready"
+   },
+   "scale": 0.9
+  }
+ ]
+}

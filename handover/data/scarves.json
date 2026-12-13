@@ -1,0 +1,48 @@
+{
+ "_doc": "Knitted scarves (shop Outfits › Scarves). Sproutling outfit: final forms wear their own outfit instead. Pip's Sproutling sprites come with each scarf drawn in.",
+ "scarves": [
+  {
+   "id": "coral-knit",
+   "name": "Coral knit",
+   "colours": "Solid coral",
+   "price": 0,
+   "default": true,
+   "icon": "icon.scarf.coral-knit"
+  },
+  {
+   "id": "cocoa-sky",
+   "name": "Cocoa & sky",
+   "colours": "Brown and sky-blue stripes",
+   "price": 300,
+   "icon": "icon.scarf.cocoa-sky"
+  },
+  {
+   "id": "peppermint",
+   "name": "Peppermint",
+   "colours": "Red and frost-blue stripes",
+   "price": 300,
+   "icon": "icon.scarf.peppermint"
+  },
+  {
+   "id": "raspberry",
+   "name": "Raspberry",
+   "colours": "Pink and red stripes",
+   "price": 300,
+   "icon": "icon.scarf.raspberry"
+  },
+  {
+   "id": "marmalade",
+   "name": "Marmalade",
+   "colours": "Orange and yellow stripes",
+   "price": 300,
+   "icon": "icon.scarf.marmalade"
+  },
+  {
+   "id": "confetti-marl",
+   "name": "Confetti marl",
+   "colours": "Multicolour marled stripes",
+   "price": 450,
+   "icon": "icon.scarf.confetti-marl"
+  }
+ ]
+}

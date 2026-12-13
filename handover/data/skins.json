@@ -1,0 +1,85 @@
+{
+ "_doc": "Coats (shop Outfits › Coats). A coat changes Pip at every stage and keeps his outfits.",
+ "skins": [
+  {
+   "id": "wild-grey",
+   "name": "Wild grey",
+   "basedOn": "Djungarian dwarf",
+   "tier": "starter",
+   "price": 0,
+   "description": "Grey-brown ticked coat, dark forehead patch and stripe, cream belly."
+  },
+  {
+   "id": "golden",
+   "name": "Golden",
+   "basedOn": "Syrian golden agouti",
+   "tier": "common",
+   "price": 600,
+   "description": "The classic wild colour: warm gold with dark ticking and cheek flashes."
+  },
+  {
+   "id": "black-eyed-cream",
+   "name": "Black-eyed cream",
+   "basedOn": "Syrian cream",
+   "tier": "common",
+   "price": 600,
+   "description": "Soft buttery cream all over, with shiny black eyes."
+  },
+  {
+   "id": "cinnamon",
+   "name": "Cinnamon",
+   "basedOn": "Syrian cinnamon",
+   "tier": "uncommon",
+   "price": 1200,
+   "description": "Rich orange coat, pale belly and gentle ruby eyes."
+  },
+  {
+   "id": "dove",
+   "name": "Dove",
+   "basedOn": "Syrian dove",
+   "tier": "uncommon",
+   "price": 1200,
+   "description": "Misty beige-grey, like a dove’s feathers, with ruby eyes."
+  },
+  {
+   "id": "golden-banded",
+   "name": "Golden banded",
+   "basedOn": "Syrian banded",
+   "tier": "uncommon",
+   "price": 1200,
+   "description": "Golden with a bright white band wrapped around the middle."
+  },
+  {
+   "id": "sable",
+   "name": "Sable",
+   "basedOn": "Syrian sable",
+   "tier": "rare",
+   "price": 2500,
+   "description": "Deep sepia brown with cream rings around the eyes."
+  },
+  {
+   "id": "black",
+   "name": "Black",
+   "basedOn": "Syrian black",
+   "tier": "rare",
+   "price": 2500,
+   "description": "Glossy charcoal black with a little white bib and white paws."
+  },
+  {
+   "id": "pearl",
+   "name": "Pearl",
+   "basedOn": "Winter white dwarf, pearl",
+   "tier": "rare",
+   "price": 2500,
+   "description": "Snow white with a fine grey ticking, like frost on a window."
+  },
+  {
+   "id": "tortoiseshell",
+   "name": "Tortoiseshell",
+   "basedOn": "Syrian tortoiseshell and white",
+   "tier": "epic",
+   "price": 4000,
+   "description": "A rare patchwork of gold, black and white. No two are alike."
+  }
+ ]
+}

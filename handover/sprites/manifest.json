@@ -1,0 +1,4522 @@
+{
+ "_doc": {
+  "ids": "Look sprites up by id; never by file name. Swapping a file (same id, same viewBox) needs no code change.",
+  "pip": "Pip ids are pip.<stage>.<coat>.<pose>. Sproutling standing sprites include the scarf: pip.sproutling.<coat>.stand.<scarf>. Lookup order for a pose: pip.<stage>.<coat>.<pose>, then pip.<stage>.wild-grey.<pose>, then pip.any.wild-grey.<pose> (poses drawn once for every stage), then the placeholder.",
+  "generated": "\"generated\": true = recoloured from the wild grey drawing because the canvas only draws that coat on the Pipling; patterns may be missing (see \"note\"). Redraw and swap the file to replace one.",
+  "placeholder": "\"placeholder\": true = not drawn yet; a labelled stand-in with the right size.",
+  "anchors": "Points in the sprite's own viewBox: feet (where Pip stands), hub (the wheel axle), avatar (a square crop of Pip's face for the top bar).",
+  "scenes": "scene.* are full 390x844 backgrounds. Furniture, plots and Pip positions are in data/slots.json."
+ },
+ "sprites": {
+  "bath.tub": {
+   "file": "bath/bath.tub.svg",
+   "viewBox": [
+    -6.0,
+    0.0,
+    332.0,
+    190.0
+   ],
+   "note": "Large sand bath, whole"
+  },
+  "bath.tub.back": {
+   "file": "bath/bath.tub.back.svg",
+   "viewBox": [
+    -6.0,
+    0.0,
+    332.0,
+    190.0
+   ],
+   "note": "Rim and sand: draw behind Pip"
+  },
+  "bath.tub.front": {
+   "file": "bath/bath.tub.front.svg",
+   "viewBox": [
+    -6.0,
+    0.0,
+    332.0,
+    190.0
+   ],
+   "note": "Front wall: draw in front of Pip so he sits in the sand"
+  },
+  "card.game.bramble-bake-off": {
+   "file": "game-cards/card.game.bramble-bake-off.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    160.0,
+    84.0
+   ],
+   "source": "Mini-game ideas board",
+   "note": "Card art, 160x84"
+  },
+  "card.game.fair-scales": {
+   "file": "game-cards/card.game.fair-scales.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    160.0,
+    84.0
+   ],
+   "source": "Mini-game ideas board",
+   "note": "Card art, 160x84"
+  },
+  "card.game.firefly-catch": {
+   "file": "game-cards/card.game.firefly-catch.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    160.0,
+    84.0
+   ],
+   "source": "Mini-game ideas board",
+   "note": "Card art, 160x84"
+  },
+  "card.game.foragers-basket": {
+   "file": "game-cards/card.game.foragers-basket.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    160.0,
+    84.0
+   ],
+   "source": "Mini-game ideas board",
+   "note": "Card art, 160x84"
+  },
+  "card.game.frog-chorus": {
+   "file": "game-cards/card.game.frog-chorus.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    160.0,
+    84.0
+   ],
+   "source": "Mini-game ideas board",
+   "note": "Card art, 160x84"
+  },
+  "card.game.kite-flight": {
+   "file": "game-cards/card.game.kite-flight.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    160.0,
+    84.0
+   ],
+   "source": "Mini-game ideas board",
+   "note": "Card art, 160x84"
+  },
+  "card.game.leaf-boat-regatta": {
+   "file": "game-cards/card.game.leaf-boat-regatta.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    160.0,
+    84.0
+   ],
+   "source": "Mini-game ideas board",
+   "note": "Card art, 160x84"
+  },
+  "card.game.light-the-lanterns": {
+   "file": "game-cards/card.game.light-the-lanterns.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    160.0,
+    84.0
+   ],
+   "source": "Mini-game ideas board",
+   "note": "Card art, 160x84"
+  },
+  "card.game.lily-pad-hop": {
+   "file": "game-cards/card.game.lily-pad-hop.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    160.0,
+    84.0
+   ],
+   "source": "Mini-game ideas board",
+   "note": "Card art, 160x84"
+  },
+  "card.game.market-rush": {
+   "file": "game-cards/card.game.market-rush.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    160.0,
+    84.0
+   ],
+   "source": "Mini-game ideas board",
+   "note": "Card art, 160x84"
+  },
+  "card.game.meadow-hide-and-seek": {
+   "file": "game-cards/card.game.meadow-hide-and-seek.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    160.0,
+    84.0
+   ],
+   "source": "Mini-game ideas board",
+   "note": "Card art, 160x84"
+  },
+  "card.game.mushroom-bounce": {
+   "file": "game-cards/card.game.mushroom-bounce.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    160.0,
+    84.0
+   ],
+   "source": "Mini-game ideas board",
+   "note": "Card art, 160x84"
+  },
+  "card.game.pollen-path": {
+   "file": "game-cards/card.game.pollen-path.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    160.0,
+    84.0
+   ],
+   "source": "Mini-game ideas board",
+   "note": "Card art, 160x84"
+  },
+  "card.game.seed-shower": {
+   "file": "game-cards/card.game.seed-shower.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    160.0,
+    84.0
+   ],
+   "source": "Mini-game ideas board",
+   "note": "Card art, 160x84"
+  },
+  "card.game.shelf-sort": {
+   "file": "game-cards/card.game.shelf-sort.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    160.0,
+    84.0
+   ],
+   "source": "Mini-game ideas board",
+   "note": "Card art, 160x84"
+  },
+  "card.game.story-time": {
+   "file": "game-cards/card.game.story-time.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    160.0,
+    84.0
+   ],
+   "source": "Mini-game ideas board",
+   "note": "Card art, 160x84"
+  },
+  "card.game.toboggan-run": {
+   "file": "game-cards/card.game.toboggan-run.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    160.0,
+    84.0
+   ],
+   "source": "Mini-game ideas board",
+   "note": "Card art, 160x84"
+  },
+  "card.game.word-burrow": {
+   "file": "game-cards/card.game.word-burrow.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    160.0,
+    84.0
+   ],
+   "source": "Mini-game ideas board",
+   "note": "Card art, 160x84"
+  },
+  "crop.apple-tree.growing": {
+   "file": "crops/crop.apple-tree.growing.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    90.0,
+    110.0
+   ],
+   "placeholder": true
+  },
+  "crop.apple-tree.ready": {
+   "file": "kit/item.apple-tree.svg",
+   "viewBox": [
+    -4.0,
+    -4.0,
+    128.0,
+    158.0
+   ],
+   "note": "Same drawing as item.apple-tree"
+  },
+  "crop.apple-tree.sprout": {
+   "file": "crops/crop.apple-tree.sprout.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    90.0,
+    110.0
+   ],
+   "placeholder": true
+  },
+  "crop.flower-bush.growing": {
+   "file": "crops/crop.flower-bush.growing.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    90.0,
+    110.0
+   ],
+   "placeholder": true
+  },
+  "crop.flower-bush.ready": {
+   "file": "kit/item.flower-bush.svg",
+   "viewBox": [
+    -4.0,
+    -2.0,
+    88.0,
+    48.0
+   ],
+   "note": "Same drawing as item.flower-bush"
+  },
+  "crop.flower-bush.sprout": {
+   "file": "crops/crop.flower-bush.sprout.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    90.0,
+    110.0
+   ],
+   "placeholder": true
+  },
+  "crop.sunflower.growing": {
+   "file": "crops/crop.sunflower.growing.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    90.0,
+    110.0
+   ],
+   "placeholder": true
+  },
+  "crop.sunflower.ready": {
+   "file": "kit/item.sunflower.svg",
+   "viewBox": [
+    -8.0,
+    -6.0,
+    56.0,
+    102.0
+   ],
+   "note": "Same drawing as item.sunflower"
+  },
+  "crop.sunflower.sprout": {
+   "file": "crops/crop.sunflower.sprout.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    90.0,
+    110.0
+   ],
+   "placeholder": true
+  },
+  "food.apple": {
+   "file": "food/food.apple.svg",
+   "viewBox": [
+    4.0,
+    6.0,
+    60.0,
+    60.0
+   ],
+   "source": "Food for Pip board"
+  },
+  "food.broccoli": {
+   "file": "food/food.broccoli.svg",
+   "viewBox": [
+    4.0,
+    6.0,
+    60.0,
+    60.0
+   ],
+   "source": "Food for Pip board"
+  },
+  "food.chamomile-tonic": {
+   "file": "food/food.chamomile-tonic.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    64.0,
+    64.0
+   ],
+   "placeholder": true
+  },
+  "food.cucumber": {
+   "file": "food/food.cucumber.svg",
+   "viewBox": [
+    4.0,
+    6.0,
+    60.0,
+    60.0
+   ],
+   "source": "Food for Pip board"
+  },
+  "food.dried-apricot": {
+   "file": "food/food.dried-apricot.svg",
+   "viewBox": [
+    4.0,
+    6.0,
+    60.0,
+    60.0
+   ],
+   "source": "Food for Pip board"
+  },
+  "food.dried-banana": {
+   "file": "food/food.dried-banana.svg",
+   "viewBox": [
+    4.0,
+    6.0,
+    60.0,
+    60.0
+   ],
+   "source": "Food for Pip board"
+  },
+  "food.flower-bloom": {
+   "file": "food/food.flower-bloom.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    64.0,
+    64.0
+   ],
+   "placeholder": true
+  },
+  "food.goji-berry": {
+   "file": "food/food.goji-berry.svg",
+   "viewBox": [
+    4.0,
+    6.0,
+    60.0,
+    60.0
+   ],
+   "source": "Food for Pip board"
+  },
+  "food.mealworm": {
+   "file": "food/food.mealworm.svg",
+   "viewBox": [
+    4.0,
+    6.0,
+    60.0,
+    60.0
+   ],
+   "source": "Food for Pip board"
+  },
+  "food.pea-flakes": {
+   "file": "food/food.pea-flakes.svg",
+   "viewBox": [
+    4.0,
+    6.0,
+    60.0,
+    60.0
+   ],
+   "source": "Food for Pip board"
+  },
+  "food.pumpkin-seeds": {
+   "file": "food/food.pumpkin-seeds.svg",
+   "viewBox": [
+    4.0,
+    6.0,
+    60.0,
+    60.0
+   ],
+   "source": "Food for Pip board"
+  },
+  "food.sunflower-seeds": {
+   "file": "food/food.sunflower-seeds.svg",
+   "viewBox": [
+    4.0,
+    6.0,
+    60.0,
+    60.0
+   ],
+   "source": "Food for Pip board"
+  },
+  "fx.evolution": {
+   "file": "fx/fx.evolution.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    240.0,
+    240.0
+   ],
+   "placeholder": true
+  },
+  "fx.sand-bath": {
+   "file": "bath/fx.sand-bath.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    240.0,
+    190.0
+   ],
+   "note": "Effects sheet: puffs, grains, sparkles, dusty lines"
+  },
+  "host.buzzby": {
+   "file": "hosts/host.buzzby.svg",
+   "viewBox": [
+    -44.0,
+    -62.0,
+    100.0,
+    96.0
+   ],
+   "source": "Friends of Pipwood Hollow board"
+  },
+  "host.freddie": {
+   "file": "hosts/host.freddie.svg",
+   "viewBox": [
+    -56.0,
+    -66.0,
+    112.0,
+    80.0
+   ],
+   "source": "Friends of Pipwood Hollow board"
+  },
+  "host.molly": {
+   "file": "hosts/host.molly.svg",
+   "viewBox": [
+    -42.0,
+    -94.0,
+    84.0,
+    102.0
+   ],
+   "source": "Friends of Pipwood Hollow board"
+  },
+  "host.professor-hoot": {
+   "file": "hosts/host.professor-hoot.svg",
+   "viewBox": [
+    -52.0,
+    -92.0,
+    104.0,
+    106.0
+   ],
+   "source": "Friends of Pipwood Hollow board"
+  },
+  "host.rosie": {
+   "file": "hosts/host.rosie.svg",
+   "viewBox": [
+    -34.0,
+    -112.0,
+    72.0,
+    120.0
+   ],
+   "source": "Friends of Pipwood Hollow board"
+  },
+  "host.shelly": {
+   "file": "hosts/host.shelly.svg",
+   "viewBox": [
+    -52.0,
+    -80.0,
+    110.0,
+    92.0
+   ],
+   "source": "Friends of Pipwood Hollow board"
+  },
+  "icon.apple": {
+   "file": "icons/icon.apple.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    24.0,
+    24.0
+   ],
+   "source": "Style guide icon set"
+  },
+  "icon.bag": {
+   "file": "icons/icon.bag.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    24.0,
+    24.0
+   ],
+   "source": "Style guide icon set"
+  },
+  "icon.basket": {
+   "file": "icons/icon.basket.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    24.0,
+    24.0
+   ],
+   "source": "Style guide icon set"
+  },
+  "icon.bell": {
+   "file": "icons/icon.bell.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    24.0,
+    24.0
+   ],
+   "source": "Style guide icon set"
+  },
+  "icon.bolt": {
+   "file": "icons/icon.bolt.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    24.0,
+    24.0
+   ],
+   "source": "Style guide icon set"
+  },
+  "icon.book": {
+   "file": "icons/icon.book.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    24.0,
+    24.0
+   ],
+   "source": "Style guide icon set"
+  },
+  "icon.bowl": {
+   "file": "icons/icon.bowl.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    24.0,
+    24.0
+   ],
+   "source": "Style guide icon set"
+  },
+  "icon.brush": {
+   "file": "icons/icon.brush.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    24.0,
+    24.0
+   ],
+   "source": "Style guide icon set"
+  },
+  "icon.bubbles": {
+   "file": "icons/icon.bubbles.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    24.0,
+    24.0
+   ],
+   "source": "Style guide icon set"
+  },
+  "icon.camera": {
+   "file": "icons/icon.camera.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    24.0,
+    24.0
+   ],
+   "source": "Style guide icon set"
+  },
+  "icon.clipboard": {
+   "file": "icons/icon.clipboard.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    24.0,
+    24.0
+   ],
+   "source": "Style guide icon set"
+  },
+  "icon.clock": {
+   "file": "icons/icon.clock.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    24.0,
+    24.0
+   ],
+   "source": "Style guide icon set"
+  },
+  "icon.compass": {
+   "file": "icons/icon.compass.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    24.0,
+    24.0
+   ],
+   "source": "Style guide icon set"
+  },
+  "icon.dew": {
+   "file": "icons/icon.dew.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    24.0,
+    24.0
+   ],
+   "source": "Style guide icon set"
+  },
+  "icon.gear": {
+   "file": "icons/icon.gear.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    24.0,
+    24.0
+   ],
+   "source": "Style guide icon set"
+  },
+  "icon.gift": {
+   "file": "icons/icon.gift.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    24.0,
+    24.0
+   ],
+   "source": "Style guide icon set"
+  },
+  "icon.heart": {
+   "file": "icons/icon.heart.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    24.0,
+    24.0
+   ],
+   "source": "Style guide icon set"
+  },
+  "icon.home": {
+   "file": "icons/icon.home.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    24.0,
+    24.0
+   ],
+   "source": "Style guide icon set"
+  },
+  "icon.lock": {
+   "file": "icons/icon.lock.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    24.0,
+    24.0
+   ],
+   "source": "Style guide icon set"
+  },
+  "icon.map": {
+   "file": "icons/icon.map.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    24.0,
+    24.0
+   ],
+   "source": "Style guide icon set"
+  },
+  "icon.moon": {
+   "file": "icons/icon.moon.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    24.0,
+    24.0
+   ],
+   "source": "Style guide icon set"
+  },
+  "icon.paw": {
+   "file": "icons/icon.paw.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    24.0,
+    24.0
+   ],
+   "source": "Style guide icon set"
+  },
+  "icon.pencil": {
+   "file": "icons/icon.pencil.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    24.0,
+    24.0
+   ],
+   "source": "Style guide icon set"
+  },
+  "icon.pin": {
+   "file": "icons/icon.pin.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    24.0,
+    24.0
+   ],
+   "source": "Style guide icon set"
+  },
+  "icon.sandbath": {
+   "file": "icons/icon.sandbath.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    24.0,
+    24.0
+   ],
+   "source": "Style guide icon set"
+  },
+  "icon.scarf.cocoa-sky": {
+   "file": "outfits/icon.scarf.cocoa-sky.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    80.0,
+    82.0
+   ],
+   "source": "Coats board"
+  },
+  "icon.scarf.confetti-marl": {
+   "file": "outfits/icon.scarf.confetti-marl.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    80.0,
+    82.0
+   ],
+   "source": "Coats board"
+  },
+  "icon.scarf.coral-knit": {
+   "file": "outfits/icon.scarf.coral-knit.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    80.0,
+    82.0
+   ],
+   "source": "Coats board"
+  },
+  "icon.scarf.marmalade": {
+   "file": "outfits/icon.scarf.marmalade.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    80.0,
+    82.0
+   ],
+   "source": "Coats board"
+  },
+  "icon.scarf.peppermint": {
+   "file": "outfits/icon.scarf.peppermint.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    80.0,
+    82.0
+   ],
+   "source": "Coats board"
+  },
+  "icon.scarf.raspberry": {
+   "file": "outfits/icon.scarf.raspberry.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    80.0,
+    82.0
+   ],
+   "source": "Coats board"
+  },
+  "icon.seed": {
+   "file": "icons/icon.seed.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    24.0,
+    24.0
+   ],
+   "source": "Style guide icon set"
+  },
+  "icon.seeds": {
+   "file": "icons/icon.seeds.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    24.0,
+    24.0
+   ],
+   "source": "Style guide icon set"
+  },
+  "icon.sprout": {
+   "file": "icons/icon.sprout.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    24.0,
+    24.0
+   ],
+   "source": "Style guide icon set"
+  },
+  "icon.star": {
+   "file": "icons/icon.star.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    24.0,
+    24.0
+   ],
+   "source": "Style guide icon set"
+  },
+  "icon.sun": {
+   "file": "icons/icon.sun.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    24.0,
+    24.0
+   ],
+   "source": "Style guide icon set"
+  },
+  "icon.tap": {
+   "file": "icons/icon.tap.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    24.0,
+    24.0
+   ],
+   "source": "Style guide icon set"
+  },
+  "icon.trowel": {
+   "file": "icons/icon.trowel.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    24.0,
+    24.0
+   ],
+   "source": "Style guide icon set"
+  },
+  "icon.wheel": {
+   "file": "icons/icon.wheel.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    24.0,
+    24.0
+   ],
+   "source": "Style guide icon set"
+  },
+  "icon.yarn": {
+   "file": "icons/icon.yarn.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    24.0,
+    24.0
+   ],
+   "source": "Style guide icon set"
+  },
+  "item.apple-tree": {
+   "file": "kit/item.apple-tree.svg",
+   "viewBox": [
+    -4.0,
+    -4.0,
+    128.0,
+    158.0
+   ],
+   "source": "World kit board"
+  },
+  "item.basket-bed": {
+   "file": "kit/item.basket-bed.svg",
+   "viewBox": [
+    -6.0,
+    -16.0,
+    142.0,
+    104.0
+   ],
+   "source": "World kit board"
+  },
+  "item.berry-bowl": {
+   "file": "kit/item.berry-bowl.svg",
+   "viewBox": [
+    -4.0,
+    -6.0,
+    52.0,
+    34.0
+   ],
+   "source": "World kit board"
+  },
+  "item.bird-of-paradise": {
+   "file": "kit/item.bird-of-paradise.svg",
+   "viewBox": [
+    -6.0,
+    -26.0,
+    124.0,
+    210.0
+   ],
+   "source": "World kit board"
+  },
+  "item.braided-rug": {
+   "file": "kit/item.braided-rug.svg",
+   "viewBox": [
+    -170.0,
+    -66.0,
+    340.0,
+    132.0
+   ],
+   "source": "Home board (room-size rug)"
+  },
+  "item.cactus-trio": {
+   "file": "kit/item.cactus-trio.svg",
+   "viewBox": [
+    -4.0,
+    2.0,
+    128.0,
+    88.0
+   ],
+   "source": "World kit board"
+  },
+  "item.campfire": {
+   "file": "kit/item.campfire.svg",
+   "viewBox": [
+    0.0,
+    1.0,
+    64.0,
+    62.0
+   ],
+   "source": "Garden board (C2b design)"
+  },
+  "item.fairy-lights": {
+   "file": "kit/item.fairy-lights.svg",
+   "viewBox": [
+    -6.0,
+    -6.0,
+    152.0,
+    52.0
+   ],
+   "source": "World kit board"
+  },
+  "item.festival-bunting": {
+   "file": "kit/item.festival-bunting.svg",
+   "viewBox": [
+    -6.0,
+    -6.0,
+    272.0,
+    60.0
+   ],
+   "source": "World kit board"
+  },
+  "item.fiddle-leaf-fig": {
+   "file": "kit/item.fiddle-leaf-fig.svg",
+   "viewBox": [
+    -8.0,
+    -30.0,
+    96.0,
+    186.0
+   ],
+   "source": "World kit board"
+  },
+  "item.flower-bush": {
+   "file": "kit/item.flower-bush.svg",
+   "viewBox": [
+    -4.0,
+    -2.0,
+    88.0,
+    48.0
+   ],
+   "source": "World kit board"
+  },
+  "item.gingham-armchair": {
+   "file": "kit/item.gingham-armchair.svg",
+   "viewBox": [
+    -12.0,
+    -2.0,
+    128.0,
+    100.0
+   ],
+   "source": "Sofa collection board"
+  },
+  "item.glowcap-jar": {
+   "file": "kit/item.glowcap-jar.svg",
+   "viewBox": [
+    -2.0,
+    4.0,
+    92.0,
+    122.0
+   ],
+   "source": "World kit board"
+  },
+  "item.golden-pothos": {
+   "file": "kit/item.golden-pothos.svg",
+   "viewBox": [
+    -6.0,
+    -16.0,
+    92.0,
+    150.0
+   ],
+   "source": "World kit board"
+  },
+  "item.hanging-fern": {
+   "file": "kit/item.hanging-fern.svg",
+   "viewBox": [
+    -20.0,
+    -4.0,
+    100.0,
+    116.0
+   ],
+   "source": "World kit board"
+  },
+  "item.jam-jar-shelf": {
+   "file": "kit/item.jam-jar-shelf.svg",
+   "viewBox": [
+    -6.0,
+    -8.0,
+    122.0,
+    62.0
+   ],
+   "source": "World kit board"
+  },
+  "item.landmark-bramble-market": {
+   "file": "map/item.landmark-bramble-market.svg",
+   "viewBox": [
+    -6.0,
+    -6.0,
+    132.0,
+    112.0
+   ],
+   "source": "World kit board"
+  },
+  "item.landmark-lantern-hill": {
+   "file": "map/item.landmark-lantern-hill.svg",
+   "viewBox": [
+    -6.0,
+    -8.0,
+    142.0,
+    94.0
+   ],
+   "source": "World kit board"
+  },
+  "item.landmark-old-oak-library": {
+   "file": "map/item.landmark-old-oak-library.svg",
+   "viewBox": [
+    -6.0,
+    -6.0,
+    152.0,
+    162.0
+   ],
+   "source": "World kit board"
+  },
+  "item.lavender-pail": {
+   "file": "kit/item.lavender-pail.svg",
+   "viewBox": [
+    -4.0,
+    -8.0,
+    74.0,
+    108.0
+   ],
+   "source": "World kit board"
+  },
+  "item.leaf-clock": {
+   "file": "kit/item.leaf-clock.svg",
+   "viewBox": [
+    -28.0,
+    -32.0,
+    56.0,
+    60.0
+   ],
+   "source": "World kit board"
+  },
+  "item.lemon-tree": {
+   "file": "kit/item.lemon-tree.svg",
+   "viewBox": [
+    -2.0,
+    -2.0,
+    116.0,
+    190.0
+   ],
+   "source": "World kit board"
+  },
+  "item.lily-pond": {
+   "file": "kit/item.lily-pond.svg",
+   "viewBox": [
+    -2.0,
+    -4.0,
+    174.0,
+    84.0
+   ],
+   "source": "World kit board"
+  },
+  "item.mailbox": {
+   "file": "kit/item.mailbox.svg",
+   "viewBox": [
+    -8.0,
+    -4.0,
+    54.0,
+    74.0
+   ],
+   "source": "World kit board"
+  },
+  "item.meadow-painting": {
+   "file": "kit/item.meadow-painting.svg",
+   "viewBox": [
+    -8.0,
+    -6.0,
+    76.0,
+    66.0
+   ],
+   "source": "World kit board"
+  },
+  "item.moonflower-trellis": {
+   "file": "kit/item.moonflower-trellis.svg",
+   "viewBox": [
+    -2.0,
+    -2.0,
+    114.0,
+    178.0
+   ],
+   "source": "World kit board"
+  },
+  "item.moss-terrarium": {
+   "file": "kit/item.moss-terrarium.svg",
+   "viewBox": [
+    -2.0,
+    2.0,
+    88.0,
+    124.0
+   ],
+   "source": "World kit board"
+  },
+  "item.moth-orchid": {
+   "file": "kit/item.moth-orchid.svg",
+   "viewBox": [
+    0.0,
+    4.0,
+    84.0,
+    118.0
+   ],
+   "source": "World kit board"
+  },
+  "item.oak-bookshelf": {
+   "file": "kit/item.oak-bookshelf.svg",
+   "viewBox": [
+    -14.0,
+    -4.0,
+    124.0,
+    158.0
+   ],
+   "source": "World kit board"
+  },
+  "item.picket-fence": {
+   "file": "kit/item.picket-fence.svg",
+   "viewBox": [
+    -4.0,
+    -4.0,
+    116.0,
+    52.0
+   ],
+   "source": "World kit board"
+  },
+  "item.picnic-set": {
+   "file": "kit/item.picnic-set.svg",
+   "viewBox": [
+    -4.0,
+    -4.0,
+    130.0,
+    64.0
+   ],
+   "source": "World kit board"
+  },
+  "item.pine-bonsai": {
+   "file": "kit/item.pine-bonsai.svg",
+   "viewBox": [
+    -2.0,
+    -6.0,
+    116.0,
+    98.0
+   ],
+   "source": "World kit board"
+  },
+  "item.pot-belly-stove": {
+   "file": "kit/item.pot-belly-stove.svg",
+   "viewBox": [
+    -14.0,
+    -6.0,
+    98.0,
+    152.0
+   ],
+   "source": "World kit board"
+  },
+  "item.pot-house": {
+   "file": "kit/item.pot-house.svg",
+   "viewBox": [
+    -6.0,
+    -10.0,
+    250.0,
+    306.0
+   ],
+   "source": "World kit board"
+  },
+  "item.potted-monstera": {
+   "file": "kit/item.potted-monstera.svg",
+   "viewBox": [
+    -34.0,
+    -48.0,
+    142.0,
+    144.0
+   ],
+   "source": "World kit board"
+  },
+  "item.round-ivy-window": {
+   "file": "kit/item.round-ivy-window.svg",
+   "viewBox": [
+    -6.0,
+    -6.0,
+    112.0,
+    112.0
+   ],
+   "source": "World kit board"
+  },
+  "item.signpost": {
+   "file": "kit/item.signpost.svg",
+   "viewBox": [
+    -14.0,
+    -2.0,
+    80.0,
+    80.0
+   ],
+   "source": "World kit board"
+  },
+  "item.snake-plant": {
+   "file": "kit/item.snake-plant.svg",
+   "viewBox": [
+    -4.0,
+    -22.0,
+    88.0,
+    152.0
+   ],
+   "source": "World kit board"
+  },
+  "item.sofa-button-back-rose": {
+   "file": "kit/item.sofa-button-back-rose.svg",
+   "viewBox": [
+    -12.0,
+    6.0,
+    208.0,
+    104.0
+   ],
+   "source": "Sofa collection board"
+  },
+  "item.sofa-button-back-sage": {
+   "file": "kit/item.sofa-button-back-sage.svg",
+   "viewBox": [
+    -12.0,
+    6.0,
+    208.0,
+    104.0
+   ],
+   "source": "Sofa collection board"
+  },
+  "item.sofa-rolled-arm-cocoa": {
+   "file": "kit/item.sofa-rolled-arm-cocoa.svg",
+   "viewBox": [
+    -12.0,
+    6.0,
+    208.0,
+    104.0
+   ],
+   "source": "Sofa collection board"
+  },
+  "item.sofa-rolled-arm-lilac": {
+   "file": "kit/item.sofa-rolled-arm-lilac.svg",
+   "viewBox": [
+    -12.0,
+    6.0,
+    208.0,
+    104.0
+   ],
+   "source": "Sofa collection board"
+  },
+  "item.sofa-track-denim": {
+   "file": "kit/item.sofa-track-denim.svg",
+   "viewBox": [
+    -12.0,
+    6.0,
+    208.0,
+    104.0
+   ],
+   "source": "Sofa collection board"
+  },
+  "item.sofa-track-mustard": {
+   "file": "kit/item.sofa-track-mustard.svg",
+   "viewBox": [
+    -12.0,
+    6.0,
+    208.0,
+    104.0
+   ],
+   "source": "Sofa collection board"
+  },
+  "item.stump-stool": {
+   "file": "kit/item.stump-stool.svg",
+   "viewBox": [
+    -8.0,
+    -6.0,
+    64.0,
+    58.0
+   ],
+   "source": "World kit board"
+  },
+  "item.sunflower": {
+   "file": "kit/item.sunflower.svg",
+   "viewBox": [
+    -8.0,
+    -6.0,
+    56.0,
+    102.0
+   ],
+   "source": "World kit board"
+  },
+  "item.tea-for-two": {
+   "file": "kit/item.tea-for-two.svg",
+   "viewBox": [
+    -6.0,
+    -6.0,
+    132.0,
+    108.0
+   ],
+   "source": "World kit board"
+  },
+  "item.toadstool-lamp": {
+   "file": "kit/item.toadstool-lamp.svg",
+   "viewBox": [
+    -14.0,
+    -12.0,
+    78.0,
+    92.0
+   ],
+   "source": "World kit board"
+  },
+  "item.veggie-bed": {
+   "file": "kit/item.veggie-bed.svg",
+   "viewBox": [
+    -6.0,
+    -6.0,
+    142.0,
+    66.0
+   ],
+   "source": "World kit board",
+   "note": "The drawing has carrots and cabbages built in; crops planted on it are drawn on top"
+  },
+  "item.watering-can": {
+   "file": "kit/item.watering-can.svg",
+   "viewBox": [
+    -10.0,
+    -4.0,
+    84.0,
+    50.0
+   ],
+   "source": "World kit board"
+  },
+  "item.yarn-ball": {
+   "file": "kit/item.yarn-ball.svg",
+   "viewBox": [
+    -4.0,
+    -4.0,
+    50.0,
+    36.0
+   ],
+   "source": "World kit board"
+  },
+  "pip.any.wild-grey.bath-sit.clean": {
+   "file": "pip-poses/pip.any.wild-grey.bath-sit.clean.svg",
+   "viewBox": [
+    20.0,
+    10.0,
+    160.0,
+    190.0
+   ],
+   "note": "Clean 100%"
+  },
+  "pip.any.wild-grey.bath-sit.dusty": {
+   "file": "pip-poses/pip.any.wild-grey.bath-sit.dusty.svg",
+   "viewBox": [
+    20.0,
+    10.0,
+    160.0,
+    190.0
+   ],
+   "note": "Clean 20%, specks at full strength"
+  },
+  "pip.any.wild-grey.bath-sit.getting-there": {
+   "file": "pip-poses/pip.any.wild-grey.bath-sit.getting-there.svg",
+   "viewBox": [
+    20.0,
+    10.0,
+    160.0,
+    190.0
+   ],
+   "note": "Clean 62%, specks fading"
+  },
+  "pip.any.wild-grey.eat.1": {
+   "file": "pip-poses/pip.any.wild-grey.eat.1.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    200.0,
+    210.0
+   ],
+   "placeholder": true,
+   "anchors": {
+    "feet": [
+     100,
+     196
+    ]
+   }
+  },
+  "pip.any.wild-grey.eat.2": {
+   "file": "pip-poses/pip.any.wild-grey.eat.2.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    200.0,
+    210.0
+   ],
+   "placeholder": true,
+   "anchors": {
+    "feet": [
+     100,
+     196
+    ]
+   }
+  },
+  "pip.any.wild-grey.eat.3": {
+   "file": "pip-poses/pip.any.wild-grey.eat.3.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    200.0,
+    210.0
+   ],
+   "placeholder": true,
+   "anchors": {
+    "feet": [
+     100,
+     196
+    ]
+   }
+  },
+  "pip.any.wild-grey.poorly": {
+   "file": "pip-poses/pip.any.wild-grey.poorly.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    200.0,
+    210.0
+   ],
+   "placeholder": true,
+   "anchors": {
+    "feet": [
+     100,
+     196
+    ]
+   }
+  },
+  "pip.any.wild-grey.roll.1": {
+   "file": "pip-poses/pip.any.wild-grey.roll.1.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    240.0,
+    220.0
+   ],
+   "note": "Sit. 6 frames at 120 ms."
+  },
+  "pip.any.wild-grey.roll.2": {
+   "file": "pip-poses/pip.any.wild-grey.roll.2.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    240.0,
+    220.0
+   ],
+   "note": "Tip over. 6 frames at 120 ms."
+  },
+  "pip.any.wild-grey.roll.3": {
+   "file": "pip-poses/pip.any.wild-grey.roll.3.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    240.0,
+    220.0
+   ],
+   "note": "On the side. 6 frames at 120 ms."
+  },
+  "pip.any.wild-grey.roll.4": {
+   "file": "pip-poses/pip.any.wild-grey.roll.4.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    240.0,
+    220.0
+   ],
+   "note": "Belly up. 6 frames at 120 ms."
+  },
+  "pip.any.wild-grey.roll.5": {
+   "file": "pip-poses/pip.any.wild-grey.roll.5.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    240.0,
+    220.0
+   ],
+   "note": "Other side. 6 frames at 120 ms."
+  },
+  "pip.any.wild-grey.roll.6": {
+   "file": "pip-poses/pip.any.wild-grey.roll.6.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    240.0,
+    220.0
+   ],
+   "note": "Shake off. 6 frames at 120 ms."
+  },
+  "pip.any.wild-grey.run.1": {
+   "file": "pip-poses/pip.any.wild-grey.run.1.svg",
+   "viewBox": [
+    30.0,
+    20.0,
+    160.0,
+    140.0
+   ],
+   "note": "Run cycle on its own (side view), for walks. 6 frames at 10 fps."
+  },
+  "pip.any.wild-grey.run.2": {
+   "file": "pip-poses/pip.any.wild-grey.run.2.svg",
+   "viewBox": [
+    30.0,
+    20.0,
+    160.0,
+    140.0
+   ],
+   "note": "Run cycle on its own (side view), for walks. 6 frames at 10 fps."
+  },
+  "pip.any.wild-grey.run.3": {
+   "file": "pip-poses/pip.any.wild-grey.run.3.svg",
+   "viewBox": [
+    30.0,
+    20.0,
+    160.0,
+    140.0
+   ],
+   "note": "Run cycle on its own (side view), for walks. 6 frames at 10 fps."
+  },
+  "pip.any.wild-grey.run.4": {
+   "file": "pip-poses/pip.any.wild-grey.run.4.svg",
+   "viewBox": [
+    30.0,
+    20.0,
+    160.0,
+    140.0
+   ],
+   "note": "Run cycle on its own (side view), for walks. 6 frames at 10 fps."
+  },
+  "pip.any.wild-grey.run.5": {
+   "file": "pip-poses/pip.any.wild-grey.run.5.svg",
+   "viewBox": [
+    30.0,
+    20.0,
+    160.0,
+    140.0
+   ],
+   "note": "Run cycle on its own (side view), for walks. 6 frames at 10 fps."
+  },
+  "pip.any.wild-grey.run.6": {
+   "file": "pip-poses/pip.any.wild-grey.run.6.svg",
+   "viewBox": [
+    30.0,
+    20.0,
+    160.0,
+    140.0
+   ],
+   "note": "Run cycle on its own (side view), for walks. 6 frames at 10 fps."
+  },
+  "pip.any.wild-grey.sleep": {
+   "file": "pip-poses/pip.any.wild-grey.sleep.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    200.0,
+    210.0
+   ],
+   "placeholder": true,
+   "anchors": {
+    "feet": [
+     100,
+     196
+    ]
+   }
+  },
+  "pip.any.wild-grey.wheel-run.1": {
+   "file": "pip-poses/pip.any.wild-grey.wheel-run.1.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    220.0,
+    250.0
+   ],
+   "note": "Pip running on the wheel, with speed lines. Same 220x250 space as wheel.* (hub at 110,112): draw on top of the wheel."
+  },
+  "pip.any.wild-grey.wheel-run.2": {
+   "file": "pip-poses/pip.any.wild-grey.wheel-run.2.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    220.0,
+    250.0
+   ],
+   "note": "Pip running on the wheel, with speed lines. Same 220x250 space as wheel.* (hub at 110,112): draw on top of the wheel."
+  },
+  "pip.any.wild-grey.wheel-run.3": {
+   "file": "pip-poses/pip.any.wild-grey.wheel-run.3.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    220.0,
+    250.0
+   ],
+   "note": "Pip running on the wheel, with speed lines. Same 220x250 space as wheel.* (hub at 110,112): draw on top of the wheel."
+  },
+  "pip.any.wild-grey.wheel-run.4": {
+   "file": "pip-poses/pip.any.wild-grey.wheel-run.4.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    220.0,
+    250.0
+   ],
+   "note": "Pip running on the wheel, with speed lines. Same 220x250 space as wheel.* (hub at 110,112): draw on top of the wheel."
+  },
+  "pip.any.wild-grey.wheel-run.5": {
+   "file": "pip-poses/pip.any.wild-grey.wheel-run.5.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    220.0,
+    250.0
+   ],
+   "note": "Pip running on the wheel, with speed lines. Same 220x250 space as wheel.* (hub at 110,112): draw on top of the wheel."
+  },
+  "pip.any.wild-grey.wheel-run.6": {
+   "file": "pip-poses/pip.any.wild-grey.wheel-run.6.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    220.0,
+    250.0
+   ],
+   "note": "Pip running on the wheel, with speed lines. Same 220x250 space as wheel.* (hub at 110,112): draw on top of the wheel."
+  },
+  "pip.berry.black-eyed-cream.stand": {
+   "file": "pip/pip.berry.black-eyed-cream.stand.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    200.0,
+    210.0
+   ],
+   "anchors": {
+    "feet": [
+     100,
+     196
+    ],
+    "avatar": [
+     34,
+     40,
+     132,
+     132
+    ]
+   },
+   "generated": true,
+   "note": "Recoloured from wild grey"
+  },
+  "pip.berry.black.stand": {
+   "file": "pip/pip.berry.black.stand.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    200.0,
+    210.0
+   ],
+   "anchors": {
+    "feet": [
+     100,
+     196
+    ],
+    "avatar": [
+     34,
+     40,
+     132,
+     132
+    ]
+   },
+   "generated": true,
+   "note": "Recoloured from wild grey; missing white bib and paws"
+  },
+  "pip.berry.cinnamon.stand": {
+   "file": "pip/pip.berry.cinnamon.stand.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    200.0,
+    210.0
+   ],
+   "anchors": {
+    "feet": [
+     100,
+     196
+    ],
+    "avatar": [
+     34,
+     40,
+     132,
+     132
+    ]
+   },
+   "generated": true,
+   "note": "Recoloured from wild grey; missing ruby eyes"
+  },
+  "pip.berry.dove.stand": {
+   "file": "pip/pip.berry.dove.stand.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    200.0,
+    210.0
+   ],
+   "anchors": {
+    "feet": [
+     100,
+     196
+    ],
+    "avatar": [
+     34,
+     40,
+     132,
+     132
+    ]
+   },
+   "generated": true,
+   "note": "Recoloured from wild grey; missing ruby eyes"
+  },
+  "pip.berry.golden-banded.stand": {
+   "file": "pip/pip.berry.golden-banded.stand.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    200.0,
+    210.0
+   ],
+   "anchors": {
+    "feet": [
+     100,
+     196
+    ],
+    "avatar": [
+     34,
+     40,
+     132,
+     132
+    ]
+   },
+   "generated": true,
+   "note": "Recoloured from wild grey; missing white middle band"
+  },
+  "pip.berry.golden.stand": {
+   "file": "pip/pip.berry.golden.stand.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    200.0,
+    210.0
+   ],
+   "anchors": {
+    "feet": [
+     100,
+     196
+    ],
+    "avatar": [
+     34,
+     40,
+     132,
+     132
+    ]
+   },
+   "source": "Coats board"
+  },
+  "pip.berry.pearl.stand": {
+   "file": "pip/pip.berry.pearl.stand.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    200.0,
+    210.0
+   ],
+   "anchors": {
+    "feet": [
+     100,
+     196
+    ],
+    "avatar": [
+     34,
+     40,
+     132,
+     132
+    ]
+   },
+   "generated": true,
+   "note": "Recoloured from wild grey"
+  },
+  "pip.berry.sable.stand": {
+   "file": "pip/pip.berry.sable.stand.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    200.0,
+    210.0
+   ],
+   "anchors": {
+    "feet": [
+     100,
+     196
+    ],
+    "avatar": [
+     34,
+     40,
+     132,
+     132
+    ]
+   },
+   "generated": true,
+   "note": "Recoloured from wild grey; missing cream eye rings"
+  },
+  "pip.berry.tortoiseshell.stand": {
+   "file": "pip/pip.berry.tortoiseshell.stand.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    200.0,
+    210.0
+   ],
+   "anchors": {
+    "feet": [
+     100,
+     196
+    ],
+    "avatar": [
+     34,
+     40,
+     132,
+     132
+    ]
+   },
+   "generated": true,
+   "note": "Recoloured from wild grey; missing gold and black patches"
+  },
+  "pip.berry.wild-grey.stand": {
+   "file": "pip/pip.berry.wild-grey.stand.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    200.0,
+    210.0
+   ],
+   "anchors": {
+    "feet": [
+     100,
+     196
+    ],
+    "avatar": [
+     34,
+     40,
+     132,
+     132
+    ]
+   },
+   "source": "Pip's growth line"
+  },
+  "pip.blossom.black-eyed-cream.stand": {
+   "file": "pip/pip.blossom.black-eyed-cream.stand.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    200.0,
+    210.0
+   ],
+   "anchors": {
+    "feet": [
+     100,
+     196
+    ],
+    "avatar": [
+     34,
+     40,
+     132,
+     132
+    ]
+   },
+   "generated": true,
+   "note": "Recoloured from wild grey"
+  },
+  "pip.blossom.black.stand": {
+   "file": "pip/pip.blossom.black.stand.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    200.0,
+    210.0
+   ],
+   "anchors": {
+    "feet": [
+     100,
+     196
+    ],
+    "avatar": [
+     34,
+     40,
+     132,
+     132
+    ]
+   },
+   "generated": true,
+   "note": "Recoloured from wild grey; missing white bib and paws"
+  },
+  "pip.blossom.cinnamon.stand": {
+   "file": "pip/pip.blossom.cinnamon.stand.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    200.0,
+    210.0
+   ],
+   "anchors": {
+    "feet": [
+     100,
+     196
+    ],
+    "avatar": [
+     34,
+     40,
+     132,
+     132
+    ]
+   },
+   "generated": true,
+   "note": "Recoloured from wild grey; missing ruby eyes"
+  },
+  "pip.blossom.dove.stand": {
+   "file": "pip/pip.blossom.dove.stand.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    200.0,
+    210.0
+   ],
+   "anchors": {
+    "feet": [
+     100,
+     196
+    ],
+    "avatar": [
+     34,
+     40,
+     132,
+     132
+    ]
+   },
+   "generated": true,
+   "note": "Recoloured from wild grey; missing ruby eyes"
+  },
+  "pip.blossom.golden-banded.stand": {
+   "file": "pip/pip.blossom.golden-banded.stand.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    200.0,
+    210.0
+   ],
+   "anchors": {
+    "feet": [
+     100,
+     196
+    ],
+    "avatar": [
+     34,
+     40,
+     132,
+     132
+    ]
+   },
+   "generated": true,
+   "note": "Recoloured from wild grey; missing white middle band"
+  },
+  "pip.blossom.golden.stand": {
+   "file": "pip/pip.blossom.golden.stand.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    200.0,
+    210.0
+   ],
+   "anchors": {
+    "feet": [
+     100,
+     196
+    ],
+    "avatar": [
+     34,
+     40,
+     132,
+     132
+    ]
+   },
+   "source": "Coats board"
+  },
+  "pip.blossom.pearl.stand": {
+   "file": "pip/pip.blossom.pearl.stand.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    200.0,
+    210.0
+   ],
+   "anchors": {
+    "feet": [
+     100,
+     196
+    ],
+    "avatar": [
+     34,
+     40,
+     132,
+     132
+    ]
+   },
+   "generated": true,
+   "note": "Recoloured from wild grey"
+  },
+  "pip.blossom.sable.stand": {
+   "file": "pip/pip.blossom.sable.stand.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    200.0,
+    210.0
+   ],
+   "anchors": {
+    "feet": [
+     100,
+     196
+    ],
+    "avatar": [
+     34,
+     40,
+     132,
+     132
+    ]
+   },
+   "generated": true,
+   "note": "Recoloured from wild grey; missing cream eye rings"
+  },
+  "pip.blossom.tortoiseshell.stand": {
+   "file": "pip/pip.blossom.tortoiseshell.stand.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    200.0,
+    210.0
+   ],
+   "anchors": {
+    "feet": [
+     100,
+     196
+    ],
+    "avatar": [
+     34,
+     40,
+     132,
+     132
+    ]
+   },
+   "generated": true,
+   "note": "Recoloured from wild grey; missing gold and black patches"
+  },
+  "pip.blossom.wild-grey.stand": {
+   "file": "pip/pip.blossom.wild-grey.stand.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    200.0,
+    210.0
+   ],
+   "anchors": {
+    "feet": [
+     100,
+     196
+    ],
+    "avatar": [
+     34,
+     40,
+     132,
+     132
+    ]
+   },
+   "source": "Pip's growth line"
+  },
+  "pip.forest.black-eyed-cream.stand": {
+   "file": "pip/pip.forest.black-eyed-cream.stand.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    200.0,
+    210.0
+   ],
+   "anchors": {
+    "feet": [
+     100,
+     196
+    ],
+    "avatar": [
+     34,
+     40,
+     132,
+     132
+    ]
+   },
+   "generated": true,
+   "note": "Recoloured from wild grey"
+  },
+  "pip.forest.black.stand": {
+   "file": "pip/pip.forest.black.stand.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    200.0,
+    210.0
+   ],
+   "anchors": {
+    "feet": [
+     100,
+     196
+    ],
+    "avatar": [
+     34,
+     40,
+     132,
+     132
+    ]
+   },
+   "generated": true,
+   "note": "Recoloured from wild grey; missing white bib and paws"
+  },
+  "pip.forest.cinnamon.stand": {
+   "file": "pip/pip.forest.cinnamon.stand.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    200.0,
+    210.0
+   ],
+   "anchors": {
+    "feet": [
+     100,
+     196
+    ],
+    "avatar": [
+     34,
+     40,
+     132,
+     132
+    ]
+   },
+   "generated": true,
+   "note": "Recoloured from wild grey; missing ruby eyes"
+  },
+  "pip.forest.dove.stand": {
+   "file": "pip/pip.forest.dove.stand.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    200.0,
+    210.0
+   ],
+   "anchors": {
+    "feet": [
+     100,
+     196
+    ],
+    "avatar": [
+     34,
+     40,
+     132,
+     132
+    ]
+   },
+   "generated": true,
+   "note": "Recoloured from wild grey; missing ruby eyes"
+  },
+  "pip.forest.golden-banded.stand": {
+   "file": "pip/pip.forest.golden-banded.stand.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    200.0,
+    210.0
+   ],
+   "anchors": {
+    "feet": [
+     100,
+     196
+    ],
+    "avatar": [
+     34,
+     40,
+     132,
+     132
+    ]
+   },
+   "generated": true,
+   "note": "Recoloured from wild grey; missing white middle band"
+  },
+  "pip.forest.golden.stand": {
+   "file": "pip/pip.forest.golden.stand.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    200.0,
+    210.0
+   ],
+   "anchors": {
+    "feet": [
+     100,
+     196
+    ],
+    "avatar": [
+     34,
+     40,
+     132,
+     132
+    ]
+   },
+   "source": "Coats board"
+  },
+  "pip.forest.pearl.stand": {
+   "file": "pip/pip.forest.pearl.stand.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    200.0,
+    210.0
+   ],
+   "anchors": {
+    "feet": [
+     100,
+     196
+    ],
+    "avatar": [
+     34,
+     40,
+     132,
+     132
+    ]
+   },
+   "generated": true,
+   "note": "Recoloured from wild grey"
+  },
+  "pip.forest.sable.stand": {
+   "file": "pip/pip.forest.sable.stand.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    200.0,
+    210.0
+   ],
+   "anchors": {
+    "feet": [
+     100,
+     196
+    ],
+    "avatar": [
+     34,
+     40,
+     132,
+     132
+    ]
+   },
+   "generated": true,
+   "note": "Recoloured from wild grey; missing cream eye rings"
+  },
+  "pip.forest.tortoiseshell.stand": {
+   "file": "pip/pip.forest.tortoiseshell.stand.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    200.0,
+    210.0
+   ],
+   "anchors": {
+    "feet": [
+     100,
+     196
+    ],
+    "avatar": [
+     34,
+     40,
+     132,
+     132
+    ]
+   },
+   "generated": true,
+   "note": "Recoloured from wild grey; missing gold and black patches"
+  },
+  "pip.forest.wild-grey.stand": {
+   "file": "pip/pip.forest.wild-grey.stand.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    200.0,
+    210.0
+   ],
+   "anchors": {
+    "feet": [
+     100,
+     196
+    ],
+    "avatar": [
+     34,
+     40,
+     132,
+     132
+    ]
+   },
+   "source": "Pip's growth line"
+  },
+  "pip.pipling.black-eyed-cream.stand": {
+   "file": "pip/pip.pipling.black-eyed-cream.stand.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    200.0,
+    210.0
+   ],
+   "anchors": {
+    "feet": [
+     100,
+     196
+    ],
+    "avatar": [
+     34,
+     40,
+     132,
+     132
+    ]
+   },
+   "source": "Coats board"
+  },
+  "pip.pipling.black.stand": {
+   "file": "pip/pip.pipling.black.stand.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    200.0,
+    210.0
+   ],
+   "anchors": {
+    "feet": [
+     100,
+     196
+    ],
+    "avatar": [
+     34,
+     40,
+     132,
+     132
+    ]
+   },
+   "source": "Coats board"
+  },
+  "pip.pipling.cinnamon.stand": {
+   "file": "pip/pip.pipling.cinnamon.stand.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    200.0,
+    210.0
+   ],
+   "anchors": {
+    "feet": [
+     100,
+     196
+    ],
+    "avatar": [
+     34,
+     40,
+     132,
+     132
+    ]
+   },
+   "source": "Coats board"
+  },
+  "pip.pipling.dove.stand": {
+   "file": "pip/pip.pipling.dove.stand.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    200.0,
+    210.0
+   ],
+   "anchors": {
+    "feet": [
+     100,
+     196
+    ],
+    "avatar": [
+     34,
+     40,
+     132,
+     132
+    ]
+   },
+   "source": "Coats board"
+  },
+  "pip.pipling.golden-banded.stand": {
+   "file": "pip/pip.pipling.golden-banded.stand.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    200.0,
+    210.0
+   ],
+   "anchors": {
+    "feet": [
+     100,
+     196
+    ],
+    "avatar": [
+     34,
+     40,
+     132,
+     132
+    ]
+   },
+   "source": "Coats board"
+  },
+  "pip.pipling.golden.stand": {
+   "file": "pip/pip.pipling.golden.stand.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    200.0,
+    210.0
+   ],
+   "anchors": {
+    "feet": [
+     100,
+     196
+    ],
+    "avatar": [
+     34,
+     40,
+     132,
+     132
+    ]
+   },
+   "source": "Coats board"
+  },
+  "pip.pipling.pearl.stand": {
+   "file": "pip/pip.pipling.pearl.stand.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    200.0,
+    210.0
+   ],
+   "anchors": {
+    "feet": [
+     100,
+     196
+    ],
+    "avatar": [
+     34,
+     40,
+     132,
+     132
+    ]
+   },
+   "source": "Coats board"
+  },
+  "pip.pipling.sable.stand": {
+   "file": "pip/pip.pipling.sable.stand.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    200.0,
+    210.0
+   ],
+   "anchors": {
+    "feet": [
+     100,
+     196
+    ],
+    "avatar": [
+     34,
+     40,
+     132,
+     132
+    ]
+   },
+   "source": "Coats board"
+  },
+  "pip.pipling.tortoiseshell.stand": {
+   "file": "pip/pip.pipling.tortoiseshell.stand.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    200.0,
+    210.0
+   ],
+   "anchors": {
+    "feet": [
+     100,
+     196
+    ],
+    "avatar": [
+     34,
+     40,
+     132,
+     132
+    ]
+   },
+   "source": "Coats board"
+  },
+  "pip.pipling.wild-grey.stand": {
+   "file": "pip/pip.pipling.wild-grey.stand.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    200.0,
+    210.0
+   ],
+   "anchors": {
+    "feet": [
+     100,
+     196
+    ],
+    "avatar": [
+     34,
+     40,
+     132,
+     132
+    ]
+   },
+   "source": "Pip's growth line"
+  },
+  "pip.seed.black-eyed-cream.stand": {
+   "file": "pip/pip.seed.black-eyed-cream.stand.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    200.0,
+    210.0
+   ],
+   "anchors": {
+    "feet": [
+     100,
+     196
+    ],
+    "avatar": [
+     34,
+     40,
+     132,
+     132
+    ]
+   },
+   "generated": true,
+   "note": "Recoloured from wild grey"
+  },
+  "pip.seed.black.stand": {
+   "file": "pip/pip.seed.black.stand.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    200.0,
+    210.0
+   ],
+   "anchors": {
+    "feet": [
+     100,
+     196
+    ],
+    "avatar": [
+     34,
+     40,
+     132,
+     132
+    ]
+   },
+   "generated": true,
+   "note": "Recoloured from wild grey; missing white bib and paws"
+  },
+  "pip.seed.cinnamon.stand": {
+   "file": "pip/pip.seed.cinnamon.stand.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    200.0,
+    210.0
+   ],
+   "anchors": {
+    "feet": [
+     100,
+     196
+    ],
+    "avatar": [
+     34,
+     40,
+     132,
+     132
+    ]
+   },
+   "generated": true,
+   "note": "Recoloured from wild grey; missing ruby eyes"
+  },
+  "pip.seed.dove.stand": {
+   "file": "pip/pip.seed.dove.stand.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    200.0,
+    210.0
+   ],
+   "anchors": {
+    "feet": [
+     100,
+     196
+    ],
+    "avatar": [
+     34,
+     40,
+     132,
+     132
+    ]
+   },
+   "generated": true,
+   "note": "Recoloured from wild grey; missing ruby eyes"
+  },
+  "pip.seed.golden-banded.stand": {
+   "file": "pip/pip.seed.golden-banded.stand.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    200.0,
+    210.0
+   ],
+   "anchors": {
+    "feet": [
+     100,
+     196
+    ],
+    "avatar": [
+     34,
+     40,
+     132,
+     132
+    ]
+   },
+   "generated": true,
+   "note": "Recoloured from wild grey; missing white middle band"
+  },
+  "pip.seed.golden.stand": {
+   "file": "pip/pip.seed.golden.stand.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    200.0,
+    210.0
+   ],
+   "anchors": {
+    "feet": [
+     100,
+     196
+    ],
+    "avatar": [
+     34,
+     40,
+     132,
+     132
+    ]
+   },
+   "source": "Coats board"
+  },
+  "pip.seed.pearl.stand": {
+   "file": "pip/pip.seed.pearl.stand.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    200.0,
+    210.0
+   ],
+   "anchors": {
+    "feet": [
+     100,
+     196
+    ],
+    "avatar": [
+     34,
+     40,
+     132,
+     132
+    ]
+   },
+   "generated": true,
+   "note": "Recoloured from wild grey"
+  },
+  "pip.seed.sable.stand": {
+   "file": "pip/pip.seed.sable.stand.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    200.0,
+    210.0
+   ],
+   "anchors": {
+    "feet": [
+     100,
+     196
+    ],
+    "avatar": [
+     34,
+     40,
+     132,
+     132
+    ]
+   },
+   "generated": true,
+   "note": "Recoloured from wild grey; missing cream eye rings"
+  },
+  "pip.seed.tortoiseshell.stand": {
+   "file": "pip/pip.seed.tortoiseshell.stand.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    200.0,
+    210.0
+   ],
+   "anchors": {
+    "feet": [
+     100,
+     196
+    ],
+    "avatar": [
+     34,
+     40,
+     132,
+     132
+    ]
+   },
+   "generated": true,
+   "note": "Recoloured from wild grey; missing gold and black patches"
+  },
+  "pip.seed.wild-grey.crack.1": {
+   "file": "pip-poses/pip.seed.wild-grey.crack.1.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    200.0,
+    210.0
+   ],
+   "placeholder": true,
+   "anchors": {
+    "feet": [
+     100,
+     196
+    ]
+   }
+  },
+  "pip.seed.wild-grey.crack.2": {
+   "file": "pip-poses/pip.seed.wild-grey.crack.2.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    200.0,
+    210.0
+   ],
+   "placeholder": true,
+   "anchors": {
+    "feet": [
+     100,
+     196
+    ]
+   }
+  },
+  "pip.seed.wild-grey.crack.3": {
+   "file": "pip-poses/pip.seed.wild-grey.crack.3.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    200.0,
+    210.0
+   ],
+   "placeholder": true,
+   "anchors": {
+    "feet": [
+     100,
+     196
+    ]
+   }
+  },
+  "pip.seed.wild-grey.stand": {
+   "file": "pip/pip.seed.wild-grey.stand.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    200.0,
+    210.0
+   ],
+   "anchors": {
+    "feet": [
+     100,
+     196
+    ],
+    "avatar": [
+     34,
+     40,
+     132,
+     132
+    ]
+   },
+   "source": "Pip's growth line"
+  },
+  "pip.sproutling.black-eyed-cream.stand.cocoa-sky": {
+   "file": "pip/pip.sproutling.black-eyed-cream.stand.cocoa-sky.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    200.0,
+    210.0
+   ],
+   "anchors": {
+    "feet": [
+     100,
+     196
+    ],
+    "avatar": [
+     34,
+     40,
+     132,
+     132
+    ]
+   },
+   "generated": true,
+   "note": "Recoloured from wild grey"
+  },
+  "pip.sproutling.black-eyed-cream.stand.confetti-marl": {
+   "file": "pip/pip.sproutling.black-eyed-cream.stand.confetti-marl.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    200.0,
+    210.0
+   ],
+   "anchors": {
+    "feet": [
+     100,
+     196
+    ],
+    "avatar": [
+     34,
+     40,
+     132,
+     132
+    ]
+   },
+   "generated": true,
+   "note": "Recoloured from wild grey"
+  },
+  "pip.sproutling.black-eyed-cream.stand.coral-knit": {
+   "file": "pip/pip.sproutling.black-eyed-cream.stand.coral-knit.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    200.0,
+    210.0
+   ],
+   "anchors": {
+    "feet": [
+     100,
+     196
+    ],
+    "avatar": [
+     34,
+     40,
+     132,
+     132
+    ]
+   },
+   "generated": true,
+   "note": "Recoloured from wild grey"
+  },
+  "pip.sproutling.black-eyed-cream.stand.marmalade": {
+   "file": "pip/pip.sproutling.black-eyed-cream.stand.marmalade.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    200.0,
+    210.0
+   ],
+   "anchors": {
+    "feet": [
+     100,
+     196
+    ],
+    "avatar": [
+     34,
+     40,
+     132,
+     132
+    ]
+   },
+   "generated": true,
+   "note": "Recoloured from wild grey"
+  },
+  "pip.sproutling.black-eyed-cream.stand.peppermint": {
+   "file": "pip/pip.sproutling.black-eyed-cream.stand.peppermint.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    200.0,
+    210.0
+   ],
+   "anchors": {
+    "feet": [
+     100,
+     196
+    ],
+    "avatar": [
+     34,
+     40,
+     132,
+     132
+    ]
+   },
+   "generated": true,
+   "note": "Recoloured from wild grey"
+  },
+  "pip.sproutling.black-eyed-cream.stand.raspberry": {
+   "file": "pip/pip.sproutling.black-eyed-cream.stand.raspberry.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    200.0,
+    210.0
+   ],
+   "anchors": {
+    "feet": [
+     100,
+     196
+    ],
+    "avatar": [
+     34,
+     40,
+     132,
+     132
+    ]
+   },
+   "generated": true,
+   "note": "Recoloured from wild grey"
+  },
+  "pip.sproutling.black.stand.cocoa-sky": {
+   "file": "pip/pip.sproutling.black.stand.cocoa-sky.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    200.0,
+    210.0
+   ],
+   "anchors": {
+    "feet": [
+     100,
+     196
+    ],
+    "avatar": [
+     34,
+     40,
+     132,
+     132
+    ]
+   },
+   "generated": true,
+   "note": "Recoloured from wild grey; missing white bib and paws"
+  },
+  "pip.sproutling.black.stand.confetti-marl": {
+   "file": "pip/pip.sproutling.black.stand.confetti-marl.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    200.0,
+    210.0
+   ],
+   "anchors": {
+    "feet": [
+     100,
+     196
+    ],
+    "avatar": [
+     34,
+     40,
+     132,
+     132
+    ]
+   },
+   "generated": true,
+   "note": "Recoloured from wild grey; missing white bib and paws"
+  },
+  "pip.sproutling.black.stand.coral-knit": {
+   "file": "pip/pip.sproutling.black.stand.coral-knit.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    200.0,
+    210.0
+   ],
+   "anchors": {
+    "feet": [
+     100,
+     196
+    ],
+    "avatar": [
+     34,
+     40,
+     132,
+     132
+    ]
+   },
+   "generated": true,
+   "note": "Recoloured from wild grey; missing white bib and paws"
+  },
+  "pip.sproutling.black.stand.marmalade": {
+   "file": "pip/pip.sproutling.black.stand.marmalade.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    200.0,
+    210.0
+   ],
+   "anchors": {
+    "feet": [
+     100,
+     196
+    ],
+    "avatar": [
+     34,
+     40,
+     132,
+     132
+    ]
+   },
+   "generated": true,
+   "note": "Recoloured from wild grey; missing white bib and paws"
+  },
+  "pip.sproutling.black.stand.peppermint": {
+   "file": "pip/pip.sproutling.black.stand.peppermint.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    200.0,
+    210.0
+   ],
+   "anchors": {
+    "feet": [
+     100,
+     196
+    ],
+    "avatar": [
+     34,
+     40,
+     132,
+     132
+    ]
+   },
+   "generated": true,
+   "note": "Recoloured from wild grey; missing white bib and paws"
+  },
+  "pip.sproutling.black.stand.raspberry": {
+   "file": "pip/pip.sproutling.black.stand.raspberry.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    200.0,
+    210.0
+   ],
+   "anchors": {
+    "feet": [
+     100,
+     196
+    ],
+    "avatar": [
+     34,
+     40,
+     132,
+     132
+    ]
+   },
+   "generated": true,
+   "note": "Recoloured from wild grey; missing white bib and paws"
+  },
+  "pip.sproutling.cinnamon.stand.cocoa-sky": {
+   "file": "pip/pip.sproutling.cinnamon.stand.cocoa-sky.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    200.0,
+    210.0
+   ],
+   "anchors": {
+    "feet": [
+     100,
+     196
+    ],
+    "avatar": [
+     34,
+     40,
+     132,
+     132
+    ]
+   },
+   "generated": true,
+   "note": "Recoloured from wild grey; missing ruby eyes"
+  },
+  "pip.sproutling.cinnamon.stand.confetti-marl": {
+   "file": "pip/pip.sproutling.cinnamon.stand.confetti-marl.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    200.0,
+    210.0
+   ],
+   "anchors": {
+    "feet": [
+     100,
+     196
+    ],
+    "avatar": [
+     34,
+     40,
+     132,
+     132
+    ]
+   },
+   "generated": true,
+   "note": "Recoloured from wild grey; missing ruby eyes"
+  },
+  "pip.sproutling.cinnamon.stand.coral-knit": {
+   "file": "pip/pip.sproutling.cinnamon.stand.coral-knit.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    200.0,
+    210.0
+   ],
+   "anchors": {
+    "feet": [
+     100,
+     196
+    ],
+    "avatar": [
+     34,
+     40,
+     132,
+     132
+    ]
+   },
+   "generated": true,
+   "note": "Recoloured from wild grey; missing ruby eyes"
+  },
+  "pip.sproutling.cinnamon.stand.marmalade": {
+   "file": "pip/pip.sproutling.cinnamon.stand.marmalade.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    200.0,
+    210.0
+   ],
+   "anchors": {
+    "feet": [
+     100,
+     196
+    ],
+    "avatar": [
+     34,
+     40,
+     132,
+     132
+    ]
+   },
+   "generated": true,
+   "note": "Recoloured from wild grey; missing ruby eyes"
+  },
+  "pip.sproutling.cinnamon.stand.peppermint": {
+   "file": "pip/pip.sproutling.cinnamon.stand.peppermint.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    200.0,
+    210.0
+   ],
+   "anchors": {
+    "feet": [
+     100,
+     196
+    ],
+    "avatar": [
+     34,
+     40,
+     132,
+     132
+    ]
+   },
+   "generated": true,
+   "note": "Recoloured from wild grey; missing ruby eyes"
+  },
+  "pip.sproutling.cinnamon.stand.raspberry": {
+   "file": "pip/pip.sproutling.cinnamon.stand.raspberry.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    200.0,
+    210.0
+   ],
+   "anchors": {
+    "feet": [
+     100,
+     196
+    ],
+    "avatar": [
+     34,
+     40,
+     132,
+     132
+    ]
+   },
+   "generated": true,
+   "note": "Recoloured from wild grey; missing ruby eyes"
+  },
+  "pip.sproutling.dove.stand.cocoa-sky": {
+   "file": "pip/pip.sproutling.dove.stand.cocoa-sky.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    200.0,
+    210.0
+   ],
+   "anchors": {
+    "feet": [
+     100,
+     196
+    ],
+    "avatar": [
+     34,
+     40,
+     132,
+     132
+    ]
+   },
+   "generated": true,
+   "note": "Recoloured from wild grey; missing ruby eyes"
+  },
+  "pip.sproutling.dove.stand.confetti-marl": {
+   "file": "pip/pip.sproutling.dove.stand.confetti-marl.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    200.0,
+    210.0
+   ],
+   "anchors": {
+    "feet": [
+     100,
+     196
+    ],
+    "avatar": [
+     34,
+     40,
+     132,
+     132
+    ]
+   },
+   "generated": true,
+   "note": "Recoloured from wild grey; missing ruby eyes"
+  },
+  "pip.sproutling.dove.stand.coral-knit": {
+   "file": "pip/pip.sproutling.dove.stand.coral-knit.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    200.0,
+    210.0
+   ],
+   "anchors": {
+    "feet": [
+     100,
+     196
+    ],
+    "avatar": [
+     34,
+     40,
+     132,
+     132
+    ]
+   },
+   "generated": true,
+   "note": "Recoloured from wild grey; missing ruby eyes"
+  },
+  "pip.sproutling.dove.stand.marmalade": {
+   "file": "pip/pip.sproutling.dove.stand.marmalade.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    200.0,
+    210.0
+   ],
+   "anchors": {
+    "feet": [
+     100,
+     196
+    ],
+    "avatar": [
+     34,
+     40,
+     132,
+     132
+    ]
+   },
+   "generated": true,
+   "note": "Recoloured from wild grey; missing ruby eyes"
+  },
+  "pip.sproutling.dove.stand.peppermint": {
+   "file": "pip/pip.sproutling.dove.stand.peppermint.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    200.0,
+    210.0
+   ],
+   "anchors": {
+    "feet": [
+     100,
+     196
+    ],
+    "avatar": [
+     34,
+     40,
+     132,
+     132
+    ]
+   },
+   "generated": true,
+   "note": "Recoloured from wild grey; missing ruby eyes"
+  },
+  "pip.sproutling.dove.stand.raspberry": {
+   "file": "pip/pip.sproutling.dove.stand.raspberry.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    200.0,
+    210.0
+   ],
+   "anchors": {
+    "feet": [
+     100,
+     196
+    ],
+    "avatar": [
+     34,
+     40,
+     132,
+     132
+    ]
+   },
+   "generated": true,
+   "note": "Recoloured from wild grey; missing ruby eyes"
+  },
+  "pip.sproutling.golden-banded.stand.cocoa-sky": {
+   "file": "pip/pip.sproutling.golden-banded.stand.cocoa-sky.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    200.0,
+    210.0
+   ],
+   "anchors": {
+    "feet": [
+     100,
+     196
+    ],
+    "avatar": [
+     34,
+     40,
+     132,
+     132
+    ]
+   },
+   "generated": true,
+   "note": "Recoloured from wild grey; missing white middle band"
+  },
+  "pip.sproutling.golden-banded.stand.confetti-marl": {
+   "file": "pip/pip.sproutling.golden-banded.stand.confetti-marl.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    200.0,
+    210.0
+   ],
+   "anchors": {
+    "feet": [
+     100,
+     196
+    ],
+    "avatar": [
+     34,
+     40,
+     132,
+     132
+    ]
+   },
+   "generated": true,
+   "note": "Recoloured from wild grey; missing white middle band"
+  },
+  "pip.sproutling.golden-banded.stand.coral-knit": {
+   "file": "pip/pip.sproutling.golden-banded.stand.coral-knit.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    200.0,
+    210.0
+   ],
+   "anchors": {
+    "feet": [
+     100,
+     196
+    ],
+    "avatar": [
+     34,
+     40,
+     132,
+     132
+    ]
+   },
+   "generated": true,
+   "note": "Recoloured from wild grey; missing white middle band"
+  },
+  "pip.sproutling.golden-banded.stand.marmalade": {
+   "file": "pip/pip.sproutling.golden-banded.stand.marmalade.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    200.0,
+    210.0
+   ],
+   "anchors": {
+    "feet": [
+     100,
+     196
+    ],
+    "avatar": [
+     34,
+     40,
+     132,
+     132
+    ]
+   },
+   "generated": true,
+   "note": "Recoloured from wild grey; missing white middle band"
+  },
+  "pip.sproutling.golden-banded.stand.peppermint": {
+   "file": "pip/pip.sproutling.golden-banded.stand.peppermint.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    200.0,
+    210.0
+   ],
+   "anchors": {
+    "feet": [
+     100,
+     196
+    ],
+    "avatar": [
+     34,
+     40,
+     132,
+     132
+    ]
+   },
+   "generated": true,
+   "note": "Recoloured from wild grey; missing white middle band"
+  },
+  "pip.sproutling.golden-banded.stand.raspberry": {
+   "file": "pip/pip.sproutling.golden-banded.stand.raspberry.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    200.0,
+    210.0
+   ],
+   "anchors": {
+    "feet": [
+     100,
+     196
+    ],
+    "avatar": [
+     34,
+     40,
+     132,
+     132
+    ]
+   },
+   "generated": true,
+   "note": "Recoloured from wild grey; missing white middle band"
+  },
+  "pip.sproutling.golden.stand.cocoa-sky": {
+   "file": "pip/pip.sproutling.golden.stand.cocoa-sky.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    200.0,
+    210.0
+   ],
+   "anchors": {
+    "feet": [
+     100,
+     196
+    ],
+    "avatar": [
+     34,
+     40,
+     132,
+     132
+    ]
+   },
+   "generated": true,
+   "note": "Recoloured from wild grey"
+  },
+  "pip.sproutling.golden.stand.confetti-marl": {
+   "file": "pip/pip.sproutling.golden.stand.confetti-marl.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    200.0,
+    210.0
+   ],
+   "anchors": {
+    "feet": [
+     100,
+     196
+    ],
+    "avatar": [
+     34,
+     40,
+     132,
+     132
+    ]
+   },
+   "generated": true,
+   "note": "Recoloured from wild grey"
+  },
+  "pip.sproutling.golden.stand.coral-knit": {
+   "file": "pip/pip.sproutling.golden.stand.coral-knit.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    200.0,
+    210.0
+   ],
+   "anchors": {
+    "feet": [
+     100,
+     196
+    ],
+    "avatar": [
+     34,
+     40,
+     132,
+     132
+    ]
+   },
+   "source": "Coats board"
+  },
+  "pip.sproutling.golden.stand.marmalade": {
+   "file": "pip/pip.sproutling.golden.stand.marmalade.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    200.0,
+    210.0
+   ],
+   "anchors": {
+    "feet": [
+     100,
+     196
+    ],
+    "avatar": [
+     34,
+     40,
+     132,
+     132
+    ]
+   },
+   "generated": true,
+   "note": "Recoloured from wild grey"
+  },
+  "pip.sproutling.golden.stand.peppermint": {
+   "file": "pip/pip.sproutling.golden.stand.peppermint.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    200.0,
+    210.0
+   ],
+   "anchors": {
+    "feet": [
+     100,
+     196
+    ],
+    "avatar": [
+     34,
+     40,
+     132,
+     132
+    ]
+   },
+   "generated": true,
+   "note": "Recoloured from wild grey"
+  },
+  "pip.sproutling.golden.stand.raspberry": {
+   "file": "pip/pip.sproutling.golden.stand.raspberry.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    200.0,
+    210.0
+   ],
+   "anchors": {
+    "feet": [
+     100,
+     196
+    ],
+    "avatar": [
+     34,
+     40,
+     132,
+     132
+    ]
+   },
+   "generated": true,
+   "note": "Recoloured from wild grey"
+  },
+  "pip.sproutling.pearl.stand.cocoa-sky": {
+   "file": "pip/pip.sproutling.pearl.stand.cocoa-sky.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    200.0,
+    210.0
+   ],
+   "anchors": {
+    "feet": [
+     100,
+     196
+    ],
+    "avatar": [
+     34,
+     40,
+     132,
+     132
+    ]
+   },
+   "generated": true,
+   "note": "Recoloured from wild grey"
+  },
+  "pip.sproutling.pearl.stand.confetti-marl": {
+   "file": "pip/pip.sproutling.pearl.stand.confetti-marl.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    200.0,
+    210.0
+   ],
+   "anchors": {
+    "feet": [
+     100,
+     196
+    ],
+    "avatar": [
+     34,
+     40,
+     132,
+     132
+    ]
+   },
+   "generated": true,
+   "note": "Recoloured from wild grey"
+  },
+  "pip.sproutling.pearl.stand.coral-knit": {
+   "file": "pip/pip.sproutling.pearl.stand.coral-knit.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    200.0,
+    210.0
+   ],
+   "anchors": {
+    "feet": [
+     100,
+     196
+    ],
+    "avatar": [
+     34,
+     40,
+     132,
+     132
+    ]
+   },
+   "generated": true,
+   "note": "Recoloured from wild grey"
+  },
+  "pip.sproutling.pearl.stand.marmalade": {
+   "file": "pip/pip.sproutling.pearl.stand.marmalade.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    200.0,
+    210.0
+   ],
+   "anchors": {
+    "feet": [
+     100,
+     196
+    ],
+    "avatar": [
+     34,
+     40,
+     132,
+     132
+    ]
+   },
+   "generated": true,
+   "note": "Recoloured from wild grey"
+  },
+  "pip.sproutling.pearl.stand.peppermint": {
+   "file": "pip/pip.sproutling.pearl.stand.peppermint.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    200.0,
+    210.0
+   ],
+   "anchors": {
+    "feet": [
+     100,
+     196
+    ],
+    "avatar": [
+     34,
+     40,
+     132,
+     132
+    ]
+   },
+   "generated": true,
+   "note": "Recoloured from wild grey"
+  },
+  "pip.sproutling.pearl.stand.raspberry": {
+   "file": "pip/pip.sproutling.pearl.stand.raspberry.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    200.0,
+    210.0
+   ],
+   "anchors": {
+    "feet": [
+     100,
+     196
+    ],
+    "avatar": [
+     34,
+     40,
+     132,
+     132
+    ]
+   },
+   "generated": true,
+   "note": "Recoloured from wild grey"
+  },
+  "pip.sproutling.sable.stand.cocoa-sky": {
+   "file": "pip/pip.sproutling.sable.stand.cocoa-sky.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    200.0,
+    210.0
+   ],
+   "anchors": {
+    "feet": [
+     100,
+     196
+    ],
+    "avatar": [
+     34,
+     40,
+     132,
+     132
+    ]
+   },
+   "generated": true,
+   "note": "Recoloured from wild grey; missing cream eye rings"
+  },
+  "pip.sproutling.sable.stand.confetti-marl": {
+   "file": "pip/pip.sproutling.sable.stand.confetti-marl.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    200.0,
+    210.0
+   ],
+   "anchors": {
+    "feet": [
+     100,
+     196
+    ],
+    "avatar": [
+     34,
+     40,
+     132,
+     132
+    ]
+   },
+   "generated": true,
+   "note": "Recoloured from wild grey; missing cream eye rings"
+  },
+  "pip.sproutling.sable.stand.coral-knit": {
+   "file": "pip/pip.sproutling.sable.stand.coral-knit.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    200.0,
+    210.0
+   ],
+   "anchors": {
+    "feet": [
+     100,
+     196
+    ],
+    "avatar": [
+     34,
+     40,
+     132,
+     132
+    ]
+   },
+   "generated": true,
+   "note": "Recoloured from wild grey; missing cream eye rings"
+  },
+  "pip.sproutling.sable.stand.marmalade": {
+   "file": "pip/pip.sproutling.sable.stand.marmalade.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    200.0,
+    210.0
+   ],
+   "anchors": {
+    "feet": [
+     100,
+     196
+    ],
+    "avatar": [
+     34,
+     40,
+     132,
+     132
+    ]
+   },
+   "generated": true,
+   "note": "Recoloured from wild grey; missing cream eye rings"
+  },
+  "pip.sproutling.sable.stand.peppermint": {
+   "file": "pip/pip.sproutling.sable.stand.peppermint.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    200.0,
+    210.0
+   ],
+   "anchors": {
+    "feet": [
+     100,
+     196
+    ],
+    "avatar": [
+     34,
+     40,
+     132,
+     132
+    ]
+   },
+   "generated": true,
+   "note": "Recoloured from wild grey; missing cream eye rings"
+  },
+  "pip.sproutling.sable.stand.raspberry": {
+   "file": "pip/pip.sproutling.sable.stand.raspberry.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    200.0,
+    210.0
+   ],
+   "anchors": {
+    "feet": [
+     100,
+     196
+    ],
+    "avatar": [
+     34,
+     40,
+     132,
+     132
+    ]
+   },
+   "generated": true,
+   "note": "Recoloured from wild grey; missing cream eye rings"
+  },
+  "pip.sproutling.tortoiseshell.stand.cocoa-sky": {
+   "file": "pip/pip.sproutling.tortoiseshell.stand.cocoa-sky.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    200.0,
+    210.0
+   ],
+   "anchors": {
+    "feet": [
+     100,
+     196
+    ],
+    "avatar": [
+     34,
+     40,
+     132,
+     132
+    ]
+   },
+   "generated": true,
+   "note": "Recoloured from wild grey; missing gold and black patches"
+  },
+  "pip.sproutling.tortoiseshell.stand.confetti-marl": {
+   "file": "pip/pip.sproutling.tortoiseshell.stand.confetti-marl.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    200.0,
+    210.0
+   ],
+   "anchors": {
+    "feet": [
+     100,
+     196
+    ],
+    "avatar": [
+     34,
+     40,
+     132,
+     132
+    ]
+   },
+   "generated": true,
+   "note": "Recoloured from wild grey; missing gold and black patches"
+  },
+  "pip.sproutling.tortoiseshell.stand.coral-knit": {
+   "file": "pip/pip.sproutling.tortoiseshell.stand.coral-knit.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    200.0,
+    210.0
+   ],
+   "anchors": {
+    "feet": [
+     100,
+     196
+    ],
+    "avatar": [
+     34,
+     40,
+     132,
+     132
+    ]
+   },
+   "generated": true,
+   "note": "Recoloured from wild grey; missing gold and black patches"
+  },
+  "pip.sproutling.tortoiseshell.stand.marmalade": {
+   "file": "pip/pip.sproutling.tortoiseshell.stand.marmalade.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    200.0,
+    210.0
+   ],
+   "anchors": {
+    "feet": [
+     100,
+     196
+    ],
+    "avatar": [
+     34,
+     40,
+     132,
+     132
+    ]
+   },
+   "generated": true,
+   "note": "Recoloured from wild grey; missing gold and black patches"
+  },
+  "pip.sproutling.tortoiseshell.stand.peppermint": {
+   "file": "pip/pip.sproutling.tortoiseshell.stand.peppermint.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    200.0,
+    210.0
+   ],
+   "anchors": {
+    "feet": [
+     100,
+     196
+    ],
+    "avatar": [
+     34,
+     40,
+     132,
+     132
+    ]
+   },
+   "generated": true,
+   "note": "Recoloured from wild grey; missing gold and black patches"
+  },
+  "pip.sproutling.tortoiseshell.stand.raspberry": {
+   "file": "pip/pip.sproutling.tortoiseshell.stand.raspberry.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    200.0,
+    210.0
+   ],
+   "anchors": {
+    "feet": [
+     100,
+     196
+    ],
+    "avatar": [
+     34,
+     40,
+     132,
+     132
+    ]
+   },
+   "generated": true,
+   "note": "Recoloured from wild grey; missing gold and black patches"
+  },
+  "pip.sproutling.wild-grey.stand.cocoa-sky": {
+   "file": "pip/pip.sproutling.wild-grey.stand.cocoa-sky.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    200.0,
+    210.0
+   ],
+   "anchors": {
+    "feet": [
+     100,
+     196
+    ],
+    "avatar": [
+     34,
+     40,
+     132,
+     132
+    ]
+   },
+   "source": "Growth line / Coats board"
+  },
+  "pip.sproutling.wild-grey.stand.confetti-marl": {
+   "file": "pip/pip.sproutling.wild-grey.stand.confetti-marl.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    200.0,
+    210.0
+   ],
+   "anchors": {
+    "feet": [
+     100,
+     196
+    ],
+    "avatar": [
+     34,
+     40,
+     132,
+     132
+    ]
+   },
+   "source": "Growth line / Coats board"
+  },
+  "pip.sproutling.wild-grey.stand.coral-knit": {
+   "file": "pip/pip.sproutling.wild-grey.stand.coral-knit.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    200.0,
+    210.0
+   ],
+   "anchors": {
+    "feet": [
+     100,
+     196
+    ],
+    "avatar": [
+     34,
+     40,
+     132,
+     132
+    ]
+   },
+   "source": "Growth line / Coats board"
+  },
+  "pip.sproutling.wild-grey.stand.marmalade": {
+   "file": "pip/pip.sproutling.wild-grey.stand.marmalade.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    200.0,
+    210.0
+   ],
+   "anchors": {
+    "feet": [
+     100,
+     196
+    ],
+    "avatar": [
+     34,
+     40,
+     132,
+     132
+    ]
+   },
+   "source": "Growth line / Coats board"
+  },
+  "pip.sproutling.wild-grey.stand.peppermint": {
+   "file": "pip/pip.sproutling.wild-grey.stand.peppermint.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    200.0,
+    210.0
+   ],
+   "anchors": {
+    "feet": [
+     100,
+     196
+    ],
+    "avatar": [
+     34,
+     40,
+     132,
+     132
+    ]
+   },
+   "source": "Growth line / Coats board"
+  },
+  "pip.sproutling.wild-grey.stand.raspberry": {
+   "file": "pip/pip.sproutling.wild-grey.stand.raspberry.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    200.0,
+    210.0
+   ],
+   "anchors": {
+    "feet": [
+     100,
+     196
+    ],
+    "avatar": [
+     34,
+     40,
+     132,
+     132
+    ]
+   },
+   "source": "Growth line / Coats board"
+  },
+  "scene.garden": {
+   "file": "scenes/scene.garden.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    390.0,
+    844.0
+   ],
+   "note": "Garden with the Pot House and no decor or crops. Decor and plots: slots.json garden."
+  },
+  "scene.home": {
+   "file": "scenes/scene.home.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    390.0,
+    844.0
+   ],
+   "note": "Pip's room with no furniture. Furniture goes in slots.json home slots."
+  },
+  "scene.map": {
+   "file": "scenes/scene.map.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    340.0,
+    372.0
+   ],
+   "note": "Map C illustration (340x372). Sticker centres are in places.json \"sticker\"."
+  },
+  "scene.place.bramble-market": {
+   "file": "scenes/scene.place.bramble-market.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    390.0,
+    844.0
+   ],
+   "note": "Place scene with its host drawn in; Pip removed (draw him at slots.json places.<id>.pip)"
+  },
+  "scene.place.lantern-hill": {
+   "file": "scenes/scene.place.lantern-hill.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    390.0,
+    844.0
+   ],
+   "note": "Place scene with its host drawn in; Pip removed (draw him at slots.json places.<id>.pip)"
+  },
+  "scene.place.lily-pond": {
+   "file": "scenes/scene.place.lily-pond.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    390.0,
+    844.0
+   ],
+   "note": "Place scene with its host drawn in; Pip removed (draw him at slots.json places.<id>.pip)"
+  },
+  "scene.place.old-oak-library": {
+   "file": "scenes/scene.place.old-oak-library.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    390.0,
+    844.0
+   ],
+   "note": "Place scene with its host drawn in; Pip removed (draw him at slots.json places.<id>.pip)"
+  },
+  "scene.place.sunflower-meadow": {
+   "file": "scenes/scene.place.sunflower-meadow.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    390.0,
+    844.0
+   ],
+   "note": "Place scene with its host drawn in; Pip removed (draw him at slots.json places.<id>.pip)"
+  },
+  "scene.place.toadstool-woods": {
+   "file": "scenes/scene.place.toadstool-woods.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    390.0,
+    844.0
+   ],
+   "note": "Place scene with its host drawn in; Pip removed (draw him at slots.json places.<id>.pip)"
+  },
+  "wheel.w1": {
+   "file": "wheels/wheel.w1.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    220.0,
+    250.0
+   ],
+   "source": "Wheel & sand bath board",
+   "note": "W1 Open spokes, whole wheel (shop and room when idle)"
+  },
+  "wheel.w1.spin": {
+   "file": "wheels/wheel.w1.spin.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    220.0,
+    250.0
+   ],
+   "anchors": {
+    "hub": [
+     110,
+     112
+    ]
+   },
+   "note": "Spinning part: rotate 7.5 deg a frame about the hub at (110,112), 6 frames at 10 fps"
+  },
+  "wheel.w1.stand": {
+   "file": "wheels/wheel.w1.stand.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    220.0,
+    250.0
+   ],
+   "note": "Static stand. Draw first."
+  },
+  "wheel.w2": {
+   "file": "wheels/wheel.w2.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    220.0,
+    250.0
+   ],
+   "source": "Wheel & sand bath board",
+   "note": "W2 Leaf plate, whole wheel (shop and room when idle)"
+  },
+  "wheel.w2.spin": {
+   "file": "wheels/wheel.w2.spin.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    220.0,
+    250.0
+   ],
+   "anchors": {
+    "hub": [
+     110,
+     112
+    ]
+   },
+   "note": "Spinning part: rotate 7.5 deg a frame about the hub at (110,112), 6 frames at 10 fps"
+  },
+  "wheel.w2.stand": {
+   "file": "wheels/wheel.w2.stand.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    220.0,
+    250.0
+   ],
+   "note": "Static stand. Draw first."
+  },
+  "wheel.w3": {
+   "file": "wheels/wheel.w3.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    220.0,
+    250.0
+   ],
+   "source": "Wheel & sand bath board",
+   "note": "W3 Wagon wheel, whole wheel (shop and room when idle)"
+  },
+  "wheel.w3.spin": {
+   "file": "wheels/wheel.w3.spin.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    220.0,
+    250.0
+   ],
+   "anchors": {
+    "hub": [
+     110,
+     112
+    ]
+   },
+   "note": "Spinning part: rotate 7.5 deg a frame about the hub at (110,112), 6 frames at 10 fps"
+  },
+  "wheel.w3.stand": {
+   "file": "wheels/wheel.w3.stand.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    220.0,
+    250.0
+   ],
+   "note": "Static stand. Draw first."
+  },
+  "wheel.w4": {
+   "file": "wheels/wheel.w4.svg",
+   "viewBox": [
+    -14.0,
+    -14.0,
+    248.0,
+    278.0
+   ],
+   "source": "Wheel & sand bath board",
+   "note": "W4 Sunflower, whole wheel (shop and room when idle)"
+  },
+  "wheel.w4.spin": {
+   "file": "wheels/wheel.w4.spin.svg",
+   "viewBox": [
+    -14.0,
+    -14.0,
+    248.0,
+    278.0
+   ],
+   "anchors": {
+    "hub": [
+     110,
+     112
+    ]
+   },
+   "note": "Spinning part: rotate 7.5 deg a frame about the hub at (110,112), 6 frames at 10 fps"
+  },
+  "wheel.w4.stand": {
+   "file": "wheels/wheel.w4.stand.svg",
+   "viewBox": [
+    -14.0,
+    -14.0,
+    248.0,
+    278.0
+   ],
+   "note": "Static stand. Draw first."
+  }
+ }
+}

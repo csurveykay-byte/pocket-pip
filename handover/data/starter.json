@@ -1,0 +1,33 @@
+{
+ "seeds": 200,
+ "dewdrops": 0,
+ "food": {
+  "sunflower-seeds": 10,
+  "pea-flakes": 5,
+  "apple": 2
+ },
+ "placed": {
+  "home": {
+   "bed": "basket-bed",
+   "wheel": "wheel-w1"
+  },
+  "garden": {
+   "mailbox": "mailbox",
+   "tool": "watering-can"
+  }
+ },
+ "owned": [
+  "basket-bed",
+  "wheel-w1",
+  "mailbox",
+  "watering-can"
+ ],
+ "coat": "wild-grey",
+ "scarf": "coral-knit",
+ "ownedCoats": [
+  "wild-grey"
+ ],
+ "ownedScarves": [
+  "coral-knit"
+ ]
+}

@@ -1,0 +1,153 @@
+{
+ "_doc": "Food (shop Food tab), prices in seeds per serving. effects are need changes. Every food also raises Appetite (balance.ts).",
+ "foods": [
+  {
+   "id": "sunflower-seeds",
+   "name": "Sunflower seeds",
+   "type": "staple",
+   "price": 8,
+   "effects": {
+    "tummy": 10,
+    "joy": 5
+   },
+   "description": "Pip’s favourite. Rich, so serve just a pinch.",
+   "forSale": true,
+   "sprite": "food.sunflower-seeds"
+  },
+  {
+   "id": "pumpkin-seeds",
+   "name": "Pumpkin seeds",
+   "type": "staple",
+   "price": 10,
+   "effects": {
+    "tummy": 12
+   },
+   "description": "Crunchy, filling and great for teeth.",
+   "forSale": true,
+   "sprite": "food.pumpkin-seeds"
+  },
+  {
+   "id": "pea-flakes",
+   "name": "Pea flakes",
+   "type": "staple",
+   "price": 6,
+   "effects": {
+    "tummy": 15
+   },
+   "description": "Light, healthy everyday food.",
+   "forSale": true,
+   "sprite": "food.pea-flakes"
+  },
+  {
+   "id": "apple",
+   "name": "Apple",
+   "type": "fresh",
+   "price": 12,
+   "effects": {
+    "tummy": 8,
+    "joy": 5
+   },
+   "description": "Served in thin slices with the pips removed.",
+   "forSale": true,
+   "sprite": "food.apple"
+  },
+  {
+   "id": "cucumber",
+   "name": "Cucumber",
+   "type": "fresh",
+   "price": 10,
+   "effects": {
+    "tummy": 6,
+    "clean": 5
+   },
+   "description": "Juicy and cooling on warm days.",
+   "forSale": true,
+   "sprite": "food.cucumber"
+  },
+  {
+   "id": "broccoli",
+   "name": "Broccoli",
+   "type": "fresh",
+   "price": 14,
+   "effects": {
+    "tummy": 12
+   },
+   "description": "A crunchy floret full of goodness.",
+   "forSale": true,
+   "sprite": "food.broccoli"
+  },
+  {
+   "id": "mealworm",
+   "name": "Mealworm",
+   "type": "treat",
+   "price": 30,
+   "effects": {
+    "energy": 15
+   },
+   "description": "A protein boost before a big adventure.",
+   "forSale": true,
+   "sprite": "food.mealworm"
+  },
+  {
+   "id": "goji-berry",
+   "name": "Goji berry",
+   "type": "treat",
+   "price": 25,
+   "effects": {
+    "joy": 12
+   },
+   "description": "Sweet and tangy. One or two at a time.",
+   "forSale": true,
+   "sprite": "food.goji-berry"
+  },
+  {
+   "id": "dried-apricot",
+   "name": "Dried apricot",
+   "type": "treat",
+   "price": 20,
+   "effects": {
+    "joy": 10,
+    "energy": 5
+   },
+   "description": "Chewy and sweet. A rare reward.",
+   "forSale": true,
+   "sprite": "food.dried-apricot"
+  },
+  {
+   "id": "dried-banana",
+   "name": "Dried banana",
+   "type": "treat",
+   "price": 18,
+   "effects": {
+    "energy": 10
+   },
+   "description": "A crunchy chip for a quick pick-me-up.",
+   "forSale": true,
+   "sprite": "food.dried-banana"
+  },
+  {
+   "id": "flower-bloom",
+   "name": "Flower bloom",
+   "type": "harvest",
+   "price": null,
+   "effects": {
+    "joy": 8
+   },
+   "description": "Picked from your flower bush.",
+   "forSale": false,
+   "sprite": "food.flower-bloom"
+  },
+  {
+   "id": "chamomile-tonic",
+   "name": "Chamomile tonic",
+   "type": "remedy",
+   "price": 40,
+   "effects": {},
+   "description": "Soothes the sniffles. One dose cures.",
+   "forSale": true,
+   "sprite": "food.chamomile-tonic",
+   "cures": "poorly",
+   "shopGroup": "Remedies"
+  }
+ ]
+}

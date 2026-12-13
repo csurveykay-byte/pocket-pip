@@ -1,0 +1,52 @@
+{
+ "friends": [
+  {
+   "id": "rosie",
+   "name": "Rosie the rabbit",
+   "species": "rabbit",
+   "place": "bramble-market",
+   "role": "Runs the berry stall",
+   "line": "Fresh blackberries, picked this morning!",
+   "loves": "blackberries, morning dew and sorting things by colour",
+   "sprite": "host.rosie"
+  },
+  {
+   "id": "molly",
+   "name": "Molly the mouse",
+   "species": "mouse",
+   "place": "bramble-market",
+   "role": "Bakes at the bakery; sends the free tonic",
+   "line": "Pies at three. Come and bake with me!",
+   "loves": "blackberry pie, a warm oven and a tidy kitchen",
+   "sprite": "host.molly"
+  },
+  {
+   "id": "freddie",
+   "name": "Freddie the frog",
+   "species": "frog",
+   "place": "lily-pond",
+   "sprite": "host.freddie"
+  },
+  {
+   "id": "buzzby",
+   "name": "Buzzby the bee",
+   "species": "bee",
+   "place": "sunflower-meadow",
+   "sprite": "host.buzzby"
+  },
+  {
+   "id": "shelly",
+   "name": "Shelly the snail",
+   "species": "snail",
+   "place": "toadstool-woods",
+   "sprite": "host.shelly"
+  },
+  {
+   "id": "professor-hoot",
+   "name": "Professor Hoot",
+   "species": "owl",
+   "place": "old-oak-library",
+   "sprite": "host.professor-hoot"
+  }
+ ]
+}

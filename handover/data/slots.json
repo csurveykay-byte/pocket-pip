@@ -1,0 +1,474 @@
+{
+ "_doc": "Fixed decor slots, in the scene's 390x844 design space. \"anchor\" is where an item sits: \"bottom\" = the bottom-centre of the item's viewBox goes on the anchor; \"center\" = its centre does. Draw the item at its own viewBox size times \"scale\". \"origin\" slots (wheel, Pip) put the sprite's (0,0) at (x,y) and scale it. \"types\" lists the item slot types a slot accepts (items.json \"slot\"). \"default\" is what the canvas mock-up shows there, for reference only: the starter kit decides what is placed at the start. \"fixed\" slots can be swapped but never emptied. Positions are a first pass; tune them here.",
+ "home": {
+  "hearth": {
+   "types": [
+    "floor-tall"
+   ],
+   "anchor": "bottom",
+   "x": 55.0,
+   "y": 372.0,
+   "scale": 1.0,
+   "default": "pot-belly-stove",
+   "width": 100.0
+  },
+  "wall-b": {
+   "types": [
+    "wall"
+   ],
+   "anchor": "center",
+   "x": 190.2,
+   "y": 201.5,
+   "scale": 1.14,
+   "default": "round-ivy-window",
+   "width": 132.7
+  },
+  "hanging": {
+   "types": [
+    "hanging"
+   ],
+   "anchor": "center",
+   "x": 107.5,
+   "y": 62.5,
+   "scale": 0.78,
+   "default": "hanging-fern",
+   "width": 58.7
+  },
+  "wall-c": {
+   "types": [
+    "wall"
+   ],
+   "anchor": "center",
+   "x": 272.0,
+   "y": 207.9,
+   "scale": 1.0,
+   "default": "leaf-clock",
+   "width": 46.0
+  },
+  "wall-d": {
+   "types": [
+    "wall"
+   ],
+   "anchor": "center",
+   "x": 340.9,
+   "y": 173.4,
+   "scale": 0.78,
+   "default": "jam-jar-shelf",
+   "width": 92.0
+  },
+  "back-right": {
+   "types": [
+    "floor-tall"
+   ],
+   "anchor": "bottom",
+   "x": 337.6,
+   "y": 367.4,
+   "scale": 0.95,
+   "default": "oak-bookshelf",
+   "width": 98.8
+  },
+  "wall-a": {
+   "types": [
+    "wall"
+   ],
+   "anchor": "center",
+   "x": 95.6,
+   "y": 191.4,
+   "scale": 0.72,
+   "default": "meadow-painting",
+   "width": 49.0
+  },
+  "rug": {
+   "types": [
+    "rug"
+   ],
+   "anchor": "center",
+   "x": 196.0,
+   "y": 540.0,
+   "scale": 1.0,
+   "default": "braided-rug",
+   "width": 340.0
+  },
+  "seat": {
+   "types": [
+    "seat"
+   ],
+   "anchor": "bottom",
+   "x": 63.0,
+   "y": 476.2,
+   "scale": 0.96,
+   "default": "gingham-armchair",
+   "width": 125.3
+  },
+  "lamp": {
+   "types": [
+    "floor-small"
+   ],
+   "anchor": "bottom",
+   "x": 134.5,
+   "y": 470.4,
+   "scale": 0.82,
+   "default": "toadstool-lamp",
+   "width": 59.0
+  },
+  "stool": {
+   "types": [
+    "floor-small"
+   ],
+   "anchor": "bottom",
+   "x": 262.7,
+   "y": 493.8,
+   "scale": 0.78,
+   "default": "stump-stool",
+   "width": 37.4
+  },
+  "table": {
+   "types": [
+    "floor-small"
+   ],
+   "anchor": "bottom",
+   "x": 319.6,
+   "y": 495.0,
+   "scale": 0.96,
+   "default": "tea-for-two",
+   "width": 119.0
+  },
+  "plant-1": {
+   "types": [
+    "plant"
+   ],
+   "anchor": "bottom",
+   "x": 115.0,
+   "y": 375.5,
+   "scale": 0.62,
+   "default": "potted-monstera",
+   "width": 86.7
+  },
+  "bed": {
+   "types": [
+    "bed"
+   ],
+   "anchor": "bottom",
+   "x": 75.8,
+   "y": 617.3,
+   "scale": 0.92,
+   "default": "basket-bed",
+   "width": 127.0,
+   "fixed": true
+  },
+  "bowl": {
+   "types": [
+    "bowl"
+   ],
+   "anchor": "bottom",
+   "x": 250.2,
+   "y": 607.1,
+   "scale": 1.1,
+   "default": "berry-bowl",
+   "width": 50.6
+  },
+  "toy": {
+   "types": [
+    "toy"
+   ],
+   "anchor": "bottom",
+   "x": 172.5,
+   "y": 622.3,
+   "scale": 1.0,
+   "default": "yarn-ball",
+   "width": 47.0
+  },
+  "plant-2": {
+   "types": [
+    "plant"
+   ],
+   "anchor": "bottom",
+   "x": 372,
+   "y": 372,
+   "scale": 0.62,
+   "default": null,
+   "note": "No item here on the canvas; position chosen for the handover"
+  },
+  "wheel": {
+   "types": [
+    "wheel"
+   ],
+   "anchor": "origin",
+   "x": 250.0,
+   "y": 468.0,
+   "scale": 0.62,
+   "default": "wheel.w1",
+   "fixed": true,
+   "note": "All wheel layers share one 220x250 space with the hub at (110,112)"
+  },
+  "pip": {
+   "anchor": "origin",
+   "x": 132.0,
+   "y": 430.0,
+   "scale": 0.64,
+   "note": "Pip sprite (200x210) origin"
+  }
+ },
+ "garden": {
+  "fence": {
+   "types": [
+    "fence"
+   ],
+   "anchor": "bottom",
+   "x": 271.9,
+   "y": 357.4,
+   "scale": 0.82,
+   "default": "picket-fence",
+   "width": 98.4,
+   "repeat": [
+    [
+     271.9,
+     357.4
+    ],
+    [
+     347.2,
+     357.4
+    ]
+   ],
+   "note": "One fence item is drawn at both positions"
+  },
+  "mailbox": {
+   "types": [
+    "mailbox"
+   ],
+   "anchor": "bottom",
+   "x": 263.5,
+   "y": 406.0,
+   "scale": 1.0,
+   "default": "mailbox",
+   "width": 47.0,
+   "fixed": true
+  },
+  "lights": {
+   "types": [
+    "lights"
+   ],
+   "anchor": "center",
+   "x": 258.0,
+   "y": 235.8,
+   "scale": 1.0,
+   "default": "fairy-lights",
+   "width": 153.2
+  },
+  "yard-pond": {
+   "types": [
+    "yard-large"
+   ],
+   "anchor": "bottom",
+   "x": 301.0,
+   "y": 516.4,
+   "scale": 0.98,
+   "default": "lily-pond",
+   "width": 164.2
+  },
+  "veggie-bed-1": {
+   "types": [
+    "veggie-bed"
+   ],
+   "anchor": "bottom",
+   "x": 66.5,
+   "y": 522.2,
+   "scale": 0.9,
+   "default": "veggie-bed",
+   "width": 124.2,
+   "plots": [
+    [
+     39.2,
+     498.2
+    ],
+    [
+     93.8,
+     498.2
+    ]
+   ],
+   "note": "When a Veggie bed is placed here, its two plots are at \"plots\" (crop bottom-centres, crops drawn at scale 0.6)"
+  },
+  "veggie-bed-2": {
+   "types": [
+    "veggie-bed"
+   ],
+   "anchor": "bottom",
+   "x": 66.5,
+   "y": 600.2,
+   "scale": 0.9,
+   "default": "veggie-bed",
+   "width": 124.2,
+   "plots": [
+    [
+     39.2,
+     576.2
+    ],
+    [
+     93.8,
+     576.2
+    ]
+   ],
+   "note": "When a Veggie bed is placed here, its two plots are at \"plots\" (crop bottom-centres, crops drawn at scale 0.6)"
+  },
+  "yard-sign": {
+   "types": [
+    "yard-small"
+   ],
+   "anchor": "bottom",
+   "x": 315.4,
+   "y": 575.7,
+   "scale": 0.9,
+   "default": "signpost",
+   "width": 68.4
+  },
+  "yard-picnic": {
+   "types": [
+    "yard-large"
+   ],
+   "anchor": "bottom",
+   "x": 296.9,
+   "y": 672.0,
+   "scale": 0.9,
+   "default": "picnic-set",
+   "width": 117.0
+  },
+  "yard-fire": {
+   "types": [
+    "yard-small"
+   ],
+   "anchor": "bottom",
+   "x": 96.0,
+   "y": 694.0,
+   "scale": 1.0,
+   "default": "campfire",
+   "width": 64.0
+  },
+  "tool": {
+   "types": [
+    "tool"
+   ],
+   "anchor": "bottom",
+   "x": 145.7,
+   "y": 607.8,
+   "scale": 0.8,
+   "default": "watering-can",
+   "width": 61.0,
+   "fixed": true
+  },
+  "plot-1": {
+   "types": [
+    "plot"
+   ],
+   "anchor": "bottom",
+   "x": 202.0,
+   "y": 384.6,
+   "scale": 0.9,
+   "default": null,
+   "width": 45.0,
+   "note": "Starter planting plot (bottom-centre of the crop goes here)"
+  },
+  "plot-2": {
+   "types": [
+    "plot"
+   ],
+   "anchor": "bottom",
+   "x": 220.4,
+   "y": 386.9,
+   "scale": 0.82,
+   "default": null,
+   "width": 41.0,
+   "note": "Starter planting plot (bottom-centre of the crop goes here)"
+  },
+  "plot-3": {
+   "types": [
+    "plot"
+   ],
+   "anchor": "bottom",
+   "x": 336.0,
+   "y": 306.6,
+   "scale": 0.9,
+   "default": null,
+   "width": 104.4,
+   "note": "Starter planting plot (bottom-centre of the crop goes here)"
+  },
+  "plant-g1": {
+   "types": [
+    "plant"
+   ],
+   "anchor": "bottom",
+   "x": 40,
+   "y": 418,
+   "scale": 0.7,
+   "default": null,
+   "note": "No item here on the canvas"
+  },
+  "plant-g2": {
+   "types": [
+    "plant"
+   ],
+   "anchor": "bottom",
+   "x": 362,
+   "y": 606,
+   "scale": 0.7,
+   "default": null,
+   "note": "No item here on the canvas"
+  },
+  "pip": {
+   "anchor": "origin",
+   "x": 124.0,
+   "y": 446.0,
+   "scale": 0.5,
+   "note": "Pip sprite (200x210) origin"
+  }
+ },
+ "places": {
+  "lantern-hill": {
+   "pip": {
+    "anchor": "origin",
+    "x": 96.0,
+    "y": 446.0,
+    "scale": 0.5
+   }
+  },
+  "sunflower-meadow": {
+   "pip": {
+    "anchor": "origin",
+    "x": 112.0,
+    "y": 450.0,
+    "scale": 0.5
+   }
+  },
+  "lily-pond": {
+   "pip": {
+    "anchor": "origin",
+    "x": 272.0,
+    "y": 484.0,
+    "scale": 0.46
+   }
+  },
+  "toadstool-woods": {
+   "pip": {
+    "anchor": "origin",
+    "x": 150.0,
+    "y": 480.0,
+    "scale": 0.46
+   }
+  },
+  "bramble-market": {
+   "pip": {
+    "anchor": "origin",
+    "x": 148.0,
+    "y": 470.0,
+    "scale": 0.46
+   }
+  },
+  "old-oak-library": {
+   "pip": {
+    "anchor": "origin",
+    "x": 140.0,
+    "y": 466.0,
+    "scale": 0.46
+   }
+  }
+ }
+}

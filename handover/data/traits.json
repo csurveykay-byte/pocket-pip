@@ -1,0 +1,17 @@
+{
+ "_doc": "Personality traits; 3 are picked at random when Pip hatches. The first three come from the journal mock-up; the rest are a first draft.",
+ "traits": [
+  "Curious",
+  "Loves rain",
+  "Seed hoarder",
+  "Sleepy head",
+  "Cheek stuffer",
+  "Early riser",
+  "Night owl",
+  "Tidy paws",
+  "Giggly",
+  "Brave",
+  "Snack fan",
+  "Explorer"
+ ]
+}

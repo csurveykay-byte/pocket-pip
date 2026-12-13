@@ -1,0 +1,50 @@
+{
+ "stages": [
+  {
+   "id": "seed",
+   "name": "Seed",
+   "careDays": "first run",
+   "description": "A newborn hamster curled up in a sunflower-seed shell. Keep it warm."
+  },
+  {
+   "id": "pipling",
+   "name": "Pipling",
+   "careDays": "1–3",
+   "description": "Round, wobbly and always stuffing its cheeks. Learns its name."
+  },
+  {
+   "id": "sproutling",
+   "name": "Sproutling",
+   "careDays": "4–10",
+   "description": "Two leaves, one scarf and endless curiosity. Care style is tracked here."
+  },
+  {
+   "id": "blossom",
+   "name": "Blossom Pip",
+   "final": true,
+   "careStat": "affection",
+   "description": "Gentle and showy. Hums when you pet it."
+  },
+  {
+   "id": "berry",
+   "name": "Berry Pip",
+   "final": true,
+   "careStat": "appetite",
+   "description": "A cheerful baker in a gingham apron, cheeks full of berries."
+  },
+  {
+   "id": "forest",
+   "name": "Forest Pip",
+   "final": true,
+   "careStat": "rest",
+   "description": "Calm, wise and mossy. Carries a lantern on night walks."
+  },
+  {
+   "id": "secret",
+   "name": "???",
+   "final": true,
+   "notInBuild": true,
+   "description": "Blooms only on full-moon nights. Not designed yet."
+  }
+ ]
+}
