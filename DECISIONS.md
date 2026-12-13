@@ -1,0 +1,71 @@
+# Decisions
+
+Choices the brief didn't cover, and places where the sources disagreed. Every number mentioned here lives in `src/balance.ts` unless it says otherwise.
+
+## Source clashes
+
+- **Hatch taps.** The design notes say the seed hatches on the 8th tap; the brief says 5 to 8. I followed the brief: each save rolls a number from 5 to 8 (`hatchTap`).
+- **Sand bath starting Clean.** The bath screen mock shows Clean starting at 20%. The bath starts from Pip's real Clean need instead, so the meter always matches the needs bar.
+- **Sand bath reward.** Joy and seeds are paid only if Clean was below 60% when the bath started (`bath.rewardIfCleanBelow`), so the bath can't be farmed while already clean. The result card shows the reward chips only when they were paid.
+- **plot-1 and plot-2 overlap.** In `slots.json` the two starter plots are only 18 px apart, so their crops overlap and their tap areas collided. I kept the positions and split the shared patch at the midpoint, each half at least 48 px wide.
+- **"Pip's Pot House".** `places.json` hard-codes "Pip's". The map shows the player's chosen name instead.
+- **Final-form descriptions say "it"** ("Hums when you pet it"). They come straight from the data and aren't run through the pronoun tokens; changing the data to use `{him}` will fix it with no code change.
+- **Home Menu button.** The mock's Menu button is a tall yellow tile; the garden mock's is a flowerpot. I used the yellow tile on Home and a terracotta tile on the garden, matching each mock.
+
+## Sprites
+
+- **Coat fallback.** Besides the brief's lookup order I also try `pip.any.<coat>.<pose>` before `pip.any.wild-grey.<pose>`, so a coat can ship one pose for every stage.
+- **Stand-ins for placeholder poses.** When a Pip pose is still a placeholder, the game draws the stand pose with a CSS treatment: Zzz for sleep, desaturated and slumped for poorly, crack lines on the seed. When the real art lands (placeholder flag dropped in the manifest) it shows automatically.
+- **Sprout crops.** If a crop's sprout sprite is still a placeholder, the plot shows the growing sprite at 55% size.
+- **Evolution flash.** `fx.evolution` is used only when it isn't a placeholder; otherwise the moment is a CSS glow.
+- **Letterbox colour.** The colour around the stage is sampled from the top and bottom rows of the current scene SVG, so it always matches the art.
+
+## Needs, sleep and poorly
+
+- **Starting needs** for a new Pip: Tummy 80, Joy 80, Energy 100, Clean 90.
+- **The 7 am rule.** Night holds Pip asleep until 7 am; after that he wakes as soon as Energy is full.
+- **Rest care stat.** A sleep earns Rest once it passes 30 minutes, at most twice a day.
+- **Tonic.** Feeding the tonic cures poorly only if Pip is poorly, and doesn't count as "fed" for the care day. Molly's free tonic is one a day.
+- **Petting** gives Joy and Affection with a 60-second cooldown and a daily Affection cap of 10.
+- **Wheel.** A run pays its Affection and XP only if it lasts at least 10 seconds. Pip hops off on his own at Energy 10 or after one minute.
+- **Yarn** effects are paid when play starts (20 s animation), then a 10-minute cooldown.
+
+## Growth and levels
+
+- **XP curve.** Level L needs `40 + 6L` XP. With the XP values in `balance.ts` a player who does each day's care reaches Lv 11 at evolution and Lv 14 at day 14 (tested).
+- **Care-stat ties** go to the stat raised most recently.
+- **No XP while poorly**, to nudge the cure.
+
+## Shop and decorating
+
+- **One of each item**, except the veggie bed (two, one per bed slot). Food and garden seeds come in stacks up to 20 per purchase.
+- **Veggie beds** add two plots each. A bed can't be removed while its plots are planted; "Dig up" on a plot clears it first.
+- **Fixed slots** (bed, wheel, mailbox) can be swapped but not emptied.
+- **Rest boosts** from sofas apply at any time; boosts marked `atNight` only at night. Boosts stack to the 50% cap.
+- **Buying seeds and dewdrops** (the + buttons) shows "Coming soon".
+
+## Garden
+
+- **Garden tasks.** Three a day, picked from the task list with a random seed made from the day, preferring three different actions.
+- **Watering.** Each crop asks for water once, halfway through growing, and pauses until watered. Regrowing apple trees ask again.
+- **Menu button** on the garden opens the day's tasks plus Map, Journal, Shop and Settings.
+
+## Map, places and mini-games
+
+- **Next stop** is the first unlocked place not yet visited, then the first with an open daily task.
+- **Locked places** (Old Oak Library before Lv 15) can still be opened for a peek, but their games show "Opens at Lv 15" and the visit doesn't count.
+- **Host speech bubbles** sit above each host; on Lantern Hill Pip speaks.
+- **Mini-game stub.** Items spawn every ~650 ms and take 2.6 s to fall; a miss makes Pip tumble and giggle but costs nothing. Every round earns at least one star. The first round of each game each day pays double seeds. The care-stat nudge is a third, two thirds or all of the game's amount for 1, 2 or 3 stars. Lily Pad Hop pays one dewdrop at 3 stars.
+- **Daily place tasks** move forward by one step per round played there (target ÷ 3, rounded up), so three rounds finish one.
+
+## Dev tools
+
+- **Next care day** cures Pip, completes a care day and lets another happen the same calendar day.
+- **Set month** jumps the clock without simulating the gap; **time of day** moves forward up to 24 hours and simulates it.
+- The dev panel opens with a long press on the seed counter.
+
+## App shell
+
+- **Install hint** appears on Home after 20 seconds in a browser tab (not when installed), with Add (Android) or Share-sheet steps (iPhone), and never again once dismissed.
+- **Desktop frame.** Shown when the window is at least 700 px wide with a mouse or trackpad.
+- **Offline catch-up** is capped at 30 days and simulated in one-minute steps, clipped at midnight, 7 am, 9 pm and the wheel's end.

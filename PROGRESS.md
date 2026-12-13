@@ -1,12 +1,17 @@
 # Progress
 
 ## Done
-- Phase 1 scaffold: Vite + React + TS, tokens → CSS variables, bundled fonts, phone frame with safe areas, IndexedDB save module with schema version and migrations, the game clock, `src/balance.ts`, the sprite manifest loader with fallbacks and placeholders, the dev panel, the GitHub Pages workflow.
-- Pure game logic for every system (needs, sleep, poorly, care days, care stats, levels, evolution, garden, daily tasks, mini-game rewards, shop and decorating) with Vitest tests.
-- Phase 2 (in progress): first run (seed, hatch, naming, Feed tip), Home with top bar, needs bar, dock, Menu, petting and feeding.
+- Phase 1 scaffold: Vite + React + TS, tokens → CSS variables, bundled fonts, phone frame with safe areas, IndexedDB save with schema version and migrations, the game clock, `src/balance.ts`, the sprite manifest loader with fallbacks and placeholders, the dev panel, the GitHub Pages workflow.
+- Pure game logic for every system (needs, sleep, poorly, care days, care stats, levels, evolution, garden, daily tasks, mini-game rewards, shop and decorating), with 45 Vitest tests including the 12-hour offline catch-up.
+- First run: seed, hatching, naming with pronouns, the Feed tip.
+- Home: top bar, needs bar, dock, petting, drag-to-feed, wheel, yarn, sleep and wake, Molly's tonic card, thought bubble, decorating.
+- Sand bath, Bramble & Co. shop (all five tabs and the buy bar), journal (profile, growth path and care shares), garden (plant, water, harvest, dig up, daily tasks, veggie beds), map, the six place screens, the mini-game stub, the evolution moment, the install hint.
+- Checked in a headless browser: hatch → feed → pet → wheel → bath → map → place → mini-game round → shop → plant → ripen → harvest → care days → Sproutling → Blossom.
 
 ## Next
-- Remaining screens: sand bath, shop, journal, garden, map, places, mini-game stub, evolution moment, install hint.
+- Merge to `main` so the Pages workflow deploys the game.
+- Real art for the placeholder poses and crops (no code change needed).
 
 ## Known issues
-- None yet.
+- Final-form descriptions in the data say "it" rather than using pronoun tokens.
+- The dev panel's level boxes don't refresh while the panel is open.
