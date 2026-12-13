@@ -7,7 +7,7 @@ Choices the brief didn't cover, and places where the sources disagreed. Every nu
 - **Hatch taps.** The design notes say the seed hatches on the 8th tap; the brief says 5 to 8. I followed the brief: each save rolls a number from 5 to 8 (`hatchTap`).
 - **Sand bath starting Clean.** The bath screen mock shows Clean starting at 20%. The bath starts from Pip's real Clean need instead, so the meter always matches the needs bar.
 - **Sand bath reward.** Joy and seeds are paid only if Clean was below 60% when the bath started (`bath.rewardIfCleanBelow`), so the bath can't be farmed while already clean. The result card shows the reward chips only when they were paid.
-- **plot-1 and plot-2 overlap.** In `slots.json` the two starter plots are only 18 px apart, so their crops overlap and their tap areas collided. I kept the positions and split the shared patch at the midpoint, each half at least 48 px wide.
+- **plot-1 and plot-2 overlap.** In `slots.json` the two starter plots were only 18 px apart, so their patches overlapped. They now sit 43 px apart beside the Pot House, with soil patches that touch but don't overlap; tap areas still split at the midpoint, each at least 48 px wide.
 - **"Pip's Pot House".** `places.json` hard-codes "Pip's". The map shows the player's chosen name instead.
 - **Final-form descriptions say "it"** ("Hums when you pet it"). They come straight from the data and aren't run through the pronoun tokens; changing the data to use `{him}` will fix it with no code change.
 - **Home Menu button.** The mock's Menu button is a tall yellow tile; the garden mock's is a flowerpot. I used the yellow tile on Home and a terracotta tile on the garden, matching each mock.
@@ -76,3 +76,14 @@ Choices the brief didn't cover, and places where the sources disagreed. Every nu
 - Side tabs follow the canvas markup (36 px wide, chevron, vertical label, icon; straight side on the edge).
 - Home and the Garden both use the Garden board's flowerpot Menu button (M6a), from `handover/sprites/ui/ui.menu-pot.svg`.
 
+## Garden plots and Decorate mode (Dec 13, 2026)
+- **Soil patches.** Each starter plot is drawn as a mound of dug soil (`soil` in `slots.json` is its width) with a seed hole while empty, instead of a flat brown oval. Veggie-bed plots get no patch: the bed is the soil.
+- **plot-3** moved from the top of the hill bush (where its patch looked like a lid) to the grass at the bush's foot, so a tree there still rises over the bush and behind the fence.
+- **Fence paint order.** The fence is now ordered by where it stands like everything else, so the tree plot behind it is hidden at the base (as on the canvas) and the mailbox stays in front.
+- **Veggie-bed crops** stand on the soil line along the top of the bed's front board and are drawn in front of the bed, so they aren't hidden behind its built-in carrots and cabbages.
+- **Growing stand-ins.** While a crop's sprout or growing art is still a placeholder, a drawn seedling stands in (small for sprout, taller with a bud for growing); a regrowing apple tree shows the tree. Real art shows automatically when the flag is dropped.
+- **Tool rings.** With Water, Plant or Harvest chosen, only the plots that tool works on get a pulsing ring, drawn above everything (veggie beds included).
+- **Plot bubbles** ("Apple tree ready!") are kept inside the screen.
+- **Decorate buttons.** Each slot has one round button at its `marker` spot in `slots.json`, hand-placed so none overlap each other, Pip, the screen edge or the Done bar (a test checks this). Empty slots show a faint picture of what goes there with a + (butter when you own something that fits); filled ones show a pencil, and the item itself can also be tapped. The Decorating bar moved to the bottom so it no longer covers the hanging-plant slot.
+- **plant-2** (room) moved from on top of the bookshelf, half off screen, to under the round window.
+- **Picker title** names what the spot takes ("An empty spot for a rug").

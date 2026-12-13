@@ -159,6 +159,10 @@ export interface Slot {
   fixed?: boolean;
   repeat?: [number, number][];
   plots?: [number, number][];
+  /** Decorate mode: where the slot's button sits (its centre). */
+  marker?: [number, number];
+  /** Planting plots: width of the soil patch under the crop. */
+  soil?: number;
   note?: string;
 }
 

@@ -209,5 +209,17 @@ img { -webkit-user-drag: none; user-select: none; }
 .grow { flex: 1; }
 input.text { font: inherit; font-size: 22px; font-family: 'Fredoka'; border: var(--outline-ui) solid var(--ink); border-radius: 16px; padding: 10px 14px; width: 100%; background: #fff; color: var(--ink); user-select: text; -webkit-user-select: text; }
 .night-dim { position: absolute; inset: 0; background: rgba(28, 30, 70, .45); pointer-events: none; transition: opacity 600ms; }
-.slot-plus { position: absolute; border: 2.5px dashed var(--ink); background: rgba(255,249,238,.75); border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 800; cursor: pointer; z-index: 700; }
-.slot-plus.filled { background: rgba(244,201,93,.25); border-style: solid; }
+/* Decorate mode: one round button per slot, centred on its marker spot. */
+.slot-hit { position: absolute; z-index: 700; background: none; border: none; padding: 0; border-radius: 14px; cursor: pointer; }
+.slot-hit:active { outline: 3px solid var(--butter); outline-offset: -2px; background: rgba(244,201,93,.18); }
+.slot-marker { position: absolute; z-index: 705; transform: translate(-50%, -50%); display: grid; place-items: center; padding: 0; border-radius: 50%; cursor: pointer; }
+.slot-marker:active { transform: translate(-50%, -50%) scale(.94); }
+.slot-marker.empty { width: 46px; height: 46px; background: rgba(255,249,238,.88); border: 2.5px dashed var(--ink); }
+.slot-marker.empty .ghost { opacity: .4; filter: grayscale(1) sepia(.35); }
+.slot-marker .plus { position: absolute; right: -5px; bottom: -5px; width: 20px; height: 20px; border-radius: 50%; background: var(--cream); border: 2px solid var(--ink); display: grid; place-items: center; font: 800 16px/1 'Nunito', sans-serif; }
+.slot-marker .plus.can { background: var(--butter); }
+.slot-marker.filled { width: 34px; height: 34px; background: var(--butter); border: 2.5px solid var(--ink); box-shadow: 0 3px 0 var(--ink); }
+
+/* Garden: ring around the plots a tool can be used on. */
+.plot-ring { position: absolute; z-index: 655; pointer-events: none; border-radius: 50%; border: 3px solid var(--butter); box-shadow: 0 0 0 2px var(--ink), inset 0 0 0 2px var(--ink); animation: ringpulse 1.2s ease-in-out infinite; }
+@keyframes ringpulse { 50% { transform: scale(1.06); } }

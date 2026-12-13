@@ -1,5 +1,5 @@
 // Shared UI pieces: sprites, Pip, the phone frame, sheets, toasts and navigation.
-import { createContext, useContext, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
+import { createContext, useCallback, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import type { Slot } from '../data';
 import { pipSprite, sprite, type SpriteDef } from '../sprites';
 import type { GameState } from '../game/types';
@@ -85,7 +85,10 @@ export function PhoneFrame({ children }: { children: ReactNode }) {
   // Spare width on each side, in design px. Edge-hugging UI (the side tabs, sheets)
   // reaches out by this much so it meets the real screen edge.
   const edge = desktop ? 0 : Math.max(0, left / scale);
-  const ctx = { setBg: (t: string, b: string) => setBgState({ top: t, bottom: b }), scale };
+  // setBg keeps one identity and skips no-op updates; a new function each render made
+  // useSceneBg's effect re-run and re-render this frame in an endless loop.
+  const setBg = useCallback((t: string, b: string) => setBgState((cur) => (cur.top === t && cur.bottom === b ? cur : { top: t, bottom: b })), []);
+  const ctx = useMemo(() => ({ setBg, scale }), [setBg, scale]);
   return (
     <div className={`viewport ${desktop ? 'desktop' : ''}`} style={{ background: `linear-gradient(${bg.top} 50%, ${bg.bottom} 50%)` }}>
       <div className="safe" ref={safeRef}>
