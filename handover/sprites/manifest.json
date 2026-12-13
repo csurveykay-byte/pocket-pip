@@ -4370,6 +4370,17 @@
    ],
    "note": "Place scene with its host drawn in; Pip removed (draw him at slots.json places.<id>.pip)"
   },
+  "ui.menu-pot": {
+   "file": "ui/ui.menu-pot.svg",
+   "viewBox": [
+    0,
+    -6,
+    100,
+    114
+   ],
+   "source": "Garden board (M6a flowerpot Menu button)",
+   "note": "Drawn 100x108 from (0,0); the top leaf pokes up to y=-4. Place the art at left -4, top -18 of a 92x80 button, with the cream \"Menu\" label at (16,35), 60x28."
+  },
   "wheel.w1": {
    "file": "wheels/wheel.w1.svg",
    "viewBox": [

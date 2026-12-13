@@ -6,7 +6,7 @@ import { formatDuration } from '../game/time';
 import type { GameState, Plot } from '../game/types';
 import { getState, run, useGame } from '../store';
 import { sprite } from '../sprites';
-import { comingSoon, Icon, lookOf, PipSprite, placeRect, Sheet, Sprite, SpriteFit, toast, useNav, useSceneBg } from './kit';
+import { comingSoon, Icon, lookOf, PipSprite, placeRect, PotMenuButton, Sheet, SideTab, Sprite, SpriteFit, toast, useNav, useSceneBg } from './kit';
 import { DecorateLayer, PlacedItems, slotZ } from './Placed';
 import { Currencies, IconButtons, NameCard } from './TopBar';
 
@@ -114,12 +114,8 @@ export function GardenScreen() {
             <Icon id="clipboard" size={20} /> Garden tasks · {doneTasks}/{s.garden.tasks.length}
           </button>
           <IconButtons gift={false} />
-          <button className="abs sidetab left" style={{ top: 500, zIndex: 700 }} onClick={() => nav.go({ name: 'home' })}>
-            <Icon id="home" size={22} /> ‹ Home
-          </button>
-          <button className="abs sidetab" style={{ top: 470, zIndex: 700 }} onClick={() => setDecorating(true)}>
-            <Icon id="brush" size={22} /> Decorate ›
-          </button>
+          <SideTab side="left" top={500} height={110} label="Home" icon="home" zIndex={700} onClick={() => nav.go({ name: 'home' })} />
+          <SideTab side="right" top={470} height={147} label="Decorate" icon="brush" zIndex={700} onClick={() => setDecorating(true)} />
           {tool && (
             <div className="abs panel row" style={{ left: 40, right: 40, top: 640, padding: '6px 12px', zIndex: 720 }}>
               <span className="grow" style={{ fontWeight: 800 }}>
@@ -131,9 +127,7 @@ export function GardenScreen() {
             </div>
           )}
           <div className="abs row" style={{ left: 12, right: 12, top: 712, height: 92, gap: 10, zIndex: 720 }}>
-            <button className="dockbtn menubtn" style={{ background: '#D9744E', flex: 1.2, borderRadius: '14px 14px 26px 26px' }} onClick={() => setTasksOpen(true)} aria-label="Menu">
-              <span className="inner">Menu</span>
-            </button>
+            <PotMenuButton onClick={() => setTasksOpen(true)} />
             {(
               [
                 ['water', 'dew', 'Water', needWater],

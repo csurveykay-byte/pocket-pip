@@ -7,7 +7,7 @@ import { formatMinSec } from '../game/time';
 import type { GameState } from '../game/types';
 import { getState, onGameEvent, run, t, useGame } from '../store';
 import { pipSprite, sprite } from '../sprites';
-import { Icon, lookOf, Modal, PipSprite, placeRect, Sheet, Sprite, SpriteFit, toast, comingSoon, toStage, useNav, useSceneBg } from './kit';
+import { Icon, lookOf, Modal, PipSprite, placeRect, PotMenuButton, Sheet, SideTab, Sprite, SpriteFit, toast, comingSoon, toStage, useNav, useSceneBg } from './kit';
 import { DecorateLayer, PlacedItems } from './Placed';
 import { Currencies, DayTimePill, IconButtons, NameCard, NEED_ICONS, needLow, NeedsBar } from './TopBar';
 
@@ -213,12 +213,8 @@ export function Home() {
           <Currencies />
           <DayTimePill />
           <IconButtons />
-          <button className="abs sidetab" style={{ top: 196 }} onClick={() => nav.go({ name: 'garden' })}>
-            <Icon id="sprout" size={22} /> Garden ›
-          </button>
-          <button className="abs sidetab" style={{ top: 330 }} onClick={() => setDecorating(true)}>
-            <Icon id="brush" size={22} /> Decorate ›
-          </button>
+          <SideTab side="right" top={196} height={129} label="Garden" icon="sprout" onClick={() => nav.go({ name: 'garden' })} />
+          <SideTab side="right" top={330} height={147} label="Decorate" icon="brush" onClick={() => setDecorating(true)} />
           <WheelChip s={s} onTap={tapWheel} />
           {s.molly.cardPending && <MollyCard />}
           <NeedsBar />
@@ -386,9 +382,7 @@ function Dock({ s, onFeed, onPlay, onBath, onSleep, onMenu }: { s: GameState; on
   const b = (low: boolean) => (low ? <span className="badge">!</span> : null);
   return (
     <div className="abs dock">
-      <button className="dockbtn menubtn" onClick={onMenu}>
-        <span className="inner">Menu</span>
-      </button>
+      <PotMenuButton onClick={onMenu} />
       <button className="dockbtn" onClick={onFeed}>
         {b(needLow(s.needs.tummy))}
         <Icon id="bowl" size={34} />
@@ -421,7 +415,7 @@ function FeedTray({ onClose, onDragStart, hidden }: { onClose: () => void; onDra
   return (
     <>
       <div className="sheet" style={{ visibility: hidden ? 'hidden' : 'visible', paddingBottom: 18 }}>
-        <div className="row" style={{ marginBottom: 6 }}>
+        <div className="row" style={{ marginBottom: 0 }}>
           <h2 className="h2 grow">Feed {s.pip.name}</h2>
           <span className="small muted">Drag a snack onto {s.pip.name}</span>
           <button className="btn icon" onClick={onClose} aria-label="Close">
@@ -436,7 +430,7 @@ function FeedTray({ onClose, onDragStart, hidden }: { onClose: () => void; onDra
             </button>
           </div>
         ) : (
-          <div className="row" style={{ overflowX: 'auto', gap: 10, paddingBottom: 6, touchAction: 'pan-x' }}>
+          <div className="row" style={{ overflowX: 'auto', gap: 10, padding: '10px 8px 6px 2px', touchAction: 'pan-x' }}>
             {owned.map((f) => (
               <div
                 key={f.id}

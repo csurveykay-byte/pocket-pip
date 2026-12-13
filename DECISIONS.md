@@ -69,3 +69,10 @@ Choices the brief didn't cover, and places where the sources disagreed. Every nu
 - **Install hint** appears on Home after 20 seconds in a browser tab (not when installed), with Add (Android) or Share-sheet steps (iPhone), and never again once dismissed.
 - **Desktop frame.** Shown when the window is at least 700 px wide with a mouse or trackpad.
 - **Offline catch-up** is capped at 30 days and simulated in one-minute steps, clipped at midnight, 7 am, 9 pm and the wheel's end.
+
+## Screen edges and the Menu button (Dec 13, 2026)
+- The 390 x 844 design already leaves room for the status bar and home indicator, so the stage no longer shrinks for the bottom safe-area inset.
+- When the screen is wider than the design's shape, the stage spans the full width and the design sits in its middle. `--edge` (design px) is the spare width on each side. Side tabs, sheets and scrims reach out by `--edge`, so the tabs' straight side meets the real screen edge, as on the canvas.
+- Side tabs follow the canvas markup (36 px wide, chevron, vertical label, icon; straight side on the edge).
+- Home and the Garden both use the Garden board's flowerpot Menu button (M6a), from `handover/sprites/ui/ui.menu-pot.svg`.
+

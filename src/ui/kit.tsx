@@ -62,7 +62,8 @@ export function Toasts() {
 
 // ── Phone frame ──────────────────────────────────────────────────────────
 
-/** Scales the 390 × 844 stage to fit inside the safe area; spare space takes the scene's colours. */
+/** Scales the 390 × 844 stage to fit the screen; spare space takes the scene's colours. The design
+ *  already leaves room for the status bar and the home indicator. */
 const FrameCtx = createContext<{ setBg: (top: string, bottom: string) => void; scale: number }>({ setBg: () => {}, scale: 1 });
 export const useFrame = () => useContext(FrameCtx);
 
@@ -81,12 +82,18 @@ export function PhoneFrame({ children }: { children: ReactNode }) {
   const scale = Math.min((box.w - pad) / 390, (box.h - pad) / 844, desktop ? 1 : 99);
   const left = (box.w - 390 * scale) / 2;
   const top = (box.h - 844 * scale) / 2;
+  // Spare width on each side, in design px. Edge-hugging UI (the side tabs, sheets)
+  // reaches out by this much so it meets the real screen edge.
+  const edge = desktop ? 0 : Math.max(0, left / scale);
   const ctx = { setBg: (t: string, b: string) => setBgState({ top: t, bottom: b }), scale };
   return (
     <div className={`viewport ${desktop ? 'desktop' : ''}`} style={{ background: `linear-gradient(${bg.top} 50%, ${bg.bottom} 50%)` }}>
       <div className="safe" ref={safeRef}>
-        <div className="stage" id="stage" style={{ transform: `translate(${left}px, ${top}px) scale(${scale})` }}>
-          <FrameCtx.Provider value={ctx}>{children}</FrameCtx.Provider>
+        {/* The stage spans the full screen width; the 390-wide design sits in its middle. */}
+        <div className="stage" style={{ width: 390 + 2 * edge, transform: `translate(${left - edge * scale}px, ${top}px) scale(${scale})`, ['--edge' as string]: `${edge}px` }}>
+          <div className="design" id="stage">
+            <FrameCtx.Provider value={ctx}>{children}</FrameCtx.Provider>
+          </div>
         </div>
       </div>
     </div>
@@ -346,4 +353,29 @@ export function useLongPress(onLong: () => void, ms = 700) {
     },
     wasLong: () => fired.current,
   };
+}
+
+// ── Side tabs and the flowerpot Menu button (as drawn on the canvas) ─────
+
+/** A tab on the screen edge, like Garden › and Decorate ›. Its straight side sits on the edge. */
+export function SideTab({ side, top, height, label, icon, onClick, zIndex }: { side: 'left' | 'right'; top: number; height: number; label: string; icon: string; onClick: () => void; zIndex?: number }) {
+  return (
+    <button className={`sidetab ${side}`} style={{ top, height, zIndex }} onClick={onClick} aria-label={label}>
+      <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" style={{ flexShrink: 0, display: 'block' }}>
+        <path d={side === 'right' ? 'M9,5 L16,12 L9,19' : 'M15,5 L8,12 L15,19'} fill="none" stroke="#5A3B2B" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+      <span className="lbl">{label}</span>
+      <Icon id={icon} size={22} />
+    </button>
+  );
+}
+
+/** The flowerpot Menu button from the Garden board (M6a). */
+export function PotMenuButton({ onClick, style }: { onClick: () => void; style?: CSSProperties }) {
+  return (
+    <button className="potmenu" onClick={onClick} aria-label="Menu" style={style}>
+      <img src={sprite('ui.menu-pot').url} alt="" draggable={false} className="art" />
+      <span className="lbl">Menu</span>
+    </button>
+  );
 }

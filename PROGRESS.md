@@ -8,6 +8,8 @@
 - Sand bath, Bramble & Co. shop (all five tabs and the buy bar), journal (profile, growth path and care shares), garden (plant, water, harvest, dig up, daily tasks, veggie beds), map, the six place screens, the mini-game stub, the evolution moment, the install hint.
 - Checked in a headless browser: hatch → feed → pet → wheel → bath → map → place → mini-game round → shop → plant → ripen → harvest → care days → Sproutling → Blossom.
 
+- Fixes from the first play on a phone: side tabs sit flush on the screen edge, the flowerpot Menu button on Home and the Garden, food-count badges no longer cut off in the Feed tray.
+
 ## Next
 - Merge to `main` so the Pages workflow deploys the game.
 - Real art for the placeholder poses and crops (no code change needed).
