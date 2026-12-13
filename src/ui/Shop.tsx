@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { BUNDLES, FOODS, GARDEN_SEEDS, ITEMS, SCARVES, SKINS, food, gardenSeedPacketId, item, scarf, skin, type Boost, type Item } from '../data';
 import { buy, equipCoat, equipScarf, equipWheel, maxOwned, placedCount, type BuyKind } from '../game/actions';
+import { homeAreaFor, placedArea, spareCount, thingOfKind } from '../game/decor';
 import { run, useGame } from '../store';
 import { BALANCE } from '../balance';
 import { Avatar, Bar, Icon, lookOf, PipSprite, SeedAmount, SpriteFit, toast, useNav, useSceneBg, type ShopTab } from './kit';
@@ -88,12 +89,13 @@ function Seg({ value, options, onChange }: { value: string; options: [string, st
   );
 }
 
+const roomWheel = (s: GameState) => thingOfKind(s, 'home', 'wheel')?.item ?? 'wheel-w1';
+
 function itemStatus(s: GameState, it: Item): { text: string; tone: 'owned' | 'lock' | 'price' } {
   const owned = s.inventory.items[it.id] ?? 0;
   if (owned > 0 && owned >= maxOwned(it.id)) {
-    if (it.slot === 'wheel') return { text: s.placed.home.wheel === it.id ? 'In your room' : 'Owned', tone: 'owned' };
-    const placed = Object.values(s.placed.home).includes(it.id) ? 'In your room' : Object.values(s.placed.garden).includes(it.id) ? 'In your garden' : 'Owned';
-    return { text: placed, tone: 'owned' };
+    const where = placedArea(s, it.id);
+    return { text: where === 'home' ? 'In your room' : where === 'garden' ? 'In your garden' : 'Owned', tone: 'owned' };
   }
   if (it.unlockLevel && s.level < it.unlockLevel) return { text: `Unlocks Lv ${it.unlockLevel}`, tone: 'lock' };
   return { text: String(it.price ?? ''), tone: 'price' };
@@ -192,7 +194,7 @@ function Furniture({ s, section, setSection, sel, setSel }: P & { section: strin
       )}
       {section === 'wheels' && (
         <>
-          <Preview id={sel ? item(sel.id)?.sprite ?? 'wheel.w1' : item(s.placed.home.wheel ?? 'wheel-w1')!.sprite} title={sel ? item(sel.id)?.name : item(s.placed.home.wheel ?? 'wheel-w1')?.name} sub={`Looks only · Joy +${BALANCE.wheel.joyPerMin} a minute`} />
+          <Preview id={sel ? item(sel.id)?.sprite ?? 'wheel.w1' : item(roomWheel(s))!.sprite} title={sel ? item(sel.id)?.name : item(roomWheel(s))?.name} sub={`Looks only · Joy +${BALANCE.wheel.joyPerMin} a minute`} />
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: 10 }}>
             {wheels.map((it) => (
               <Card key={it.id} selected={sel?.id === it.id} onClick={() => setSel({ kind: 'item', id: it.id })} art={<SpriteFit id={it.sprite} w={70} h={70} />} name={it.name} status={itemStatus(s, it)} />
@@ -419,7 +421,7 @@ function BuyBar({ s, sel, onClose }: { s: GameState; sel: NonNullable<Sel>; onCl
       if (it.unlockLevel && s.level < it.unlockLevel) lock = `Unlocks at Lv ${it.unlockLevel}`;
       if (!it.forSale) lock = owned ? null : 'Not sold here';
       if (it.slot === 'wheel' && (s.inventory.items[it.id] ?? 0) > 0)
-        equip = { label: s.placed.home.wheel === it.id ? 'In your room' : 'Put in my room', on: s.placed.home.wheel === it.id, fn: () => run(equipWheel, it.id) };
+        equip = { label: roomWheel(s) === it.id ? 'In your room' : 'Put in my room', on: roomWheel(s) === it.id, fn: () => run(equipWheel, it.id) };
       if (maxOwned(it.id) > 1) desc += ` · You have ${s.inventory.items[it.id] ?? 0} (${placedCount(s, it.id)} placed)`;
       break;
     }
@@ -472,7 +474,7 @@ function BuyBar({ s, sel, onClose }: { s: GameState; sel: NonNullable<Sel>; onCl
     const err = run(buy, sel.kind, sel.id, qty);
     if (err) return toast(err);
     toast(`Bought ${stepper && qty > 1 ? `${qty} × ` : ''}${name}!`);
-    if (sel.kind === 'item' && item(sel.id)?.slot !== 'wheel') toast('Place it with Decorate.');
+    if (sel.kind === 'bundle') toast('Find them under Decorate › Add.');
   };
   return (
     <div className="abs" style={{ left: 0, right: 0, bottom: 0, height: 150, background: 'var(--ink)', color: 'var(--cream)', borderRadius: '24px 24px 0 0', padding: '12px 16px', zIndex: 20 }}>
@@ -509,9 +511,10 @@ function BuyBar({ s, sel, onClose }: { s: GameState; sel: NonNullable<Sel>; onCl
             {equip.label}
           </button>
         )}
-        {sel.kind === 'item' && owned && !equip && (
-          <button className="btn" onClick={() => nav.go({ name: item(sel.id)?.slot === 'veggie-bed' || item(sel.id)?.group === 'Garden' ? 'garden' : 'home' })}>
-            Go and place it
+        {sel.kind === 'item' && (s.inventory.items[sel.id] ?? 0) > 0 && !equip && (
+          // Straight to Decorate with the item in hand: drag it anywhere, then Place.
+          <button className={spareCount(s, sel.id) > 0 ? 'btn primary' : 'btn'} onClick={() => nav.go({ name: placedArea(s, sel.id) ?? homeAreaFor(sel.id), place: sel.id })}>
+            {spareCount(s, sel.id) > 0 ? 'Place it' : 'Move it'}
           </button>
         )}
         {!owned &&

@@ -157,10 +157,9 @@ export interface Slot {
   default?: string | null;
   width?: number;
   fixed?: boolean;
-  repeat?: [number, number][];
+  /** Draw the item once at each offset from its point (the fence is two pieces side by side). */
+  copies?: [number, number][];
   plots?: [number, number][];
-  /** Decorate mode: where the slot's button sits (its centre). */
-  marker?: [number, number];
   /** Planting plots: width of the soil patch under the crop. */
   soil?: number;
   note?: string;
@@ -205,6 +204,13 @@ export const SLOTS = slotsJson as unknown as {
   garden: Record<string, Slot>;
   places: Record<string, { pip: Slot }>;
 };
+
+/** Where decor can be dragged: [left, top, right, bottom]. A zone with `kinds` takes those item kinds; the one without takes the rest. */
+export interface Zone {
+  rect: [number, number, number, number];
+  kinds?: string[];
+}
+export const ZONES = (slotsJson as unknown as { zones: Record<'home' | 'garden', Record<string, Zone>> }).zones;
 
 const byId = <T extends { id: string }>(list: T[]) => new Map(list.map((x) => [x.id, x]));
 const foodMap = byId(FOODS);

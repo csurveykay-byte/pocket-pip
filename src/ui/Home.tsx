@@ -2,13 +2,14 @@ import { useEffect, useRef, useState } from 'react';
 import { BALANCE } from '../balance';
 import { food, FOODS, item, SLOTS, type NeedId } from '../data';
 import { dismissMolly, feed, finishTip, goToSleep, hopOffWheel, pet, playYarn, startWheel, wake } from '../game/actions';
+import { thingOfKind } from '../game/decor';
 import { clock } from '../game/clock';
 import { formatMinSec } from '../game/time';
 import type { GameState } from '../game/types';
 import { getState, onGameEvent, run, t, useGame } from '../store';
 import { pipSprite, sprite } from '../sprites';
 import { Icon, lookOf, Modal, PipSprite, placeRect, PotMenuButton, Sheet, SideTab, Sprite, SpriteFit, toast, comingSoon, toStage, useNav, useSceneBg } from './kit';
-import { DecorateLayer, PlacedItems } from './Placed';
+import { DecorateLayer, PlacedItems, usePlaceOnArrival, type Picked } from './Placed';
 import { Currencies, DayTimePill, IconButtons, NameCard, NEED_ICONS, needLow, NeedsBar } from './TopBar';
 
 const PIP_SLOT = SLOTS.home.pip;
@@ -24,6 +25,13 @@ export function Home() {
   const [sheet, setSheet] = useState<null | 'feed' | 'play' | 'menu'>(null);
   const [ask, setAsk] = useState<Ask>(null);
   const [decorating, setDecorating] = useState(false);
+  const [picked, setPicked] = useState<Picked | null>(null);
+  const startDecorating = () => {
+    if (getState().wheel.running) run(hopOffWheel);
+    setDecorating(true);
+  };
+  // Arriving from the shop's "Place it": open Decorate with the item in hand.
+  usePlaceOnArrival('home', startDecorating, setPicked);
   const [drag, setDrag] = useState<null | { foodId: string; x: number; y: number }>(null);
   const [anim, setAnim] = useState<{ cls: string; key: number }>({ cls: '', key: 0 });
   const [floats, setFloats] = useState<{ id: number; text: string; x: number; y: number }[]>([]);
@@ -37,7 +45,7 @@ export function Home() {
   const yarnPlaying = now < s.yarn.playingUntil;
 
   // Where Pip is drawn.
-  const bedSlot = SLOTS.home.bed;
+  const bedSlot = thingOfKind(s, 'home', 'bed') ?? SLOTS.home.bed;
   const pos = inBed ? { left: bedSlot.x - PIP_W * 0.42, top: bedSlot.y - PIP_H * 0.98, w: PIP_W * 0.84 } : { left: PIP_SLOT.x, top: PIP_SLOT.y, w: PIP_W };
   const pipCenter = { x: pos.left + pos.w / 2, y: pos.top + pos.w * 0.5 };
 
@@ -167,8 +175,8 @@ export function Home() {
   return (
     <div className="screen">
       <Sprite id="scene.home" anchor="origin" x={0} y={0} />
-      <PlacedItems area="home" skip={['wheel']} />
-      <Wheel s={s} onTap={tapWheel} />
+      <PlacedItems area="home" skipKinds={['wheel']} hide={picked?.uid} />
+      <Wheel s={s} onTap={tapWheel} hide={picked?.uid} />
       {yarnPlaying && <YarnBall until={s.yarn.playingUntil} />}
 
       {!s.wheel.running && (
@@ -176,7 +184,7 @@ export function Home() {
           ref={pipRef}
           className={`pip ${anim.cls || (yarnPlaying ? 'yarn' : asleep ? '' : 'idle')} ${s.poorly.is ? 'standin-poorly' : ''}`}
           key={anim.key}
-          style={{ left: pos.left, top: pos.top, width: pos.w, height: (pos.w * 210) / 200, zIndex: inBed ? 10 + bedSlot.y + 1 : 10 + PIP_SLOT.y + 196 * PIP_SLOT.scale, cursor: 'pointer' }}
+          style={{ left: pos.left, top: pos.top, width: pos.w, height: (pos.w * 210) / 200, zIndex: Math.round(inBed ? 10 + bedSlot.y + 1 : 10 + PIP_SLOT.y + 196 * PIP_SLOT.scale), cursor: 'pointer' }}
           onPointerDown={onPipDown}
           onPointerMove={onPipMove}
           onPointerUp={onPipUp}
@@ -206,7 +214,15 @@ export function Home() {
       ))}
 
       {decorating ? (
-        <DecorateLayer area="home" onDone={() => setDecorating(false)} />
+        <DecorateLayer
+          area="home"
+          picked={picked}
+          setPicked={setPicked}
+          onDone={() => {
+            setPicked(null);
+            setDecorating(false);
+          }}
+        />
       ) : (
         <>
           <NameCard />
@@ -214,7 +230,7 @@ export function Home() {
           <DayTimePill />
           <IconButtons />
           <SideTab side="right" top={196} height={129} label="Garden" icon="sprout" onClick={() => nav.go({ name: 'garden' })} />
-          <SideTab side="right" top={330} height={147} label="Decorate" icon="brush" onClick={() => setDecorating(true)} />
+          <SideTab side="right" top={330} height={147} label="Decorate" icon="brush" onClick={startDecorating} />
           <WheelChip s={s} onTap={tapWheel} />
           {s.molly.cardPending && <MollyCard />}
           <NeedsBar />
@@ -291,9 +307,15 @@ function lowestNeed(s: GameState): NeedId | null {
 
 // ── Wheel ───────────────────────────────────────────────────────────────
 
-function Wheel({ s, onTap }: { s: GameState; onTap: () => void }) {
-  const slot = SLOTS.home.wheel;
-  const wheelItem = item(s.placed.home.wheel ?? 'wheel-w1');
+/** Where the room's wheel is: its placed spot, drawn at the wheel's own scale. */
+function wheelAt(s: GameState) {
+  const thing = thingOfKind(s, 'home', 'wheel');
+  return { uid: thing?.uid, item: thing?.item ?? 'wheel-w1', x: thing?.x ?? SLOTS.home.wheel.x, y: thing?.y ?? SLOTS.home.wheel.y, scale: SLOTS.home.wheel.scale };
+}
+
+function Wheel({ s, onTap, hide }: { s: GameState; onTap: () => void; hide?: string | null }) {
+  const slot = wheelAt(s);
+  const wheelItem = item(slot.item);
   const base = wheelItem?.sprite ?? 'wheel.w1';
   const [frame, setFrame] = useState(0);
   const running = s.wheel.running;
@@ -302,7 +324,8 @@ function Wheel({ s, onTap }: { s: GameState; onTap: () => void }) {
     const id = window.setInterval(() => setFrame((f) => f + 1), 1000 / BALANCE.wheel.fps);
     return () => window.clearInterval(id);
   }, [running]);
-  const z = 10 + slot.y + 250 * slot.scale;
+  if (hide && hide === slot.uid) return null;
+  const z = Math.round(10 + slot.y + 250 * slot.scale);
   const whole = sprite(base);
   const r = placeRect(whole, 'origin', slot.x, slot.y, slot.scale);
   const spin = sprite(`${base}.spin`);
@@ -337,7 +360,7 @@ function Wheel({ s, onTap }: { s: GameState; onTap: () => void }) {
 }
 
 function WheelChip({ s, onTap }: { s: GameState; onTap: () => void }) {
-  const slot = SLOTS.home.wheel;
+  const slot = wheelAt(s);
   const now = clock.now();
   if (s.sleep.asleep) return null;
   if (s.wheel.running) {
@@ -354,18 +377,19 @@ function WheelChip({ s, onTap }: { s: GameState; onTap: () => void }) {
     );
   }
   return (
-    <button className="abs pill" style={{ left: slot.x + 30, top: slot.y - 46, zIndex: 700, height: 38, fontSize: 15 }} onClick={onTap}>
+    <button className="abs pill" style={{ left: Math.min(slot.x + 30, 390 - 96), top: Math.max(slot.y - 46, 170), zIndex: 700, height: 38, fontSize: 15 }} onClick={onTap}>
       <Icon id="wheel" size={20} /> Run
     </button>
   );
 }
 
 function YarnBall({ until }: { until: number }) {
-  const slot = SLOTS.home.toy;
+  const s = useGame();
+  const slot = thingOfKind(s, 'home', 'toy') ?? SLOTS.home.toy;
   const left = Math.max(0, until - clock.now());
   return (
     <>
-      <div className="abs" style={{ left: slot.x - 70, top: slot.y - 40, zIndex: 10 + slot.y + 2, animation: 'yarnroll 1.8s ease-in-out infinite alternate' }}>
+      <div className="abs" style={{ left: slot.x - 70, top: slot.y - 40, zIndex: Math.round(10 + slot.y + 2), animation: 'yarnroll 1.8s ease-in-out infinite alternate' }}>
         <SpriteFit id="item.yarn-ball" w={42} h={32} />
       </div>
       <div className="abs pill" style={{ left: 20, top: 448, zIndex: 700, height: 36, fontSize: 14 }}>
@@ -466,7 +490,7 @@ function PlayChooser({ onClose, onWheel }: { onClose: () => void; onWheel: () =>
     <Sheet onClose={onClose} title="Play">
       <div className="row" style={{ gap: 12 }}>
         <button className="panel grow" style={{ padding: 14, cursor: 'pointer' }} onClick={onWheel}>
-          <SpriteFit id={item(s.placed.home.wheel ?? 'wheel-w1')?.sprite ?? 'wheel.w1'} w={80} h={80} />
+          <SpriteFit id={item(wheelAt(s).item)?.sprite ?? 'wheel.w1'} w={80} h={80} />
           <div className="display" style={{ fontSize: 18 }}>
             Wheel
           </div>

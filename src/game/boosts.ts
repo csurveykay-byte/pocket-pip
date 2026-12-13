@@ -8,8 +8,8 @@ export function boostFor(state: GameState, target: BoostTarget, t: number): numb
   let total = 0;
   const night = isNight(t);
   for (const area of [state.placed.home, state.placed.garden]) {
-    for (const id of Object.values(area)) {
-      const b = item(id)?.boost;
+    for (const thing of area) {
+      const b = item(thing.item)?.boost;
       if (!b || b.target !== target) continue;
       if (b.atNight && !night) continue;
       total += b.strength * BALANCE.boostPerStrength;

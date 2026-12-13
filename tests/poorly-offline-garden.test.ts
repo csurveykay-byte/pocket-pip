@@ -177,10 +177,10 @@ describe('garden', () => {
   });
 
   it('a placed veggie bed adds 2 plots', async () => {
-    const { placeItem } = await import('../src/game/actions');
+    const { placeThing } = await import('../src/game/actions');
     let { s, t0 } = grow('sunflower');
     s = buy(s, t0, 'item', 'veggie-bed').state;
-    s = placeItem(s, t0, 'garden', 'veggie-bed-1', 'veggie-bed').state;
+    s = placeThing(s, t0, 'garden', null, 'veggie-bed', 66.5, 522.2).state;
     expect(Object.keys(s.garden.plots).length).toBe(BALANCE.starterPlots + BALANCE.plotsPerVeggieBed);
   });
 

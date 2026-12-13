@@ -9,7 +9,9 @@
 - Checked in a headless browser: hatch → feed → pet → wheel → bath → map → place → mini-game round → shop → plant → ripen → harvest → care days → Sproutling → Blossom.
 
 - Fixes from the first play on a phone: side tabs sit flush on the screen edge, the flowerpot Menu button on Home and the Garden, food-count badges no longer cut off in the Feed tray.
-- Garden plots drawn as soil patches in clear spots, with seedling stand-ins while growing; Decorate mode's slot buttons redrawn as small, non-overlapping markers; fixed an endless re-render loop in the phone frame (the scene colour effect re-ran on every render).
+- Free decorating: drag any item anywhere in its zone and confirm with Place (Put away, Swap, Add); the shop's Place it goes straight to placing a new item; old saves convert on load (schema 2).
+- Garden: two starter plots, evenly spaced on the left in front of the Pot House, drawn as soil patches, with seedling stand-ins while growing.
+- Fixed an endless re-render loop in the phone frame (the scene colour effect re-ran on every render).
 
 ## Next
 - Merge to `main` so the Pages workflow deploys the game.

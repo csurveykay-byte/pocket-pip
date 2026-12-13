@@ -12,10 +12,10 @@ import {
   place,
   scarf,
   skin,
-  SLOTS,
   type GardenTaskDef,
   type NeedId,
 } from '../data';
+import { areaTakes, isFixedKind, kindOf, placedCount, spareCount, spotFor, thingOfKind, veggiePlotIds, type Area } from './decor';
 import { addCareStat, addXp, checkCareDay, isFinalStage } from './progress';
 import { advanceMut, checkMolly, clamp, growMs, stopWheel, wakeUp } from './sim';
 import { localHour } from './time';
@@ -299,69 +299,68 @@ export function equipScarf(state: GameState, now: number, id: string): Result {
 
 // ── Decorate ───────────────────────────────────────────────────────────
 
-export type Area = 'home' | 'garden';
+export type { Area };
+export { placedCount, veggiePlotIds };
 
-/** How many of an item are placed anywhere. */
-export function placedCount(s: GameState, itemId: string): number {
-  let n = 0;
-  for (const area of [s.placed.home, s.placed.garden]) for (const v of Object.values(area)) if (v === itemId) n++;
-  return n;
-}
-
-/** Veggie-bed plots are named "<slot>:<index>". */
-export function veggiePlotIds(slotId: string): string[] {
-  const slot = SLOTS.garden[slotId];
-  return (slot?.plots ?? []).map((_, i) => `${slotId}:${i}`);
-}
-
-export function placeItem(state: GameState, now: number, area: Area, slotId: string, itemId: string | null): Result {
+/**
+ * Put an item down at (x, y), or move one that's already placed. `uid` null places a new one
+ * from storage; otherwise it moves (and, if `itemId` differs, swaps) the placed thing `uid`.
+ * The UI keeps (x, y) inside the item's zone.
+ */
+export function placeThing(state: GameState, now: number, area: Area, uid: string | null, itemId: string, x: number, y: number): Result {
   return act(state, now, (s, t, events) => {
-    const slot = SLOTS[area][slotId];
-    if (!slot || !slot.types) return 'No such slot';
-    const current = s.placed[area][slotId];
-    if (current === itemId) return;
-    if (itemId === null) {
-      if (slot.fixed) return 'This one can be swapped but not emptied';
-      if (current === 'veggie-bed' && veggiePlotIds(slotId).some((p) => s.garden.plots[p])) return 'Harvest or dig up its plots first';
-      delete s.placed[area][slotId];
-      if (current === 'veggie-bed') for (const p of veggiePlotIds(slotId)) delete s.garden.plots[p];
-      return;
-    }
     const it = item(itemId);
-    if (!it || !slot.types.includes(it.slot)) return "That doesn't fit here";
-    const owned = s.inventory.items[itemId] ?? 0;
-    // Moving an item from another slot frees it there.
-    if (placedCount(s, itemId) >= owned) {
-      const from = findPlaced(s, itemId);
-      if (!from) return 'Not owned';
-      if (SLOTS[from.area][from.slot]?.fixed) return 'Swap it out of its slot first';
-      if (itemId === 'veggie-bed' && veggiePlotIds(from.slot).some((p) => s.garden.plots[p])) return 'Harvest or dig up its plots first';
-      delete s.placed[from.area][from.slot];
-      if (itemId === 'veggie-bed') for (const p of veggiePlotIds(from.slot)) delete s.garden.plots[p];
+    if (!it || !areaTakes(area, it.slot)) return "That doesn't go here";
+    if (!Number.isFinite(x) || !Number.isFinite(y) || x < -50 || x > 440 || y < -50 || y > 900) return 'Off the edge';
+    const list = s.placed[area];
+    if (uid === null) {
+      if (spareCount(s, itemId) <= 0) return (s.inventory.items[itemId] ?? 0) > 0 ? 'Already placed' : 'Not owned';
+      let id = `${itemId}-${(now % 1e9).toString(36)}`;
+      while (list.some((p) => p.uid === id) || s.garden.plots[`${id}:0`] !== undefined) id += 'x';
+      list.push({ uid: id, item: itemId, x, y });
+      if (it.slot === 'veggie-bed') for (const p of veggiePlotIds(id)) s.garden.plots[p] = null;
+    } else {
+      const thing = list.find((p) => p.uid === uid);
+      if (!thing) return 'Not placed here';
+      if (thing.item !== itemId) {
+        if (kindOf(thing.item) !== it.slot) return "That doesn't go here";
+        if (spareCount(s, itemId) <= 0) return 'Not owned';
+        if (it.slot === 'wheel') stopWheel(s, t, events);
+        thing.item = itemId;
+      }
+      thing.x = x;
+      thing.y = y;
     }
-    if (current === 'veggie-bed') {
-      if (veggiePlotIds(slotId).some((p) => s.garden.plots[p])) return 'Harvest or dig up its plots first';
-      for (const p of veggiePlotIds(slotId)) delete s.garden.plots[p];
-    }
-    s.placed[area][slotId] = itemId;
-    if (itemId === 'veggie-bed') for (const p of veggiePlotIds(slotId)) s.garden.plots[p] = null;
     if (area === 'garden') gardenTaskProgress(s, 'place-garden-item', t, events);
   });
 }
 
-function findPlaced(s: GameState, itemId: string): { area: Area; slot: string } | null {
-  for (const area of ['home', 'garden'] as Area[]) {
-    for (const [slot, v] of Object.entries(s.placed[area])) if (v === itemId) return { area, slot };
-  }
-  return null;
+/** Take a placed thing back into storage. The bed, wheel, mailbox and watering can stay out. */
+export function putAway(state: GameState, now: number, area: Area, uid: string): Result {
+  return act(state, now, (s) => {
+    const i = s.placed[area].findIndex((p) => p.uid === uid);
+    if (i < 0) return 'Not placed here';
+    const kind = kindOf(s.placed[area][i].item);
+    if (isFixedKind(kind)) return 'This one can be moved or swapped, but not put away';
+    if (kind === 'veggie-bed') {
+      if (veggiePlotIds(uid).some((p) => s.garden.plots[p])) return 'Harvest or dig up its plots first';
+      for (const p of veggiePlotIds(uid)) delete s.garden.plots[p];
+    }
+    s.placed[area].splice(i, 1);
+  });
 }
 
-/** Wheels swap in the fixed wheel slot. */
+/** Swap the room's wheel for another owned one (the shop's "Put in my room"). */
 export function equipWheel(state: GameState, now: number, wheelId: string): Result {
   return act(state, now, (s, t, events) => {
     if ((s.inventory.items[wheelId] ?? 0) <= 0) return 'Not owned';
     stopWheel(s, t, events);
-    s.placed.home.wheel = wheelId;
+    const wheel = thingOfKind(s, 'home', 'wheel');
+    if (wheel) wheel.item = wheelId;
+    else {
+      const sl = spotFor('home', wheelId)!;
+      s.placed.home.push({ uid: 'wheel', item: wheelId, x: sl.x, y: sl.y });
+    }
   });
 }
 

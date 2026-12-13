@@ -5,6 +5,14 @@ export type Pronoun = 'he' | 'she' | 'they';
 export type Needs = Record<NeedId, number>;
 export type CareStats = Record<CareStatId, number>;
 
+/** One placed item. (x, y) is its point in design px, drawn by its kind's anchor rule (see data/slots.json). */
+export interface PlacedThing {
+  uid: string;
+  item: string;
+  x: number;
+  y: number;
+}
+
 export interface Plot {
   /** garden-seeds.json id */
   crop: string;
@@ -98,9 +106,10 @@ export interface GameState {
     scarves: string[];
   };
 
+  /** Decor in the room and the garden, each at the point the player put it. */
   placed: {
-    home: Record<string, string>;
-    garden: Record<string, string>;
+    home: PlacedThing[];
+    garden: PlacedThing[];
   };
 
   wheel: { running: boolean; startedAt: number };

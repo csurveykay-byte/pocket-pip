@@ -1,13 +1,14 @@
 import { useState } from 'react';
 import { food, GARDEN_SEEDS, GARDEN_TASKS, gardenSeed, gardenSeedPacketId, SLOTS } from '../data';
-import { digUp, harvest, plant, plotProgress, veggiePlotIds, water } from '../game/actions';
+import { digUp, harvest, plant, plotProgress, water } from '../game/actions';
+import { splitVeggiePlot, thingOfKind, veggiePlotPos } from '../game/decor';
 import { growMs } from '../game/sim';
 import { formatDuration } from '../game/time';
 import type { GameState, Plot } from '../game/types';
 import { getState, run, useGame } from '../store';
 import { sprite } from '../sprites';
 import { comingSoon, Icon, lookOf, PipSprite, placeRect, PotMenuButton, Sheet, SideTab, Sprite, SpriteFit, toast, useNav, useSceneBg } from './kit';
-import { DecorateLayer, PlacedItems, slotZ } from './Placed';
+import { DecorateLayer, PlacedItems, thingZ, usePlaceOnArrival, type Picked } from './Placed';
 import { Currencies, IconButtons, NameCard } from './TopBar';
 
 type Tool = 'water' | 'plant' | 'harvest' | null;
@@ -16,8 +17,9 @@ type Tool = 'water' | 'plant' | 'harvest' | null;
  *  already). `z` is the crop's paint order: veggie-bed crops are drawn in front of their bed. */
 type Spot = { id: string; x: number; y: number; scale: number; soil: number; z: number };
 
-/** Every plot in the garden: the starter plots plus two per placed veggie bed. */
-export function plotSpots(s: GameState): Spot[] {
+/** Every plot in the garden: the starter plots plus two per placed veggie bed. A veggie bed being
+ *  moved in Decorate (`picked`) takes its plots with it. */
+export function plotSpots(s: GameState, picked?: Picked | null): Spot[] {
   const spots: Spot[] = [];
   for (const id of Object.keys(s.garden.plots)) {
     const slot = SLOTS.garden[id];
@@ -25,10 +27,10 @@ export function plotSpots(s: GameState): Spot[] {
       spots.push({ id, x: slot.x, y: slot.y, scale: slot.scale, soil: slot.soil ?? 40, z: 10 + Math.round(slot.y) + 1 });
       continue;
     }
-    const [bed, i] = id.split(':');
-    const bedSlot = SLOTS.garden[bed];
-    const pos = bedSlot?.plots?.[Number(i)];
-    if (pos) spots.push({ id, x: pos[0], y: pos[1], scale: 0.6, soil: 0, z: slotZ(bedSlot) + 1 });
+    const v = splitVeggiePlot(id);
+    const bed = v && (picked?.uid === v.uid ? picked : s.placed.garden.find((t) => t.uid === v.uid));
+    const pos = bed && veggiePlotPos(bed.x, bed.y, v.i);
+    if (bed && pos) spots.push({ id, x: pos[0], y: pos[1], scale: 0.6, soil: 0, z: (bed === picked ? 703 : thingZ('garden', bed.item, bed.x, bed.y)) + 1 });
   }
   return spots;
 }
@@ -142,10 +144,17 @@ export function GardenScreen() {
   useSceneBg('scene.garden');
   const [tool, setTool] = useState<Tool>(null);
   const [decorating, setDecorating] = useState(false);
+  const [picked, setPicked] = useState<Picked | null>(null);
+  const startDecorating = () => {
+    setTool(null);
+    setDecorating(true);
+  };
+  usePlaceOnArrival('garden', startDecorating, setPicked);
   const [planting, setPlanting] = useState<string | null>(null);
   const [tasksOpen, setTasksOpen] = useState(false);
   const [info, setInfo] = useState<string | null>(null);
-  const spots = plotSpots(s);
+  const spots = plotSpots(s, picked);
+  const mailbox = thingOfKind(s, 'garden', 'mailbox');
   const needWater = spots.filter((p) => s.garden.plots[p.id]?.needsWater).length;
   const ready = spots.filter((p) => s.garden.plots[p.id]?.ready).length;
   const doneTasks = s.garden.tasks.filter((t) => t.done).length;
@@ -180,7 +189,7 @@ export function GardenScreen() {
   return (
     <div className="screen">
       <Sprite id="scene.garden" anchor="origin" x={0} y={0} />
-      <PlacedItems area="garden" />
+      <PlacedItems area="garden" hide={picked?.uid} />
       {spots.map((spot) => (
         <PlotView key={spot.id} s={s} spot={spot} hit={hitSpan(spot, spots)} onTap={() => !decorating && tapPlot(spot.id)} ring={!decorating && toolFits(tool, s.garden.plots[spot.id])} />
       ))}
@@ -188,17 +197,25 @@ export function GardenScreen() {
         <PipSprite look={lookOf(s)} pose={s.sleep.asleep ? 'sleep' : s.poorly.is ? 'poorly' : 'stand'} width={200 * pipSlot.scale} />
       </div>
       {/* The mailbox: letters aren't in this build. */}
-      {s.placed.garden.mailbox && !decorating && (
+      {mailbox && !decorating && (
         <button
           className="abs"
           aria-label="Mailbox"
           onClick={() => comingSoon('Letters')}
-          style={{ left: SLOTS.garden.mailbox.x - 26, top: SLOTS.garden.mailbox.y - 76, width: 52, height: 76, background: 'none', border: 'none', zIndex: 640, cursor: 'pointer' }}
+          style={{ left: mailbox.x - 26, top: mailbox.y - 76, width: 52, height: 76, background: 'none', border: 'none', zIndex: 640, cursor: 'pointer' }}
         />
       )}
 
       {decorating ? (
-        <DecorateLayer area="garden" onDone={() => setDecorating(false)} />
+        <DecorateLayer
+          area="garden"
+          picked={picked}
+          setPicked={setPicked}
+          onDone={() => {
+            setPicked(null);
+            setDecorating(false);
+          }}
+        />
       ) : (
         <>
           <NameCard />
@@ -208,7 +225,7 @@ export function GardenScreen() {
           </button>
           <IconButtons gift={false} />
           <SideTab side="left" top={500} height={110} label="Home" icon="home" zIndex={700} onClick={() => nav.go({ name: 'home' })} />
-          <SideTab side="right" top={470} height={147} label="Decorate" icon="brush" zIndex={700} onClick={() => setDecorating(true)} />
+          <SideTab side="right" top={470} height={147} label="Decorate" icon="brush" zIndex={700} onClick={startDecorating} />
           {tool && (
             <div className="abs panel row" style={{ left: 40, right: 40, top: 640, padding: '6px 12px', zIndex: 720 }}>
               <span className="grow" style={{ fontWeight: 800 }}>
@@ -421,4 +438,4 @@ function GardenMenu({ onClose }: { onClose: () => void }) {
   );
 }
 
-export { veggiePlotIds, slotZ };
+

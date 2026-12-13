@@ -1,5 +1,5 @@
 {
- "_doc": "Fixed decor slots, in the scene's 390x844 design space. \"anchor\" is where an item sits: \"bottom\" = the bottom-centre of the item's viewBox goes on the anchor; \"center\" = its centre does. Draw the item at its own viewBox size times \"scale\". \"origin\" slots (wheel, Pip) put the sprite's (0,0) at (x,y) and scale it. \"types\" lists the item slot types a slot accepts (items.json \"slot\"). \"default\" is what the canvas mock-up shows there, for reference only: the starter kit decides what is placed at the start. \"fixed\" slots can be swapped but never emptied. Positions are a first pass; tune them here. \"marker\" is where Decorate mode puts the slot's button (design px, button centre); markers are spaced so none overlap Pip, each other or the screen edge. Planting plots have \"soil\": the width of the soil patch drawn under the crop.",
+ "_doc": "Default spots and placement zones, in the scene's 390x844 design space. Players place decor freely: each entry under \"home\" and \"garden\" is a default spot, used for the starter kit, for converting old saves, and as where a newly added item first appears (the entry whose \"default\" is that item, else the first entry whose \"types\" list its kind). Its \"anchor\" and \"scale\" also say how every item of that kind is drawn: \"bottom\" = the bottom-centre of the item's viewBox goes on the point; \"center\" = its centre does; \"origin\" (wheel, Pip) puts the sprite's (0,0) there. \"types\" lists the item kinds (items.json \"slot\") a spot stands for. \"fixed\" kinds can be moved and swapped but never put away. \"copies\" draws one item more than once, offset from its point. \"zones\" limit where things can be dragged (see its _doc). Planting plots (\"plot\") stay where they are; \"soil\" is the width of the soil patch under the crop.",
  "home": {
   "hearth": {
    "types": [
@@ -10,11 +10,7 @@
    "y": 372.0,
    "scale": 1.0,
    "default": "pot-belly-stove",
-   "width": 100.0,
-   "marker": [
-    55,
-    300
-   ]
+   "width": 100.0
   },
   "wall-b": {
    "types": [
@@ -25,11 +21,7 @@
    "y": 201.5,
    "scale": 1.14,
    "default": "round-ivy-window",
-   "width": 132.7,
-   "marker": [
-    190,
-    200
-   ]
+   "width": 132.7
   },
   "hanging": {
    "types": [
@@ -40,11 +32,7 @@
    "y": 62.5,
    "scale": 0.78,
    "default": "hanging-fern",
-   "width": 58.7,
-   "marker": [
-    108,
-    64
-   ]
+   "width": 58.7
   },
   "wall-c": {
    "types": [
@@ -55,11 +43,7 @@
    "y": 207.9,
    "scale": 1.0,
    "default": "leaf-clock",
-   "width": 46.0,
-   "marker": [
-    272,
-    208
-   ]
+   "width": 46.0
   },
   "wall-d": {
    "types": [
@@ -70,11 +54,7 @@
    "y": 173.4,
    "scale": 0.78,
    "default": "jam-jar-shelf",
-   "width": 92.0,
-   "marker": [
-    341,
-    170
-   ]
+   "width": 92.0
   },
   "back-right": {
    "types": [
@@ -85,11 +65,7 @@
    "y": 367.4,
    "scale": 0.95,
    "default": "oak-bookshelf",
-   "width": 98.8,
-   "marker": [
-    338,
-    292
-   ]
+   "width": 98.8
   },
   "wall-a": {
    "types": [
@@ -100,11 +76,7 @@
    "y": 191.4,
    "scale": 0.72,
    "default": "meadow-painting",
-   "width": 49.0,
-   "marker": [
-    96,
-    191
-   ]
+   "width": 49.0
   },
   "rug": {
    "types": [
@@ -115,11 +87,7 @@
    "y": 540.0,
    "scale": 1.0,
    "default": "braided-rug",
-   "width": 340.0,
-   "marker": [
-    78,
-    503
-   ]
+   "width": 340.0
   },
   "seat": {
    "types": [
@@ -130,11 +98,7 @@
    "y": 476.2,
    "scale": 0.96,
    "default": "gingham-armchair",
-   "width": 125.3,
-   "marker": [
-    63,
-    430
-   ]
+   "width": 125.3
   },
   "lamp": {
    "types": [
@@ -145,11 +109,7 @@
    "y": 470.4,
    "scale": 0.82,
    "default": "toadstool-lamp",
-   "width": 59.0,
-   "marker": [
-    134,
-    436
-   ]
+   "width": 59.0
   },
   "stool": {
    "types": [
@@ -160,11 +120,7 @@
    "y": 493.8,
    "scale": 0.78,
    "default": "stump-stool",
-   "width": 37.4,
-   "marker": [
-    268,
-    472
-   ]
+   "width": 37.4
   },
   "table": {
    "types": [
@@ -175,11 +131,7 @@
    "y": 495.0,
    "scale": 0.96,
    "default": "tea-for-two",
-   "width": 119.0,
-   "marker": [
-    322,
-    440
-   ]
+   "width": 119.0
   },
   "plant-1": {
    "types": [
@@ -190,11 +142,7 @@
    "y": 375.5,
    "scale": 0.62,
    "default": "potted-monstera",
-   "width": 86.7,
-   "marker": [
-    115,
-    336
-   ]
+   "width": 86.7
   },
   "bed": {
    "types": [
@@ -206,11 +154,7 @@
    "scale": 0.92,
    "default": "basket-bed",
    "width": 127.0,
-   "fixed": true,
-   "marker": [
-    76,
-    572
-   ]
+   "fixed": true
   },
   "bowl": {
    "types": [
@@ -221,11 +165,7 @@
    "y": 607.1,
    "scale": 1.1,
    "default": "berry-bowl",
-   "width": 50.6,
-   "marker": [
-    250,
-    590
-   ]
+   "width": 50.6
   },
   "toy": {
    "types": [
@@ -236,11 +176,7 @@
    "y": 622.3,
    "scale": 1.0,
    "default": "yarn-ball",
-   "width": 47.0,
-   "marker": [
-    172,
-    604
-   ]
+   "width": 47.0
   },
   "plant-2": {
    "types": [
@@ -251,11 +187,7 @@
    "y": 373,
    "scale": 0.62,
    "default": null,
-   "note": "No item here on the canvas; under the round window, clear of the bookshelf",
-   "marker": [
-    232,
-    332
-   ]
+   "note": "No item here on the canvas; under the round window, clear of the bookshelf"
   },
   "wheel": {
    "types": [
@@ -267,11 +199,7 @@
    "scale": 0.62,
    "default": "wheel.w1",
    "fixed": true,
-   "note": "All wheel layers share one 220x250 space with the hub at (110,112)",
-   "marker": [
-    318,
-    548
-   ]
+   "note": "All wheel layers share one 220x250 space with the hub at (110,112)"
   },
   "pip": {
    "anchor": "origin",
@@ -287,25 +215,21 @@
     "fence"
    ],
    "anchor": "bottom",
-   "x": 271.9,
+   "x": 309.55,
    "y": 357.4,
    "scale": 0.82,
    "default": "picket-fence",
    "width": 98.4,
-   "repeat": [
+   "note": "One fence item is drawn twice, side by side",
+   "copies": [
     [
-     271.9,
-     357.4
+     -37.65,
+     0
     ],
     [
-     347.2,
-     357.4
+     37.65,
+     0
     ]
-   ],
-   "note": "One fence item is drawn at both positions",
-   "marker": [
-    304,
-    316
    ]
   },
   "mailbox": {
@@ -318,11 +242,7 @@
    "scale": 1.0,
    "default": "mailbox",
    "width": 47.0,
-   "fixed": true,
-   "marker": [
-    264,
-    362
-   ]
+   "fixed": true
   },
   "lights": {
    "types": [
@@ -333,11 +253,7 @@
    "y": 235.8,
    "scale": 1.0,
    "default": "fairy-lights",
-   "width": 153.2,
-   "marker": [
-    258,
-    236
-   ]
+   "width": 153.2
   },
   "yard-pond": {
    "types": [
@@ -348,11 +264,7 @@
    "y": 516.4,
    "scale": 0.98,
    "default": "lily-pond",
-   "width": 164.2,
-   "marker": [
-    301,
-    474
-   ]
+   "width": 164.2
   },
   "veggie-bed-1": {
    "types": [
@@ -374,11 +286,7 @@
      491.5
     ]
    ],
-   "note": "When a Veggie bed is placed here, its two plots are at \"plots\" (crop bottom-centres on the soil line along the top of the front board; crops drawn at scale 0.6, in front of the bed's built-in carrots and cabbages)",
-   "marker": [
-    66,
-    493
-   ]
+   "note": "When a Veggie bed is placed here, its two plots are at \"plots\" (crop bottom-centres on the soil line along the top of the front board; crops drawn at scale 0.6, in front of the bed's built-in carrots and cabbages)"
   },
   "veggie-bed-2": {
    "types": [
@@ -400,11 +308,7 @@
      569.5
     ]
    ],
-   "note": "When a Veggie bed is placed here, its two plots are at \"plots\" (crop bottom-centres on the soil line along the top of the front board; crops drawn at scale 0.6, in front of the bed's built-in carrots and cabbages)",
-   "marker": [
-    66,
-    571
-   ]
+   "note": "When a Veggie bed is placed here, its two plots are at \"plots\" (crop bottom-centres on the soil line along the top of the front board; crops drawn at scale 0.6, in front of the bed's built-in carrots and cabbages)"
   },
   "yard-sign": {
    "types": [
@@ -415,11 +319,7 @@
    "y": 575.7,
    "scale": 0.9,
    "default": "signpost",
-   "width": 68.4,
-   "marker": [
-    318,
-    540
-   ]
+   "width": 68.4
   },
   "yard-picnic": {
    "types": [
@@ -430,11 +330,7 @@
    "y": 672.0,
    "scale": 0.9,
    "default": "picnic-set",
-   "width": 117.0,
-   "marker": [
-    297,
-    644
-   ]
+   "width": 117.0
   },
   "yard-fire": {
    "types": [
@@ -445,11 +341,7 @@
    "y": 694.0,
    "scale": 1.0,
    "default": "campfire",
-   "width": 64.0,
-   "marker": [
-    96,
-    664
-   ]
+   "width": 64.0
   },
   "tool": {
    "types": [
@@ -461,50 +353,33 @@
    "scale": 0.8,
    "default": "watering-can",
    "width": 61.0,
-   "fixed": true,
-   "marker": [
-    146,
-    588
-   ]
+   "fixed": true
   },
   "plot-1": {
    "types": [
     "plot"
    ],
    "anchor": "bottom",
-   "x": 192.0,
-   "y": 397.0,
+   "x": 40.0,
+   "y": 450.0,
    "scale": 0.9,
    "default": null,
    "width": 45.0,
-   "note": "Starter planting plot beside the Pot House (bottom-centre of the crop goes here). plot-1 and plot-2 sit side by side so their soil patches touch but don't overlap.",
-   "soil": 44
+   "note": "Starter planting plot, left of the path in front of the Pot House (bottom-centre of the crop goes here)",
+   "soil": 42
   },
   "plot-2": {
    "types": [
     "plot"
    ],
    "anchor": "bottom",
-   "x": 235.0,
-   "y": 399.0,
-   "scale": 0.82,
-   "default": null,
-   "width": 41.0,
-   "note": "Starter planting plot beside the Pot House (bottom-centre of the crop goes here). plot-1 and plot-2 sit side by side so their soil patches touch but don't overlap.",
-   "soil": 42
-  },
-  "plot-3": {
-   "types": [
-    "plot"
-   ],
-   "anchor": "bottom",
-   "x": 336.0,
-   "y": 348.0,
+   "x": 92.0,
+   "y": 450.0,
    "scale": 0.9,
    "default": null,
-   "width": 104.4,
-   "note": "Starter planting plot for a tree, on the grass at the foot of the hill bush, behind the fence (bottom-centre of the crop goes here)",
-   "soil": 66
+   "width": 45.0,
+   "note": "Starter planting plot, left of the path in front of the Pot House (bottom-centre of the crop goes here)",
+   "soil": 42
   },
   "plant-g1": {
    "types": [
@@ -515,11 +390,7 @@
    "y": 418,
    "scale": 0.7,
    "default": null,
-   "note": "No item here on the canvas",
-   "marker": [
-    40,
-    380
-   ]
+   "note": "No item here on the canvas"
   },
   "plant-g2": {
    "types": [
@@ -530,11 +401,7 @@
    "y": 606,
    "scale": 0.7,
    "default": null,
-   "note": "No item here on the canvas",
-   "marker": [
-    362,
-    572
-   ]
+   "note": "No item here on the canvas"
   },
   "pip": {
    "anchor": "origin",
@@ -591,6 +458,52 @@
     "x": 140.0,
     "y": 466.0,
     "scale": 0.46
+   }
+  }
+ },
+ "zones": {
+  "_doc": "Where things can be dragged, as [left, top, right, bottom]. A zone with \"kinds\" takes those kinds; the zone without takes the rest. Centre-anchored things keep their whole picture inside the zone; standing things keep their feet (the bottom-centre) inside it and their picture within its sides.",
+  "home": {
+   "wall": {
+    "rect": [
+     0,
+     10,
+     390,
+     372
+    ],
+    "kinds": [
+     "wall",
+     "hanging"
+    ]
+   },
+   "floor": {
+    "rect": [
+     0,
+     372,
+     390,
+     626
+    ]
+   }
+  },
+  "garden": {
+   "sky": {
+    "rect": [
+     0,
+     160,
+     390,
+     330
+    ],
+    "kinds": [
+     "lights"
+    ]
+   },
+   "ground": {
+    "rect": [
+     0,
+     300,
+     390,
+     696
+    ]
    }
   }
  }

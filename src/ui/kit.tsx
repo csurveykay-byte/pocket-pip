@@ -8,8 +8,9 @@ import { t } from '../store';
 // ── Navigation ───────────────────────────────────────────────────────────
 
 export type Route =
-  | { name: 'home' }
-  | { name: 'garden' }
+  /** `place`: arrive in Decorate with this item in hand (the shop's "Place it"). */
+  | { name: 'home'; place?: string }
+  | { name: 'garden'; place?: string }
   | { name: 'map' }
   | { name: 'place'; id: string }
   | { name: 'game'; id: string }
