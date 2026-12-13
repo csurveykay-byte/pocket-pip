@@ -305,19 +305,21 @@ export { placedCount, veggiePlotIds };
 /**
  * Put an item down at (x, y), or move one that's already placed. `uid` null places a new one
  * from storage; otherwise it moves (and, if `itemId` differs, swaps) the placed thing `uid`.
+ * `z` is its layer if the player set one (null = layered by where it stands).
  * The UI keeps (x, y) inside the item's zone.
  */
-export function placeThing(state: GameState, now: number, area: Area, uid: string | null, itemId: string, x: number, y: number): Result {
+export function placeThing(state: GameState, now: number, area: Area, uid: string | null, itemId: string, x: number, y: number, z: number | null = null): Result {
   return act(state, now, (s, t, events) => {
     const it = item(itemId);
     if (!it || !areaTakes(area, it.slot)) return "That doesn't go here";
     if (!Number.isFinite(x) || !Number.isFinite(y) || x < -50 || x > 440 || y < -50 || y > 900) return 'Off the edge';
+    if (z !== null && !Number.isFinite(z)) return 'Bad layer';
     const list = s.placed[area];
     if (uid === null) {
       if (spareCount(s, itemId) <= 0) return (s.inventory.items[itemId] ?? 0) > 0 ? 'Already placed' : 'Not owned';
       let id = `${itemId}-${(now % 1e9).toString(36)}`;
       while (list.some((p) => p.uid === id) || s.garden.plots[`${id}:0`] !== undefined) id += 'x';
-      list.push({ uid: id, item: itemId, x, y });
+      list.push(z === null ? { uid: id, item: itemId, x, y } : { uid: id, item: itemId, x, y, z });
       if (it.slot === 'veggie-bed') for (const p of veggiePlotIds(id)) s.garden.plots[p] = null;
     } else {
       const thing = list.find((p) => p.uid === uid);
@@ -330,6 +332,8 @@ export function placeThing(state: GameState, now: number, area: Area, uid: strin
       }
       thing.x = x;
       thing.y = y;
+      if (z === null) delete thing.z;
+      else thing.z = z;
     }
     if (area === 'garden') gardenTaskProgress(s, 'place-garden-item', t, events);
   });

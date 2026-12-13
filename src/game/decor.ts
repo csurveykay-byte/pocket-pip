@@ -90,3 +90,25 @@ export function splitVeggiePlot(plotId: string): { uid: string; i: number } | nu
   if (at < 0) return null;
   return { uid: plotId.slice(0, at), i: Number(plotId.slice(at + 1)) };
 }
+
+// ── Layering ─────────────────────────────────────────────────────────────
+
+export type Rect = { left: number; top: number; width: number; height: number };
+/** Something in a scene with a depth (bigger = in front) and a picture box. */
+export type Layered = { d: number; box: Rect };
+
+const overlaps = (a: Rect, b: Rect) =>
+  a.left < b.left + b.width - 2 && b.left < a.left + a.width - 2 && a.top < b.top + b.height - 2 && b.top < a.top + a.height - 2;
+
+/**
+ * The depth that moves something at depth `d` with picture `box` just past the next thing it
+ * overlaps in front of it (dir +1) or behind it (dir −1), or null if nothing overlaps that way.
+ * It lands halfway to the thing after that, so it passes exactly one.
+ */
+export function nextLayer(d: number, box: Rect, others: Layered[], dir: 1 | -1): number | null {
+  // Distinct depths only: two things level with each other are passed together.
+  const ds = [...new Set(others.filter((o) => overlaps(o.box, box) && (dir > 0 ? o.d >= d : o.d <= d)).map((o) => o.d))].sort((a, b) => (a - b) * dir);
+  const [next, after] = ds;
+  if (next === undefined) return null;
+  return after === undefined ? next + dir : (next + after) / 2;
+}

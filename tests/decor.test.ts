@@ -2,7 +2,7 @@
 import { describe, expect, it } from 'vitest';
 import { SLOTS, ZONES } from '../src/data';
 import { buy, equipWheel, placeThing, plant, putAway } from '../src/game/actions';
-import { placedCount, spareCount, thingOfKind, veggiePlotIds, veggiePlotPos } from '../src/game/decor';
+import { nextLayer, placedCount, spareCount, thingOfKind, veggiePlotIds, veggiePlotPos, type Layered } from '../src/game/decor';
 import { newGame, SCHEMA_VERSION } from '../src/game/newGame';
 import { migrate } from '../src/save';
 import { at, hatched } from './helpers';
@@ -167,5 +167,59 @@ describe('old saves', () => {
     old.garden.plots['plot-1'] = { ...old.garden.plots['plot-2'] };
     const s = migrate({ schemaVersion: 1, state: old });
     expect(s.inventory.gardenSeeds['garden-seed.apple-tree']).toBe(1);
+  });
+});
+
+describe('layering', () => {
+  const box = (left: number, top: number, width = 60, height = 60) => ({ left, top, width, height });
+  const me = box(100, 100);
+
+  it('bring forward passes exactly the next overlapping thing in front', () => {
+    const others: Layered[] = [
+      { d: 300, box: box(120, 120) },
+      { d: 400, box: box(130, 90) },
+      { d: 350, box: box(500, 500) }, // in front, but doesn't overlap: ignored
+    ];
+    const d = nextLayer(200, me, others, 1)!;
+    expect(d).toBeGreaterThan(300);
+    expect(d).toBeLessThan(400);
+    // Again: past the last one, then nothing left in front.
+    const d2 = nextLayer(d, me, others, 1)!;
+    expect(d2).toBeGreaterThan(400);
+    expect(nextLayer(d2, me, others, 1)).toBeNull();
+  });
+
+  it('send back passes the next overlapping thing behind', () => {
+    const others: Layered[] = [{ d: 300, box: box(120, 120) }, { d: 100, box: box(90, 90) }];
+    const d = nextLayer(500, me, others, -1)!;
+    expect(d).toBeLessThan(300);
+    expect(d).toBeGreaterThan(100);
+    expect(nextLayer(d, me, others, -1)!).toBeLessThan(100);
+    expect(nextLayer(500, me, [], -1)).toBeNull();
+  });
+
+  it('things level with each other are passed together', () => {
+    const others: Layered[] = [{ d: 450, box: box(110, 110) }, { d: 450, box: box(120, 100) }];
+    expect(nextLayer(470, me, others, -1)!).toBeLessThan(450);
+    expect(nextLayer(400, me, others, 1)!).toBeGreaterThan(450);
+  });
+
+  it('a thing level with it can be passed either way', () => {
+    const others: Layered[] = [{ d: 200, box: box(110, 110) }];
+    expect(nextLayer(200, me, others, 1)!).toBeGreaterThan(200);
+    expect(nextLayer(200, me, others, -1)!).toBeLessThan(200);
+  });
+
+  it('a chosen layer is saved, kept when moved, and cleared back to automatic', () => {
+    const t = at(10);
+    let s = hatched(t);
+    s.inventory.items['yarn-ball'] = 1;
+    s = placeThing(s, t, 'home', null, 'yarn-ball', 170, 620, 612.5).state;
+    const yarn = s.placed.home.find((p) => p.item === 'yarn-ball')!;
+    expect(yarn.z).toBe(612.5);
+    s = placeThing(s, t, 'home', yarn.uid, 'yarn-ball', 200, 600, yarn.z!).state;
+    expect(s.placed.home.find((p) => p.uid === yarn.uid)!.z).toBe(612.5);
+    s = placeThing(s, t, 'home', yarn.uid, 'yarn-ball', 200, 600, null).state;
+    expect('z' in s.placed.home.find((p) => p.uid === yarn.uid)!).toBe(false);
   });
 });

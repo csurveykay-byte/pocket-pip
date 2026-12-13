@@ -219,3 +219,8 @@ input.text { font: inherit; font-size: 22px; font-family: 'Fredoka'; border: var
 /* Garden: ring around the plots a tool can be used on. */
 .plot-ring { position: absolute; z-index: 655; pointer-events: none; border-radius: 50%; border: 3px solid var(--butter); box-shadow: 0 0 0 2px var(--ink), inset 0 0 0 2px var(--ink); animation: ringpulse 1.2s ease-in-out infinite; }
 @keyframes ringpulse { 50% { transform: scale(1.06); } }
+
+/* Scene art (decor, Pip, the wheel, crops) is drawn inside one layer, so its fine-grained paint
+   order never mixes with the interface's: the top bar, dock and buttons always paint above it. */
+.scene-layer { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+.scene-layer .pip, .scene-layer .scene-hit { pointer-events: auto; }

@@ -8,14 +8,15 @@ import type { GameState, Plot } from '../game/types';
 import { getState, run, useGame } from '../store';
 import { sprite } from '../sprites';
 import { comingSoon, Icon, lookOf, PipSprite, placeRect, PotMenuButton, Sheet, SideTab, Sprite, SpriteFit, toast, useNav, useSceneBg } from './kit';
-import { DecorateLayer, PlacedItems, thingZ, usePlaceOnArrival, type Picked } from './Placed';
+import { DecorateLayer, PickedSprites, PlacedItems, thingDepth, usePlaceOnArrival, Z_DRAGGING, zOf, type Layered, type Picked } from './Placed';
 import { Currencies, IconButtons, NameCard } from './TopBar';
 
 type Tool = 'water' | 'plant' | 'harvest' | null;
 
 /** A plot's spot. `soil` is the width of the soil patch drawn under it (0 on a veggie bed, which is soil
- *  already). `z` is the crop's paint order: veggie-bed crops are drawn in front of their bed. */
-type Spot = { id: string; x: number; y: number; scale: number; soil: number; z: number };
+ *  already). `z` is the crop's paint order in the scene layer (its soil is just below); veggie-bed
+ *  crops are drawn just in front of their bed. `onBed` plots move and layer with their bed. */
+type Spot = { id: string; x: number; y: number; scale: number; soil: number; z: number; onBed: boolean };
 
 /** Every plot in the garden: the starter plots plus two per placed veggie bed. A veggie bed being
  *  moved in Decorate (`picked`) takes its plots with it. */
@@ -24,13 +25,14 @@ export function plotSpots(s: GameState, picked?: Picked | null): Spot[] {
   for (const id of Object.keys(s.garden.plots)) {
     const slot = SLOTS.garden[id];
     if (slot) {
-      spots.push({ id, x: slot.x, y: slot.y, scale: slot.scale, soil: slot.soil ?? 40, z: 10 + Math.round(slot.y) + 1 });
+      spots.push({ id, x: slot.x, y: slot.y, scale: slot.scale, soil: slot.soil ?? 40, z: zOf(slot.y) + 1, onBed: false });
       continue;
     }
     const v = splitVeggiePlot(id);
     const bed = v && (picked?.uid === v.uid ? picked : s.placed.garden.find((t) => t.uid === v.uid));
     const pos = bed && veggiePlotPos(bed.x, bed.y, v.i);
-    if (bed && pos) spots.push({ id, x: pos[0], y: pos[1], scale: 0.6, soil: 0, z: (bed === picked ? 703 : thingZ('garden', bed.item, bed.x, bed.y)) + 1 });
+    const bedZ = bed && (bed === picked && picked.dragging ? Z_DRAGGING : zOf(thingDepth('garden', bed)));
+    if (bed && pos) spots.push({ id, x: pos[0], y: pos[1], scale: 0.6, soil: 0, z: bedZ! + 1, onBed: true });
   }
   return spots;
 }
@@ -159,6 +161,12 @@ export function GardenScreen() {
   const ready = spots.filter((p) => s.garden.plots[p.id]?.ready).length;
   const doneTasks = s.garden.tasks.filter((t) => t.done).length;
   const pipSlot = SLOTS.garden.pip;
+  const pipDepth = pipSlot.y + 196 * pipSlot.scale;
+  // What a picked item can be layered against besides other decor: Pip and the starter plots' crops.
+  const layered: Layered[] = [
+    { d: pipDepth, box: { left: pipSlot.x + 30 * pipSlot.scale, top: pipSlot.y + 42 * pipSlot.scale, width: 140 * pipSlot.scale, height: 168 * pipSlot.scale } },
+    ...spots.filter((sp) => !sp.onBed).map((sp) => ({ d: sp.y, box: plotBox(s, sp) })),
+  ];
 
   const tapPlot = (id: string) => {
     const p = getState().garden.plots[id];
@@ -189,13 +197,20 @@ export function GardenScreen() {
   return (
     <div className="screen">
       <Sprite id="scene.garden" anchor="origin" x={0} y={0} />
-      <PlacedItems area="garden" hide={picked?.uid} />
-      {spots.map((spot) => (
-        <PlotView key={spot.id} s={s} spot={spot} hit={hitSpan(spot, spots)} onTap={() => !decorating && tapPlot(spot.id)} ring={!decorating && toolFits(tool, s.garden.plots[spot.id])} />
-      ))}
-      <div className="pip idle abs" style={{ left: pipSlot.x, top: pipSlot.y, width: 200 * pipSlot.scale, height: 210 * pipSlot.scale, zIndex: 10 + Math.round(pipSlot.y + 196 * pipSlot.scale) }}>
-        <PipSprite look={lookOf(s)} pose={s.sleep.asleep ? 'sleep' : s.poorly.is ? 'poorly' : 'stand'} width={200 * pipSlot.scale} />
+      {/* Everything in the garden's scene, layered by depth; the interface paints above it. */}
+      <div className="scene-layer">
+        <PlacedItems area="garden" hide={picked?.uid} />
+        {spots.map((spot) => (
+          <PlotScene key={spot.id} s={s} spot={spot} />
+        ))}
+        <div className="pip idle abs" style={{ left: pipSlot.x, top: pipSlot.y, width: 200 * pipSlot.scale, height: 210 * pipSlot.scale, zIndex: zOf(pipDepth) }}>
+          <PipSprite look={lookOf(s)} pose={s.sleep.asleep ? 'sleep' : s.poorly.is ? 'poorly' : 'stand'} width={200 * pipSlot.scale} />
+        </div>
+        <PickedSprites area="garden" picked={decorating ? picked : null} />
       </div>
+      {spots.map((spot) => (
+        <PlotOverlay key={spot.id} s={s} spot={spot} hit={hitSpan(spot, spots)} onTap={() => !decorating && tapPlot(spot.id)} ring={!decorating && toolFits(tool, s.garden.plots[spot.id])} />
+      ))}
       {/* The mailbox: letters aren't in this build. */}
       {mailbox && !decorating && (
         <button
@@ -211,6 +226,7 @@ export function GardenScreen() {
           area="garden"
           picked={picked}
           setPicked={setPicked}
+          others={layered}
           onDone={() => {
             setPicked(null);
             setDecorating(false);
@@ -287,22 +303,49 @@ function hitSpan(spot: Spot, spots: Spot[]): [number, number] {
   return [l, r];
 }
 
-function PlotView({ s, spot, hit, onTap, ring }: { s: GameState; spot: Spot; hit: [number, number]; onTap: () => void; ring: boolean }) {
+/** Where a plot's crop is drawn, or null if it's empty. */
+function cropRect(s: GameState, spot: Spot): { left: number; top: number; width: number; height: number } | null {
   const p = s.garden.plots[spot.id];
-  const z = spot.z;
   const look = p ? cropLook(p, spot.scale) : null;
-  const def = look && 'id' in look ? sprite(look.id) : null;
-  let r: { top: number } | null = null;
-  if (look && 'id' in look) r = placeRect(def!, 'bottom', spot.x, spot.y, look.scale);
-  else if (look) r = { top: spot.y - seedlingSize(look).h };
+  if (!look) return null;
+  if ('id' in look) return placeRect(sprite(look.id), 'bottom', spot.x, spot.y, look.scale);
+  const { w, h } = seedlingSize(look);
+  return { left: spot.x - w / 2, top: spot.y - h, width: w, height: h };
+}
+
+/** A plot's picture box (crop and soil), for layering decor against it. */
+function plotBox(s: GameState, spot: Spot) {
+  const soilH = spot.soil * 0.44;
+  const soil = { left: spot.x - spot.soil / 2, top: spot.y - soilH * 0.58, width: spot.soil, height: soilH };
+  const c = cropRect(s, spot);
+  if (!c) return soil;
+  const left = Math.min(c.left, soil.left);
+  const top = Math.min(c.top, soil.top);
+  return { left, top, width: Math.max(c.left + c.width, soil.left + soil.width) - left, height: Math.max(c.top + c.height, soil.top + soil.height) - top };
+}
+
+/** A plot's soil and crop, drawn in the scene layer. */
+function PlotScene({ s, spot }: { s: GameState; spot: Spot }) {
+  const p = s.garden.plots[spot.id];
+  const look = p ? cropLook(p, spot.scale) : null;
+  return (
+    <>
+      {spot.soil > 0 && <SoilPatch x={spot.x} y={spot.y} w={spot.soil} empty={!p} z={spot.z - 1} />}
+      {look && 'id' in look && <Sprite id={look.id} anchor="bottom" x={spot.x} y={spot.y} scale={look.scale} style={{ zIndex: spot.z }} />}
+      {look && 'seedling' in look && <Seedling look={look} x={spot.x} y={spot.y} z={spot.z} />}
+    </>
+  );
+}
+
+/** A plot's tool ring, bubbles and tap area, drawn above the scene. */
+function PlotOverlay({ s, spot, hit, onTap, ring }: { s: GameState; spot: Spot; hit: [number, number]; onTap: () => void; ring: boolean }) {
+  const p = s.garden.plots[spot.id];
+  const r = cropRect(s, spot);
   const name = p ? gardenSeed(p.crop)?.name : '';
   const ringW = (spot.soil || 32) + 6;
   const ringH = ringW * 0.5;
   return (
     <>
-      {spot.soil > 0 && <SoilPatch x={spot.x} y={spot.y} w={spot.soil} empty={!p} z={z - 1} />}
-      {look && 'id' in look && <Sprite def={def!} anchor="bottom" x={spot.x} y={spot.y} scale={look.scale} style={{ zIndex: z }} />}
-      {look && 'seedling' in look && <Seedling look={look} x={spot.x} y={spot.y} z={z} />}
       {ring && <div className="plot-ring" style={{ left: spot.x - ringW / 2, top: spot.y - ringH * 0.6, width: ringW, height: ringH }} />}
       {p?.needsWater && (
         <div className="bubble abs" style={{ left: clampX(spot.x, 18) - 18, top: (r?.top ?? spot.y - 40) - 42, zIndex: 650, padding: '2px 6px' }}>

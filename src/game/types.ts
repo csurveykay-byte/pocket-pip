@@ -11,6 +11,9 @@ export interface PlacedThing {
   item: string;
   x: number;
   y: number;
+  /** Layer, set when the player moves it in front of or behind something. Without it, things are
+   *  layered by where their feet are (lower on screen = in front). Same scale as foot y. */
+  z?: number;
 }
 
 export interface Plot {
