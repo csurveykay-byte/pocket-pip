@@ -498,12 +498,20 @@ export function gameSeeds(range: [number, number], stars: 1 | 2 | 3): number {
   return Math.round(lo + ((hi - lo) * (stars - 1)) / 2);
 }
 
-export function finishGame(state: GameState, now: number, gameId: string, catches: number): Result & { reward?: GameReward } {
+/** Extra results from a full mini-game (the stub passes none). */
+export interface GameScore {
+  /** Stars earned by the game's own rules (else counted from catches with the stub's thresholds). */
+  stars?: 1 | 2 | 3;
+  /** How far the place's daily task moves (else a third of it), e.g. golden seeds caught. */
+  taskSteps?: number;
+}
+
+export function finishGame(state: GameState, now: number, gameId: string, catches: number, score: GameScore = {}): Result & { reward?: GameReward } {
   let reward: GameReward | undefined;
   const r = act(state, now, (s, t, events) => {
     const g = game(gameId);
     if (!g) return 'Unknown game';
-    const stars = starsFor(catches);
+    const stars = score.stars ?? starsFor(catches);
     const first = !s.games.playedToday.includes(gameId);
     const seeds = gameSeeds(g.seeds, stars) * (first ? BALANCE.stub.firstRoundSeedMultiplier : 1);
     s.seeds += seeds;
@@ -527,7 +535,8 @@ export function finishGame(state: GameState, now: number, gameId: string, catche
       const target = pl.dailyTask.target;
       const was = s.places.taskDone[pl.id] ?? false;
       if (!was) {
-        const prog = Math.min(target, (s.places.taskProgress[pl.id] ?? 0) + Math.ceil(target / BALANCE.placeTaskRounds));
+        const steps = score.taskSteps ?? Math.ceil(target / BALANCE.placeTaskRounds);
+        const prog = Math.min(target, (s.places.taskProgress[pl.id] ?? 0) + steps);
         s.places.taskProgress[pl.id] = prog;
         if (prog >= target) {
           s.places.taskDone[pl.id] = true;

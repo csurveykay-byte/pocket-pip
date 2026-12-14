@@ -2,6 +2,7 @@
 import { createContext, useCallback, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import type { Slot } from '../data';
 import { pipSprite, sprite, type SpriteDef } from '../sprites';
+import { useClosedEyes } from '../sprites/svgEdit';
 import type { GameState } from '../game/types';
 import { t } from '../store';
 
@@ -111,6 +112,12 @@ export function toStage(clientX: number, clientY: number): { x: number; y: numbe
   const r = el.getBoundingClientRect();
   const k = r.width / 390;
   return { x: (clientX - r.left) / k, y: (clientY - r.top) / k };
+}
+
+/** Set the letterbox colours directly, for scenes whose edges change (the garden's sky). */
+export function useStageBg(top: string, bottom: string) {
+  const { setBg } = useFrame();
+  useEffect(() => setBg(top, bottom), [top, bottom, setBg]);
 }
 
 const colorCache = new Map<string, { top: string; bottom: string }>();
@@ -232,14 +239,19 @@ export function PipSprite({
 }) {
   const real = pipSprite(look, pose, frame);
   const useStandIn = pose !== 'stand' && real.placeholder;
-  const def = useStandIn ? pipSprite(look, 'stand') : real;
+  const stand = pipSprite(look, 'stand');
+  const def = useStandIn ? stand : real;
+  // Asleep on the stand-in: the same drawing with closed eyes. Made ahead of time (while awake
+  // too), so the eyes close the moment Pip falls asleep.
+  const sleepy = useClosedEyes(stand.url);
+  const src = useStandIn && pose === 'sleep' ? sleepy : def.url;
   const k = width / 200; // Pip's sprite frame is 200 × 210
   const [vx, vy, vw, vh] = def.viewBox;
   return (
     <div className={`pipbody standin-${useStandIn ? pose : 'none'}`} style={{ position: 'absolute', left: 0, top: 0, width, height: 210 * k }}>
       <img
         className="pipimg"
-        src={def.url}
+        src={src}
         alt=""
         draggable={false}
         style={{ left: vx * k, top: vy * k, width: vw * k, height: vh * k, ...(useStandIn && pose === 'sleep' ? { transform: 'rotate(-8deg)', transformOrigin: '50% 90%' } : {}) }}

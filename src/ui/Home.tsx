@@ -18,6 +18,9 @@ const PIP_H = 210 * PIP_SLOT.scale;
 
 type Ask = null | { what: string; then: () => void };
 
+/** Press and hold a snack this long to pick it up without lifting it first. */
+const FEED_HOLD_MS = 280;
+
 export function Home() {
   const s = useGame();
   const nav = useNav();
@@ -448,12 +451,92 @@ function FeedTray({ onClose, onDragStart, hidden }: { onClose: () => void; onDra
   const s = useGame();
   const nav = useNav();
   const owned = FOODS.filter((f) => (s.inventory.food[f.id] ?? 0) > 0);
+  const row = useRef<HTMLDivElement>(null);
+  const [edges, setEdges] = useState({ left: false, right: false });
+  const updateEdges = () => {
+    const el = row.current;
+    if (!el) return;
+    const left = el.scrollLeft > 2;
+    const right = el.scrollLeft < el.scrollWidth - el.clientWidth - 2;
+    setEdges((e) => (e.left === left && e.right === right ? e : { left, right }));
+  };
+  useEffect(updateEdges, [owned.length]);
+
+  // One gesture on the row: swipe sideways to scroll, lift a snack up (or press and hold it) to drag it to Pip.
+  const g = useRef<null | { id: number; food: string | null; x0: number; y0: number; sx: number; mode: 'pending' | 'scroll'; hold: number; lastX: number; lastT: number; v: number }>(null);
+  const glide = useRef(0);
+  const pickUp = (pointerId: number, food: string, x: number, y: number) => {
+    const cur = g.current;
+    if (cur) window.clearTimeout(cur.hold);
+    g.current = null;
+    row.current?.releasePointerCapture?.(pointerId);
+    onDragStart(food, x, y);
+  };
+  const onDown = (e: React.PointerEvent) => {
+    if (g.current) return;
+    cancelAnimationFrame(glide.current);
+    const card = (e.target as HTMLElement).closest<HTMLElement>('[data-food]');
+    const food = card?.dataset.food ?? null;
+    const p = toStage(e.clientX, e.clientY);
+    e.preventDefault();
+    row.current?.setPointerCapture?.(e.pointerId);
+    const hold = food
+      ? window.setTimeout(() => {
+          if (g.current?.mode === 'pending') pickUp(e.pointerId, food, g.current.lastX, g.current.y0);
+        }, FEED_HOLD_MS)
+      : 0;
+    g.current = { id: e.pointerId, food, x0: p.x, y0: p.y, sx: row.current?.scrollLeft ?? 0, mode: 'pending', hold, lastX: p.x, lastT: performance.now(), v: 0 };
+  };
+  const onMove = (e: React.PointerEvent) => {
+    const cur = g.current;
+    if (!cur || cur.id !== e.pointerId) return;
+    const p = toStage(e.clientX, e.clientY);
+    const dx = p.x - cur.x0;
+    const dy = p.y - cur.y0;
+    if (cur.mode === 'pending') {
+      if (Math.hypot(dx, dy) < 8) return;
+      window.clearTimeout(cur.hold);
+      if (cur.food && dy < 0 && -dy > Math.abs(dx)) return pickUp(e.pointerId, cur.food, p.x, p.y);
+      cur.mode = 'scroll';
+    }
+    const el = row.current;
+    if (!el) return;
+    el.scrollLeft = cur.sx - dx;
+    const now = performance.now();
+    const dt = Math.max(1, now - cur.lastT);
+    cur.v = 0.7 * cur.v + 0.3 * ((p.x - cur.lastX) / dt);
+    cur.lastX = p.x;
+    cur.lastT = now;
+  };
+  const onUp = (e: React.PointerEvent) => {
+    const cur = g.current;
+    if (!cur || cur.id !== e.pointerId) return;
+    window.clearTimeout(cur.hold);
+    g.current = null;
+    if (cur.mode === 'pending' && cur.food) {
+      toast(`Drag it up onto ${getState().pip.name}.`);
+      return;
+    }
+    // Let a flick glide on and slow down.
+    let v = cur.v * 16; // px per frame
+    const step = () => {
+      const el = row.current;
+      if (!el || Math.abs(v) < 0.3) return;
+      el.scrollLeft -= v;
+      v *= 0.93;
+      glide.current = requestAnimationFrame(step);
+    };
+    if (performance.now() - cur.lastT < 80) glide.current = requestAnimationFrame(step);
+  };
+  useEffect(() => () => cancelAnimationFrame(glide.current), []);
+  const fade = `linear-gradient(to right, ${edges.left ? 'transparent 0, #000 22px' : '#000 0'}, ${edges.right ? '#000 calc(100% - 28px), transparent 100%' : '#000 100%'})`;
+
   return (
     <>
       <div className="sheet" style={{ visibility: hidden ? 'hidden' : 'visible', paddingBottom: 18 }}>
         <div className="row" style={{ marginBottom: 0 }}>
           <h2 className="h2 grow">Feed {s.pip.name}</h2>
-          <span className="small muted">Drag a snack onto {s.pip.name}</span>
+          <span className="small muted">{owned.length > 4 ? 'Swipe for more · drag one up to feed' : `Drag a snack onto ${s.pip.name}`}</span>
           <button className="btn icon" onClick={onClose} aria-label="Close">
             ✕
           </button>
@@ -466,17 +549,26 @@ function FeedTray({ onClose, onDragStart, hidden }: { onClose: () => void; onDra
             </button>
           </div>
         ) : (
-          <div className="row" style={{ overflowX: 'auto', gap: 10, padding: '10px 8px 6px 2px', touchAction: 'pan-x' }}>
+          <div
+            ref={row}
+            className="row feed-row"
+            style={{ overflowX: 'auto', gap: 10, padding: '10px 8px 6px 2px', touchAction: 'none', WebkitMaskImage: fade, maskImage: fade }}
+            onPointerDown={onDown}
+            onPointerMove={onMove}
+            onPointerUp={onUp}
+            onPointerCancel={onUp}
+            onScroll={updateEdges}
+            onWheel={(e) => {
+              // A mouse wheel scrolls the row sideways.
+              if (row.current && Math.abs(e.deltaY) > Math.abs(e.deltaX)) row.current.scrollLeft += e.deltaY;
+            }}
+          >
             {owned.map((f) => (
               <div
                 key={f.id}
+                data-food={f.id}
                 className="panel"
-                style={{ flex: 'none', width: 82, padding: 6, textAlign: 'center', position: 'relative', touchAction: 'none', cursor: 'grab', background: f.cures ? '#EAF3E0' : undefined }}
-                onPointerDown={(e) => {
-                  e.preventDefault();
-                  const p = toStage(e.clientX, e.clientY);
-                  onDragStart(f.id, p.x, p.y);
-                }}
+                style={{ flex: 'none', width: 82, padding: 6, textAlign: 'center', position: 'relative', cursor: 'grab', background: f.cures ? '#EAF3E0' : undefined }}
               >
                 <SpriteFit id={f.sprite} w={52} h={52} />
                 <div style={{ fontSize: 12, fontWeight: 800, lineHeight: '14px', minHeight: 28 }}>{f.name}</div>

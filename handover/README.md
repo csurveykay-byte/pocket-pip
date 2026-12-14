@@ -35,6 +35,8 @@ Everything the build needs from the design, exported from the "Pocket Pip redesi
 | `hosts/`, `game-cards/` | The six hosts and the 18 mini-game card pictures. |
 | `scenes/` | Full-screen backgrounds: Pip's room and the garden (empty, for slots), Map C, and the 6 place scenes (hosts drawn in, Pip removed). |
 | `crops/`, `fx/` | Garden crop stages and the evolution glow (placeholders). |
+| `sky/`, `garden/` | The garden's sun, moon and night star (the game moves them), and the yellow butterfly that flies above the mailbox. |
+| `games/seed-shower/` | Seed Shower, exported from the "Seed Shower · asset sheet" board on Dec 14, 2026: Pip's cheek stages and moves (Pipling, wild grey), the sunflower states, seeds and petal, the basket, the effects and the timer's sunflower. |
 
 ## Flags in the manifest
 
@@ -44,6 +46,8 @@ Everything the build needs from the design, exported from the "Pocket Pip redesi
 To replace any of these, draw the SVG at the same viewBox, save it over the file and drop the flag in `manifest.json`. No code change.
 
 ## Other notes
+
+- Dec 14, 2026: `scene.garden.svg` has no sky, sun, name sign or yellow butterfly any more (the game draws them), and the Pot House has trailing vines and no bud on its roof leaf (also in `item.pot-house.svg`). `item.mailbox.svg` is a new blue rural mailbox. `scene.game.seed-shower.svg` is the Seed Shower play field.
 
 - The canvas's Garden board has the newer campfire (C2b) and flowerpot Menu button. The campfire sprite here is the newer one.
 - The Home board's Menu button is the older yellow one; the newer flowerpot Menu button is only on the Garden board.

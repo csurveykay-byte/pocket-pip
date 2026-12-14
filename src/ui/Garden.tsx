@@ -7,7 +7,8 @@ import { formatDuration } from '../game/time';
 import type { GameState, Plot } from '../game/types';
 import { getState, run, useGame } from '../store';
 import { sprite } from '../sprites';
-import { comingSoon, Icon, lookOf, PipSprite, placeRect, PotMenuButton, Sheet, SideTab, Sprite, SpriteFit, toast, useNav, useSceneBg } from './kit';
+import { comingSoon, Icon, lookOf, PipSprite, placeRect, PotMenuButton, Sheet, SideTab, Sprite, SpriteFit, toast, useNav } from './kit';
+import { NamePlate, NightLight, Sky, useGardenBg, useSky } from './GardenSky';
 import { DecorateLayer, PickedSprites, PlacedItems, thingDepth, usePlaceOnArrival, Z_DRAGGING, zOf, type Layered, type Picked } from './Placed';
 import { Currencies, IconButtons, NameCard } from './TopBar';
 
@@ -143,7 +144,8 @@ const clampX = (x: number, half: number) => Math.min(390 - 6 - half, Math.max(6 
 export function GardenScreen() {
   const s = useGame();
   const nav = useNav();
-  useSceneBg('scene.garden');
+  const sky = useSky();
+  useGardenBg(sky);
   const [tool, setTool] = useState<Tool>(null);
   const [decorating, setDecorating] = useState(false);
   const [picked, setPicked] = useState<Picked | null>(null);
@@ -196,7 +198,9 @@ export function GardenScreen() {
 
   return (
     <div className="screen">
+      <Sky sky={sky} />
       <Sprite id="scene.garden" anchor="origin" x={0} y={0} />
+      <NamePlate name={s.pip.name} />
       {/* Everything in the garden's scene, layered by depth; the interface paints above it. */}
       <div className="scene-layer">
         <PlacedItems area="garden" hide={picked?.uid} />
@@ -207,7 +211,9 @@ export function GardenScreen() {
           <PipSprite look={lookOf(s)} pose={s.sleep.asleep ? 'sleep' : s.poorly.is ? 'poorly' : 'stand'} width={200 * pipSlot.scale} />
         </div>
         <PickedSprites area="garden" picked={decorating ? picked : null} />
+        <MailboxButterfly s={s} picked={decorating ? picked : null} />
       </div>
+      <NightLight sky={sky} sceneUrl={sprite('scene.garden').url} />
       {spots.map((spot) => (
         <PlotOverlay key={spot.id} s={s} spot={spot} hit={hitSpan(spot, spots)} onTap={() => !decorating && tapPlot(spot.id)} ring={!decorating && toolFits(tool, s.garden.plots[spot.id])} />
       ))}
@@ -217,7 +223,7 @@ export function GardenScreen() {
           className="abs"
           aria-label="Mailbox"
           onClick={() => comingSoon('Letters')}
-          style={{ left: mailbox.x - 26, top: mailbox.y - 76, width: 52, height: 76, background: 'none', border: 'none', zIndex: 640, cursor: 'pointer' }}
+          style={{ ...mailboxHit(mailbox.x, mailbox.y), background: 'none', border: 'none', zIndex: 640, cursor: 'pointer' }}
         />
       )}
 
@@ -273,6 +279,31 @@ export function GardenScreen() {
       {planting && <PlantSheet plotId={planting} onClose={() => setPlanting(null)} />}
       {tasksOpen && <GardenMenu onClose={() => setTasksOpen(false)} />}
       {info && <PlotInfo plotId={info} onClose={() => setInfo(null)} />}
+    </div>
+  );
+}
+
+/** The mailbox's tap area: its drawing, less the empty corners of the sprite box. */
+function mailboxHit(x: number, y: number) {
+  const r = placeRect(sprite('item.mailbox'), 'bottom', x, y, SLOTS.garden.mailbox?.scale ?? 1);
+  return { left: r.left + r.width * 0.12, top: r.top, width: r.width * 0.72, height: r.height };
+}
+
+/** The yellow butterfly, flitting just above the mailbox wherever it's placed (and following it in Decorate). */
+function MailboxButterfly({ s, picked }: { s: GameState; picked: Picked | null }) {
+  const placed = thingOfKind(s, 'garden', 'mailbox');
+  if (!placed) return null;
+  const mb = picked && picked.uid === placed.uid ? picked : placed;
+  const def = sprite('garden.butterfly-yellow');
+  const k = 0.9;
+  const [vx, vy, vw, vh] = def.viewBox;
+  // Centre about 14 px right of the post and 104 px above its foot: over the right half of the box, a little above it.
+  const cx = mb.x + 14;
+  const cy = mb.y - 104;
+  const z = picked && picked.uid === placed.uid && picked.dragging ? Z_DRAGGING + 1 : zOf(thingDepth('garden', mb)) + 2;
+  return (
+    <div className="butterfly" style={{ left: cx + vx * k, top: cy + vy * k, width: vw * k, height: vh * k, zIndex: z, transform: 'rotate(24deg)' }} aria-hidden>
+      <img src={def.url} alt="" draggable={false} width={vw * k} height={vh * k} />
     </div>
   );
 }

@@ -91,3 +91,45 @@ Choices the brief didn't cover, and places where the sources disagreed. Every nu
 - **Soil patches.** Each starter plot is drawn as a mound of dug soil (`soil` in `slots.json` is its width) with a seed hole while empty. Veggie-bed plots get no patch: the bed is the soil.
 - **Growing stand-ins.** While a crop's sprout or growing art is still a placeholder, a drawn seedling stands in (small for sprout, taller with a bud for growing); a regrowing apple tree shows the tree. Real art shows automatically when the flag is dropped.
 - **Tool rings.** With Water, Plant or Harvest chosen, only the plots that tool works on get a pulsing ring, drawn above everything (veggie beds included). Plot bubbles are kept inside the screen.
+
+## Feed tray, sleep, garden and Seed Shower (Dec 14, 2026)
+
+**Feed tray**
+- Swiping sideways scrolls the row, by touch or mouse drag, and a flick glides on. A mouse wheel scrolls it too.
+- A snack is picked up by lifting it upward (the gesture's first move is mostly up) or by pressing and holding it for 280 ms. A plain tap shows "Drag it up onto {name}".
+- When more snacks are hidden, the row's edges fade. With more than four snacks the hint reads "Swipe for more · drag one up to feed".
+
+**Sleeping eyes**
+- The sleep pose is still a placeholder, so the stand-in is Pip's standing sprite with closed eyes, made in the browser (`src/sprites/svgEdit.ts`). Open eyes (an ink or ruby ellipse with white catch-lights) become ‿ arcs, Blossom Pip's happy ^ ^ eyes flip to ‿, and Forest Pip's are already closed.
+- The closed-eye version is made ahead of time, so the eyes close the moment Pip falls asleep. Drawing the real sleep pose and dropping its placeholder flag replaces all of this.
+
+**Garden sky** (`src/ui/GardenSky.tsx`)
+- `scene.garden.svg` no longer has a sky or a sun. The game draws the sky behind the scene, from the game clock (so the dev panel's time jumps move it), and re-reads it every 5 seconds.
+- The sun rises at 7 am (`nightEndHour`) from behind the hills just right of the Pot House. It follows an arc that peaks below the top buttons and sets at the right edge at 9 pm (`nightStartHour`). The moon follows the same arc from 9 pm to 7 am. The arc stays right of the house so the sun is never hidden behind it at midday.
+- The sky colour moves through night, dawn (6–9 am), day, dusk (7:30–9:45 pm) and night. Stars twinkle at night.
+- At dusk and night the land gets a tint (warm at dusk, blue at night). The tint is masked by the scene's own shape, so it covers the land, the house and everything standing on the grass, but not the sky, the moon or lights hung in the sky. The Pot House's window and lantern glow at night.
+- The letterbox above and below the stage follows the sky and the tinted grass.
+
+**Pot House**
+- The name sign by the door is drawn by the game with the player's chosen name, in capitals like the original "PIP". The sign widens for longer names (up to the door), then the letters shrink to fit.
+- Removed the pink bud and its bare stalk from the roof leaf.
+- The old vine ran down the right edge with leaves sticking out past the pot. It's replaced by vines that trail over the rim and down the front: a long strand on the right that curls above the lantern, a swag that droops across toward the door, and a short strand on the left. The same change is in `item.pot-house.svg`.
+
+**Mailbox and butterfly**
+- The mailbox is redrawn as a blue rural mailbox on a wooden post, after the user's reference photo: a rounded back, a red flag down on its arm, the door open on its bottom hinge, a pink letter poking out, a wooden mounting block and grass at the foot. Its viewBox changed, but the post's foot is still 4 px above the sprite's bottom, so saved positions don't move. The garden's tap area follows the new drawing.
+- The yellow butterfly that sat at the foot of the old mailbox is no longer part of the scene. It's its own sprite (`garden.butterfly-yellow`), drawn just above the mailbox's box, tilted 24° and flitting with flapping wings. It follows the mailbox when it's moved in Decorate. Reduced-motion settings stop the animation.
+
+**Seed Shower** (`src/game/seedShower.ts`, `src/ui/SeedShower.tsx`, numbers in `BALANCE.seedShower`)
+- Art: the canvas board "Seed Shower · asset sheet" was exported into `handover/sprites/games/seed-shower/` (30 sprites). The play field `scene.game.seed-shower` is the Sunflower Meadow scene with the hosts, sign, picnic and foreground sunflowers taken out. Text baked into the pop sprites was removed, and the game draws the numbers.
+- Rules, following the asset sheet:
+  - Three sunflowers ripen at random. A ripe one glows and waits to be tapped.
+  - A tap shakes the flower for 0.9 s, dropping 5–7 seeds (14% golden) and a petal or two. Then the flower is picked for 1.8 s and regrows.
+  - Drag anywhere (or tap) to send Pip there.
+  - Pip's cheeks hold 12 seeds, shown as 4 meter segments of 3. A golden seed takes one place and is worth 5.
+  - Tap Pip (or the basket) to stash. While he stashes he can't move or catch.
+  - A seed that hits full cheeks spills and is lost. Pip shows the overflowing pose, and nothing else is lost.
+  - Rounds last 45 s. At the end, or on Finish, whatever is in his cheeks goes into the basket.
+- Stars: 1 always, 2 from 40 seeds in the basket, 3 from 80. The seed reward is the game's range in `games.json` by stars, doubled for the first round of the day, as for every game.
+- The Meadow's daily task "Collect 20 golden seeds" moves by the golden seeds caught in Seed Shower. The other Meadow games are still stubs and move it a third, as before. `finishGame` takes an optional score (stars, task steps) for full games.
+- Pip's game poses exist only as the wild grey Pipling. They're recoloured in the browser for the player's coat (`coat-colour-maps.json`), but every growth stage shows as a Pipling in this game for now.
+- Computers: ← and → to run, Space to stash, and 1, 2 or 3 to shake a sunflower.

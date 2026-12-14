@@ -1159,12 +1159,13 @@
   "item.mailbox": {
    "file": "kit/item.mailbox.svg",
    "viewBox": [
-    -8.0,
-    -4.0,
-    54.0,
-    74.0
+    -44.0,
+    -90.0,
+    88.0,
+    94.0
    ],
-   "source": "World kit board"
+   "source": "World kit board",
+   "note": "Blue rural mailbox on a wooden post, flag down, door open with a letter (Dec 14, 2026, after the user's reference photo). Post base at (0, 0)."
   },
   "item.meadow-painting": {
    "file": "kit/item.meadow-painting.svg",
@@ -4528,6 +4529,453 @@
     278.0
    ],
    "note": "Static stand. Draw first."
+  },
+  "ss.pip.cheeks.empty": {
+   "file": "games/seed-shower/ss.pip.cheeks.empty.svg",
+   "viewBox": [
+    -14.0,
+    38.0,
+    228.0,
+    176.0
+   ],
+   "source": "Seed Shower \u00b7 asset sheet",
+   "note": "Pipling, cheeks empty. Pip frame coords (200 \u00d7 210); feet at (100, 196).",
+   "anchors": {
+    "feet": [
+     100,
+     196
+    ]
+   }
+  },
+  "ss.pip.cheeks.little": {
+   "file": "games/seed-shower/ss.pip.cheeks.little.svg",
+   "viewBox": [
+    -14.0,
+    38.0,
+    228.0,
+    176.0
+   ],
+   "source": "Seed Shower \u00b7 asset sheet",
+   "note": "Cheeks a little full",
+   "anchors": {
+    "feet": [
+     100,
+     196
+    ]
+   }
+  },
+  "ss.pip.cheeks.half": {
+   "file": "games/seed-shower/ss.pip.cheeks.half.svg",
+   "viewBox": [
+    -14.0,
+    38.0,
+    228.0,
+    176.0
+   ],
+   "source": "Seed Shower \u00b7 asset sheet",
+   "note": "Cheeks half full",
+   "anchors": {
+    "feet": [
+     100,
+     196
+    ]
+   }
+  },
+  "ss.pip.cheeks.full": {
+   "file": "games/seed-shower/ss.pip.cheeks.full.svg",
+   "viewBox": [
+    -14.0,
+    38.0,
+    228.0,
+    176.0
+   ],
+   "source": "Seed Shower \u00b7 asset sheet",
+   "note": "Cheeks full (option C, balloon cheeks)",
+   "anchors": {
+    "feet": [
+     100,
+     196
+    ]
+   }
+  },
+  "ss.pip.cheeks.overflowing": {
+   "file": "games/seed-shower/ss.pip.cheeks.overflowing.svg",
+   "viewBox": [
+    -14.0,
+    38.0,
+    228.0,
+    176.0
+   ],
+   "source": "Seed Shower \u00b7 asset sheet",
+   "note": "Cheeks overflowing",
+   "anchors": {
+    "feet": [
+     100,
+     196
+    ]
+   }
+  },
+  "ss.pip.catch": {
+   "file": "games/seed-shower/ss.pip.catch.svg",
+   "viewBox": [
+    -16.0,
+    0.0,
+    232.0,
+    224.0
+   ],
+   "source": "Seed Shower \u00b7 asset sheet",
+   "note": "Looks up with mouth open",
+   "anchors": {
+    "feet": [
+     100,
+     196
+    ]
+   }
+  },
+  "ss.pip.run-left": {
+   "file": "games/seed-shower/ss.pip.run-left.svg",
+   "viewBox": [
+    -16.0,
+    0.0,
+    232.0,
+    224.0
+   ],
+   "source": "Seed Shower \u00b7 asset sheet",
+   "note": "Leans into the drag",
+   "anchors": {
+    "feet": [
+     100,
+     196
+    ]
+   }
+  },
+  "ss.pip.run-right": {
+   "file": "games/seed-shower/ss.pip.run-right.svg",
+   "viewBox": [
+    -16.0,
+    0.0,
+    232.0,
+    224.0
+   ],
+   "source": "Seed Shower \u00b7 asset sheet",
+   "note": "Mirror of run left",
+   "anchors": {
+    "feet": [
+     100,
+     196
+    ]
+   }
+  },
+  "ss.pip.stash.1": {
+   "file": "games/seed-shower/ss.pip.stash.1.svg",
+   "viewBox": [
+    -16.0,
+    0.0,
+    232.0,
+    224.0
+   ],
+   "source": "Seed Shower \u00b7 asset sheet",
+   "note": "Stash 1, squeeze",
+   "anchors": {
+    "feet": [
+     100,
+     196
+    ]
+   }
+  },
+  "ss.pip.stash.2": {
+   "file": "games/seed-shower/ss.pip.stash.2.svg",
+   "viewBox": [
+    -16.0,
+    0.0,
+    232.0,
+    224.0
+   ],
+   "source": "Seed Shower \u00b7 asset sheet",
+   "note": "Stash 2, pour",
+   "anchors": {
+    "feet": [
+     100,
+     196
+    ]
+   }
+  },
+  "ss.pip.stash.3": {
+   "file": "games/seed-shower/ss.pip.stash.3.svg",
+   "viewBox": [
+    -16.0,
+    0.0,
+    232.0,
+    224.0
+   ],
+   "source": "Seed Shower \u00b7 asset sheet",
+   "note": "Stash 3, done",
+   "anchors": {
+    "feet": [
+     100,
+     196
+    ]
+   }
+  },
+  "ss.sunflower.idle": {
+   "file": "games/seed-shower/ss.sunflower.idle.svg",
+   "viewBox": [
+    -6.0,
+    -4.0,
+    172.0,
+    236.0
+   ],
+   "source": "Seed Shower \u00b7 asset sheet",
+   "note": "Head centre (80, 80), stem foot (80, 226)"
+  },
+  "ss.sunflower.ripe": {
+   "file": "games/seed-shower/ss.sunflower.ripe.svg",
+   "viewBox": [
+    -6.0,
+    -4.0,
+    172.0,
+    236.0
+   ],
+   "source": "Seed Shower \u00b7 asset sheet",
+   "note": "Glows. Tap it to shake."
+  },
+  "ss.sunflower.shake-left": {
+   "file": "games/seed-shower/ss.sunflower.shake-left.svg",
+   "viewBox": [
+    -6.0,
+    -4.0,
+    172.0,
+    236.0
+   ],
+   "source": "Seed Shower \u00b7 asset sheet",
+   "note": "Seeds fall as it swings"
+  },
+  "ss.sunflower.shake-right": {
+   "file": "games/seed-shower/ss.sunflower.shake-right.svg",
+   "viewBox": [
+    -6.0,
+    -4.0,
+    172.0,
+    236.0
+   ],
+   "source": "Seed Shower \u00b7 asset sheet",
+   "note": "Mirror of shake left"
+  },
+  "ss.sunflower.picked": {
+   "file": "games/seed-shower/ss.sunflower.picked.svg",
+   "viewBox": [
+    -6.0,
+    -4.0,
+    172.0,
+    236.0
+   ],
+   "source": "Seed Shower \u00b7 asset sheet",
+   "note": "Pale centre, then regrows"
+  },
+  "ss.seed": {
+   "file": "games/seed-shower/ss.seed.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    160.0,
+    128.0
+   ],
+   "source": "Seed Shower \u00b7 asset sheet",
+   "note": "Falling seed, centred at (80, 64)"
+  },
+  "ss.seed.golden": {
+   "file": "games/seed-shower/ss.seed.golden.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    160.0,
+    128.0
+   ],
+   "source": "Seed Shower \u00b7 asset sheet",
+   "note": "Golden seed, centred at (80, 64)"
+  },
+  "ss.petal": {
+   "file": "games/seed-shower/ss.petal.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    160.0,
+    128.0
+   ],
+   "source": "Seed Shower \u00b7 asset sheet",
+   "note": "Falling petal, centred at (80, 64)"
+  },
+  "ss.basket.empty": {
+   "file": "games/seed-shower/ss.basket.empty.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    200.0,
+    168.0
+   ],
+   "source": "Seed Shower \u00b7 asset sheet",
+   "note": "Wicker basket, empty"
+  },
+  "ss.basket.some": {
+   "file": "games/seed-shower/ss.basket.some.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    200.0,
+    168.0
+   ],
+   "source": "Seed Shower \u00b7 asset sheet",
+   "note": "Wicker basket, some seeds"
+  },
+  "ss.basket.heaped": {
+   "file": "games/seed-shower/ss.basket.heaped.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    200.0,
+    168.0
+   ],
+   "source": "Seed Shower \u00b7 asset sheet",
+   "note": "Wicker basket, heaped"
+  },
+  "ss.fx.catch-pop": {
+   "file": "games/seed-shower/ss.fx.catch-pop.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    200.0,
+    160.0
+   ],
+   "source": "Seed Shower \u00b7 asset sheet",
+   "note": "Text drawn by the game at (110, 80)"
+  },
+  "ss.fx.golden-pop": {
+   "file": "games/seed-shower/ss.fx.golden-pop.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    200.0,
+    160.0
+   ],
+   "source": "Seed Shower \u00b7 asset sheet",
+   "note": "Text drawn by the game at (110, 80)"
+  },
+  "ss.fx.petal-flutter": {
+   "file": "games/seed-shower/ss.fx.petal-flutter.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    200.0,
+    160.0
+   ],
+   "source": "Seed Shower \u00b7 asset sheet",
+   "note": "Petals when a sunflower shakes"
+  },
+  "ss.fx.stash-whoosh": {
+   "file": "games/seed-shower/ss.fx.stash-whoosh.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    200.0,
+    160.0
+   ],
+   "source": "Seed Shower \u00b7 asset sheet",
+   "note": "Seeds fly to the basket"
+  },
+  "ss.fx.spill": {
+   "file": "games/seed-shower/ss.fx.spill.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    200.0,
+    160.0
+   ],
+   "source": "Seed Shower \u00b7 asset sheet",
+   "note": "Overflow seeds tumble and bounce"
+  },
+  "ss.fx.cheeks-full": {
+   "file": "games/seed-shower/ss.fx.cheeks-full.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    200.0,
+    160.0
+   ],
+   "source": "Seed Shower \u00b7 asset sheet",
+   "note": "Badge over Pip"
+  },
+  "ss.fx.basket-total": {
+   "file": "games/seed-shower/ss.fx.basket-total.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    200.0,
+    140.0
+   ],
+   "source": "Seed Shower \u00b7 asset sheet",
+   "note": "Number drawn by the game at (100, 70)"
+  },
+  "scene.game.seed-shower": {
+   "file": "scenes/scene.game.seed-shower.svg",
+   "viewBox": [
+    0.0,
+    0.0,
+    390.0,
+    844.0
+   ],
+   "source": "Sunflower Meadow place scene, with the hosts, signs and foreground sunflowers taken out",
+   "note": "Seed Shower play field"
+  },
+  "sky.sun": {
+   "file": "sky/sky.sun.svg",
+   "viewBox": [
+    -46.0,
+    -46.0,
+    92.0,
+    92.0
+   ],
+   "note": "Garden sun; the game moves it along its arc"
+  },
+  "sky.moon": {
+   "file": "sky/sky.moon.svg",
+   "viewBox": [
+    -46.0,
+    -46.0,
+    92.0,
+    92.0
+   ],
+   "note": "Garden moon; the game moves it along its arc"
+  },
+  "sky.star": {
+   "file": "sky/sky.star.svg",
+   "viewBox": [
+    -10.0,
+    -10.0,
+    20.0,
+    20.0
+   ],
+   "note": "Night sky sparkle"
+  },
+  "garden.butterfly-yellow": {
+   "file": "garden/garden.butterfly-yellow.svg",
+   "viewBox": [
+    -16.0,
+    -12.0,
+    32.0,
+    26.0
+   ],
+   "note": "Flies above the mailbox"
+  },
+  "ss.ui.sunflower": {
+   "file": "games/seed-shower/ss.ui.sunflower.svg",
+   "viewBox": [
+    8.0,
+    6.0,
+    46.0,
+    46.0
+   ],
+   "source": "Seed Shower \u00b7 asset sheet",
+   "note": "The little sunflower on the timer chip"
   }
  }
 }

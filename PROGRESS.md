@@ -14,10 +14,21 @@
 - Garden: two starter plots, evenly spaced on the left in front of the Pot House, drawn as soil patches, with seedling stand-ins while growing.
 - Fixed an endless re-render loop in the phone frame (the scene colour effect re-ran on every render).
 
+- Dec 14, 2026 round:
+  - Feed tray: swipe (or drag with a mouse) along it to scroll through every snack; lift a snack up, or press and hold it, to drag it to Pip.
+  - Pip closes his eyes while asleep.
+  - Garden: the Pot House sign shows the player's chosen name; the sun and moon rise and set on the game clock, with a sky that moves through dawn, day, dusk and night (stars, a night tint on the land, a glowing window and lantern); a new blue rural mailbox after the user's reference; the yellow butterfly flits just above the mailbox and follows it; the pink bud is gone from the roof leaf; vines now trail over the front of the Pot House.
+  - Seed Shower (Sunflower Meadow) is the first full mini-game, with the canvas asset sheet's art: shake ripe sunflowers, catch seeds in Pip's cheeks, stash them in the basket. Every other game is still the stub.
+
 ## Next
+- **Fix at the next update (noted Dec 14, 2026):**
+  - Seed Shower: draw Pip's game poses (cheek stages, catch, run, stash) for the Seedling, Sproutling and final forms too, so the game shows Pip at his real growth stage, not always as a Pipling.
+  - Canvas: bring the Garden board and the World kit up to date with the app (blue rural mailbox with the butterfly above it, trailing vines on the Pot House, no bud on the roof leaf, the name sign, the live sky).
+- The next full mini-game (Pollen Path has a finished asset sheet).
 - Merge to `main` so the Pages workflow deploys the game.
 - Real art for the placeholder poses and crops (no code change needed).
 
 ## Known issues
+- Seed Shower draws Pip as a Pipling at every growth stage (its art exists for the Pipling only); the coat is right.
 - Final-form descriptions in the data say "it" rather than using pronoun tokens.
 - The dev panel's level boxes don't refresh while the panel is open.
