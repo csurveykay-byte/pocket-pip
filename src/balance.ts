@@ -114,45 +114,6 @@ export const BALANCE = {
     dewdropsAt3Stars: 1,
   },
 
-  // ── Seed Shower (Sunflower Meadow) ───────────────────────────────────
-  // Distances are design px (390 × 844), times ms, speeds px a second.
-  seedShower: {
-    durationMs: 45_000,
-    /** Seeds Pip's cheeks hold before he must stash. The cheek meter shows them in 4 segments. */
-    cheekSlots: 12,
-    meterSegments: 4,
-    /** Cheek drawing by seeds held: little from 1, half from 4, full from 8. */
-    cheekStages: [1, 4, 8] as const,
-    goldenValue: 5,
-    pipSpeed: 560,
-    pipMinX: 44,
-    pipMaxX: 346,
-    /** Where the three sunflowers' heads are, and how close a tap must be to shake one. */
-    flowerX: [70, 195, 320] as const,
-    headY: 212,
-    tapRadius: 62,
-    /** Before a flower ripens: first time, then after each regrow. */
-    firstRipeMs: [250, 1500] as const,
-    idleMs: [900, 2600] as const,
-    shakeMs: 900,
-    pickedMs: 1800,
-    seedsPerShake: [5, 7] as const,
-    petalsPerShake: [1, 2] as const,
-    goldenChance: 0.14,
-    gravity: 560,
-    goldenGravity: 400,
-    petalSpeed: 75,
-    /** A seed is caught if it crosses the top of Pip's head within this distance of his middle. */
-    catchHalfWidth: 36,
-    catchLineY: 648,
-    groundY: 716,
-    /** Stash animation: squeeze, pour, done. The seeds reach the basket at the end of pour. */
-    stashMs: [180, 420, 260] as const,
-    overflowMs: 700,
-    /** Seeds in the basket for 2 and 3 stars (1 star always). */
-    starsAt: [40, 80] as const,
-  },
-
   // ── Daily tasks ──────────────────────────────────────────────────────
   placeTaskSeeds: 20,
   placeTaskRounds: 3,

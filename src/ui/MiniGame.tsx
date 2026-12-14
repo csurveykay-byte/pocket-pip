@@ -2,11 +2,9 @@ import { useEffect, useRef, useState } from 'react';
 import { BALANCE } from '../balance';
 import { friend, game, place } from '../data';
 import { finishGame, startGame, type GameReward } from '../game/actions';
-import { apply, getState, run, useGame } from '../store';
+import { apply, getState, run, t, useGame } from '../store';
 import { clock } from '../game/clock';
-import { Icon, lookOf, PipSprite, Sprite, toast, useNav, useSceneBg } from './kit';
-import { SeedShower } from './SeedShower';
-import { GameHeader, GameIntro, GameResult } from './GameParts';
+import { Icon, lookOf, PipSprite, Sprite, SpriteFit, toast, useNav, useSceneBg } from './kit';
 
 type Faller = { id: number; x: number; born: number; icon: string };
 const ICONS: Record<string, string[]> = {
@@ -16,14 +14,8 @@ const ICONS: Record<string, string[]> = {
 };
 const FLOOR = 640;
 
-/** A mini-game screen: the full game where one is built, else the shared stub. */
+/** The shared stub every mini-game opens: a 30-second "tap what falls" round. */
 export function MiniGame({ id }: { id: string }) {
-  if (id === 'seed-shower') return <SeedShower id={id} />;
-  return <StubGame id={id} />;
-}
-
-/** The shared stub every unbuilt mini-game opens: a 30-second "tap what falls" round. */
-function StubGame({ id }: { id: string }) {
   const s = useGame();
   const nav = useNav();
   const g = game(id)!;
@@ -105,7 +97,16 @@ function StubGame({ id }: { id: string }) {
     <div className="screen">
       {p.scene && <Sprite id={p.scene} anchor="origin" x={0} y={0} />}
       <div className="abs" style={{ inset: 0, background: 'rgba(251,243,228,.55)' }} />
-      <GameHeader g={g} p={p} host={host}>
+      <div className="abs panel row" style={{ left: 12, right: 12, top: 50, padding: '8px 12px', zIndex: 10 }}>
+        {host ? <SpriteFit id={host.sprite} w={40} h={44} /> : <Icon id="star" size={32} />}
+        <div className="grow" style={{ minWidth: 0 }}>
+          <div className="display" style={{ fontSize: 19 }}>
+            {g.name}
+          </div>
+          <div className="small muted">
+            {host ? `with ${host.name}` : 'on your own'} · {p.name}
+          </div>
+        </div>
         {phase === 'play' && (
           <div style={{ textAlign: 'right', fontWeight: 800 }}>
             <div className="display" style={{ fontSize: 20 }}>
@@ -117,7 +118,7 @@ function StubGame({ id }: { id: string }) {
             </div>
           </div>
         )}
-      </GameHeader>
+      </div>
 
       {phase === 'play' &&
         items.map((f) => {
@@ -156,12 +157,78 @@ function StubGame({ id }: { id: string }) {
       )}
 
       {phase === 'intro' && (
-        <GameIntro g={g} onStart={begin} onBack={nav.back}>
-          Prototype round: tap everything that falls. {one}, {two} or {three} catches earn 1, 2 or 3 stars.
-        </GameIntro>
+        <div className="abs panel" style={{ left: 24, right: 24, top: 200, padding: 20, textAlign: 'center', zIndex: 10 }}>
+          <SpriteFit id={g.card} w={280} h={146} style={{ borderRadius: 14, border: '2.5px solid var(--ink)' }} />
+          <h2 className="h2" style={{ marginTop: 10 }}>
+            {g.description}
+          </h2>
+          <p className="small muted" style={{ margin: '6px 0 14px' }}>
+            Prototype round: tap everything that falls. {one}, {two} or {three} catches earn 1, 2 or 3 stars. Costs <Icon id="bolt" size={14} />
+            {g.energyCost} Energy.
+          </p>
+          <div className="row" style={{ justifyContent: 'center', gap: 12 }}>
+            <button className="btn" onClick={nav.back}>
+              Back
+            </button>
+            <button className="btn primary" onClick={begin}>
+              ▶ Start
+            </button>
+          </div>
+        </div>
       )}
 
-      {phase === 'result' && reward && <GameResult g={g} p={p} reward={reward} summary={`${catches} caught`} onAgain={() => setPhase('intro')} />}
+      {phase === 'result' && reward && (
+        <div className="abs panel" style={{ left: 24, right: 24, top: 170, padding: 20, textAlign: 'center', zIndex: 10, animation: 'pop 300ms ease-out' }}>
+          <div style={{ fontSize: 44, letterSpacing: 6, color: 'var(--butter)', WebkitTextStroke: '2px var(--ink)' }}>
+            {'★'.repeat(reward.stars)}
+            <span style={{ color: 'var(--parchment)' }}>{'★'.repeat(3 - reward.stars)}</span>
+          </div>
+          <h1 className="h1">{reward.stars === 3 ? 'Brilliant!' : reward.stars === 2 ? 'Well played!' : 'What fun!'}</h1>
+          <p className="muted" style={{ margin: '4px 0 12px' }}>
+            {catches} caught
+          </p>
+          <div className="row" style={{ flexWrap: 'wrap', justifyContent: 'center', gap: 6 }}>
+            <span className="chip">
+              <Icon id="seed" size={16} /> +{reward.seeds} seeds{reward.doubled ? ' (first round ×2)' : ''}
+            </span>
+            {Object.entries(reward.needEffects).map(([k, v]) => (
+              <span key={k} className="chip">
+                {k[0].toUpperCase() + k.slice(1)} +{v}
+              </span>
+            ))}
+            {reward.careStat && (
+              <span className="chip" style={{ background: '#FCE6EC' }}>
+                {reward.careStat[0].toUpperCase() + reward.careStat.slice(1)} +{Math.round(reward.careAmount * 10) / 10}
+              </span>
+            )}
+            {reward.xp > 0 && <span className="chip">+{reward.xp} xp</span>}
+            {reward.dewdrops > 0 && (
+              <span className="chip" style={{ background: '#E4F1F2' }}>
+                <Icon id="dew" size={16} /> +{reward.dewdrops} dewdrop
+              </span>
+            )}
+          </div>
+          {reward.task && (
+            <p className="small" style={{ fontWeight: 800 }}>
+              {reward.task.justDone ? `Task done: ${reward.task.text} · +${BALANCE.placeTaskSeeds} seeds` : reward.task.done ? `${reward.task.text}: done today` : `${reward.task.text}: ${reward.task.progress}/${reward.task.target}`}
+            </p>
+          )}
+          <div className="row" style={{ justifyContent: 'center', gap: 12, marginTop: 10 }}>
+            <button className="btn" onClick={() => nav.go({ name: 'place', id: g.place })}>
+              Back to {p.name}
+            </button>
+            <button
+              className="btn primary"
+              onClick={() => {
+                if (getState().needs.energy < g.energyCost) return toast(t("{name}'s too tired. Let {him} rest first."));
+                setPhase('intro');
+              }}
+            >
+              Again
+            </button>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
