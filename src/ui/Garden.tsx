@@ -7,7 +7,7 @@ import { formatDuration } from '../game/time';
 import type { GameState, Plot } from '../game/types';
 import { getState, run, useGame } from '../store';
 import { sprite } from '../sprites';
-import { comingSoon, Icon, lookOf, PipSprite, placeRect, PotMenuButton, Sheet, SideTab, Sprite, SpriteFit, toast, useNav } from './kit';
+import { Band, comingSoon, Icon, lookOf, PipSprite, placeRect, PotMenuButton, Sheet, SideTab, Sprite, SpriteFit, toast, useLayout, useNav } from './kit';
 import { NamePlate, NightLight, Sky, useGardenBg, useSky } from './GardenSky';
 import { DecorateLayer, PickedSprites, PlacedItems, thingDepth, usePlaceOnArrival, Z_DRAGGING, zOf, type Layered, type Picked } from './Placed';
 import { Currencies, IconButtons, NameCard } from './TopBar';
@@ -164,6 +164,9 @@ export function GardenScreen() {
   const doneTasks = s.garden.tasks.filter((t) => t.done).length;
   const pipSlot = SLOTS.garden.pip;
   const pipDepth = pipSlot.y + 196 * pipSlot.scale;
+  // On a short screen the garden keeps most of the Pot House in view; the far end of the lawn
+  // goes under the dock.
+  const lay = useLayout(GARDEN_SCENE_K);
   // What a picked item can be layered against besides other decor: Pip and the starter plots' crops.
   const layered: Layered[] = [
     { d: pipDepth, box: { left: pipSlot.x + 30 * pipSlot.scale, top: pipSlot.y + 42 * pipSlot.scale, width: 140 * pipSlot.scale, height: 168 * pipSlot.scale } },
@@ -198,6 +201,7 @@ export function GardenScreen() {
 
   return (
     <div className="screen">
+      <Band dy={lay.scene}>
       <Sky sky={sky} />
       <Sprite id="scene.garden" anchor="origin" x={0} y={0} />
       <NamePlate name={s.pip.name} />
@@ -226,6 +230,7 @@ export function GardenScreen() {
           style={{ ...mailboxHit(mailbox.x, mailbox.y), background: 'none', border: 'none', zIndex: 640, cursor: 'pointer' }}
         />
       )}
+      </Band>
 
       {decorating ? (
         <DecorateLayer
@@ -233,6 +238,7 @@ export function GardenScreen() {
           picked={picked}
           setPicked={setPicked}
           others={layered}
+          sceneDy={lay.scene}
           onDone={() => {
             setPicked(null);
             setDecorating(false);
@@ -240,14 +246,19 @@ export function GardenScreen() {
         />
       ) : (
         <>
-          <NameCard />
-          <Currencies />
-          <button className="abs pill" style={{ left: 12, top: 116, height: 40, zIndex: 700 }} onClick={() => setTasksOpen(true)}>
-            <Icon id="clipboard" size={20} /> Garden tasks · {doneTasks}/{s.garden.tasks.length}
-          </button>
-          <IconButtons gift={false} />
-          <SideTab side="left" top={500} height={110} label="Home" icon="home" zIndex={700} onClick={() => nav.go({ name: 'home' })} />
-          <SideTab side="right" top={470} height={147} label="Decorate" icon="brush" zIndex={700} onClick={startDecorating} />
+          <Band dy={lay.top}>
+            <NameCard />
+            <Currencies />
+            <button className="abs pill" style={{ left: 12, top: 116, height: 40, zIndex: 700 }} onClick={() => setTasksOpen(true)}>
+              <Icon id="clipboard" size={20} /> Garden tasks · {doneTasks}/{s.garden.tasks.length}
+            </button>
+            <IconButtons gift={false} />
+          </Band>
+          <Band dy={lay.mid}>
+            <SideTab side="left" top={500} height={110} label="Home" icon="home" zIndex={700} onClick={() => nav.go({ name: 'home' })} />
+            <SideTab side="right" top={470} height={147} label="Decorate" icon="brush" zIndex={700} onClick={startDecorating} />
+          </Band>
+          <Band dy={lay.bottom}>
           {tool && (
             <div className="abs panel row" style={{ left: 40, right: 40, top: 640, padding: '6px 12px', zIndex: 720 }}>
               <span className="grow" style={{ fontWeight: 800 }}>
@@ -274,6 +285,7 @@ export function GardenScreen() {
               </button>
             ))}
           </div>
+          </Band>
         </>
       )}
       {planting && <PlantSheet plotId={planting} onClose={() => setPlanting(null)} />}
@@ -282,6 +294,10 @@ export function GardenScreen() {
     </div>
   );
 }
+
+/** Which end of the garden stays in view on a short screen (see useLayout): mostly the top, so the
+ *  Pot House's roof stays clear of the top bar. */
+const GARDEN_SCENE_K = 0.35;
 
 /** The mailbox's tap area: its drawing, less the empty corners of the sprite box. */
 function mailboxHit(x: number, y: number) {

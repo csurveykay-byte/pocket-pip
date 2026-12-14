@@ -5,7 +5,7 @@ import { careDaysLeft, careShares, isFinalStage, leadingStat, xpToNext } from '.
 import { formatDate } from '../game/time';
 import { BALANCE } from '../balance';
 import { run, useGame } from '../store';
-import { Avatar, Bar, comingSoon, Icon, Modal, PipSprite, toast, useNav, useSceneBg } from './kit';
+import { Avatar, Band, Bar, comingSoon, Icon, Modal, PipSprite, toast, useLayout, useNav, useSceneBg } from './kit';
 import type { GameState, StageId } from '../game/types';
 
 const FORM: Record<CareStatId, StageId> = { affection: 'blossom', appetite: 'berry', rest: 'forest' };
@@ -17,14 +17,17 @@ export function Journal({ initialTab }: { initialTab?: 'profile' | 'growth' | 'm
   const s = useGame();
   const nav = useNav();
   useSceneBg(null, '#FBF3E4');
+  const lay = useLayout();
   const [tab, setTab] = useState(initialTab ?? 'profile');
   const [renaming, setRenaming] = useState(false);
   return (
     <div className="screen dots" style={{ background: 'var(--paper)' }}>
+      <Band dy={lay.top}>
       <button className="btn square abs" style={{ left: 12, top: 52 }} onClick={nav.back} aria-label="Back">
         ‹
       </button>
-      <h1 className="h1 abs" style={{ left: 0, right: 0, top: 58, textAlign: 'center' }}>
+      {/* The title spans the page, so it lets taps through to the buttons either side. */}
+      <h1 className="h1 abs" style={{ left: 0, right: 0, top: 58, textAlign: 'center', pointerEvents: 'none' }}>
         {s.pip.name}'s journal
       </h1>
       <button className="btn square abs" style={{ right: 12, top: 52 }} onClick={() => setRenaming(true)} aria-label="Rename">
@@ -37,7 +40,8 @@ export function Journal({ initialTab }: { initialTab?: 'profile' | 'growth' | 'm
           </button>
         ))}
       </div>
-      <div className="abs scroll" style={{ left: 12, right: 12, top: 166, bottom: 100 }}>
+      </Band>
+      <div className="abs scroll" style={{ left: 12, right: 12, top: 166 + lay.top, bottom: 100 }}>
         {tab === 'profile' && <Profile s={s} />}
         <Growth s={s} />
       </div>

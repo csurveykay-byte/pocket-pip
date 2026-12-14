@@ -76,6 +76,21 @@ Choices the brief didn't cover, and places where the sources disagreed. Every nu
 - Side tabs follow the canvas markup (36 px wide, chevron, vertical label, icon; straight side on the edge).
 - Home and the Garden both use the Garden board's flowerpot Menu button (M6a), from `handover/sprites/ui/ui.menu-pot.svg`.
 
+## Filling the screen (Dec 14, 2026)
+Replaces the first two points above. In a phone's browser tab the screen is shorter than 390 x 844 (an iPhone tab is about 390 x 676), so scaling the design to fit left wide bands down both sides.
+- **Phones fill the width.** The stage scales to the screen's width and the layout's height follows the screen, from 620 up to 844 design px (`src/ui/layout.ts`). A taller screen centres the 844 design with the scene's colours above and below. Below 620 (an iPhone SE's browser tab), the stage shrinks to fit 620 and slim bands show at the sides. Tablets, phones on their side and computers are unchanged.
+- **The bars give back spare room first.** On a shorter screen the top bar moves up into the 40 px kept for the status bar, and the dock moves down into the 36 px kept for the home indicator (less the real safe-area inset when installed).
+- **Bands.** Each screen is still drawn in the 390 x 844 design's coordinates, in up to four bands that move up by different amounts (`useLayout` and `Band` in `kit.tsx`): the top bar (`top`), the dock and needs bar (`bottom`), things on the very bottom edge (`low`: a place's games panel, the Map's Next stop bar), and the scene (`scene`). A band sets no z-index, so layering works as before.
+- **Which part of each scene stays in view** when there isn't room for all of it:
+  - Home: the floor (Pip, bed, wheel, bowl). The top of the wall goes under the top bar.
+  - Garden: mostly the Pot House (k 0.35). The roof's leaf tips and the far end of the lawn go under the bars.
+  - Places: Pip and the host, just above the games panel, which keeps its full height. The sky goes under the header.
+  - Sand bath: the tub, above the tip panel. The Clean meter shortens if it must.
+  - Seed Shower: the sunflower heads stay with the header and the ground with the cheek meter. The play field between is squeezed; sprites keep their size, and taps are mapped back, so the rules and balance are unchanged.
+  - Map, journal and shop: the header moves up; the map page scrolls under the Next stop bar when it doesn't fit.
+  - First run and the evolution moment: their cards rise only as far as they must to fit.
+- **Titles let taps through.** The Map's and the journal's page titles span the screen and were covering most of the Back button. They no longer catch taps.
+
 ## Free decorating and garden plots (Dec 13, 2026)
 - **Place anything anywhere.** Decor has no fixed slots. Each placed item is saved with its own point (`placed.home` / `placed.garden` are lists of `{ uid, item, x, y }`). In Decorate, touching an item picks it up (dragging moves it straight away); with an item picked up, dragging anywhere on the screen moves it, so small things are easy to grab. Nothing is saved until **Place**; **Cancel** leaves everything as it was. **Put away** returns an item to storage, **Swap** trades it for another owned item of the same kind, and **Add** lists owned items that aren't out yet.
 - **Zones.** To keep the room sensible, wall pieces (pictures, windows, clocks, the hanging fern) stay on the wall and everything else stands on the floor; in the garden, lights stay in the sky and everything else on the grass. Zones are in `slots.json` (`zones`).

@@ -4,7 +4,7 @@ import { buy, equipCoat, equipScarf, equipWheel, maxOwned, placedCount, type Buy
 import { homeAreaFor, placedArea, spareCount, thingOfKind } from '../game/decor';
 import { run, useGame } from '../store';
 import { BALANCE } from '../balance';
-import { Avatar, Bar, Icon, lookOf, PipSprite, SeedAmount, SpriteFit, toast, useNav, useSceneBg, type ShopTab } from './kit';
+import { Avatar, Band, Bar, Icon, PipSprite, lookOf, toast, SeedAmount, type ShopTab, SpriteFit, useLayout, useNav, useSceneBg } from './kit';
 import type { GameState } from '../game/types';
 
 const PLUS = ['', '+', '++', '+++'];
@@ -26,6 +26,7 @@ export function Shop({ initialTab, initialSection }: { initialTab?: ShopTab; ini
   const s = useGame();
   const nav = useNav();
   useSceneBg(null, '#FBF3E4');
+  const lay = useLayout();
   const [tab, setTab] = useState<ShopTab>(initialTab ?? 'furniture');
   const [section, setSection] = useState(initialSection ?? 'all');
   const [sel, setSel] = useState<Sel>(null);
@@ -36,6 +37,7 @@ export function Shop({ initialTab, initialSection }: { initialTab?: ShopTab; ini
   };
   return (
     <div className="screen dots" style={{ background: 'var(--paper)' }}>
+      <Band dy={lay.top}>
       {/* Awning */}
       <div className="abs" style={{ left: 0, right: 0, top: 0, height: 40, background: 'repeating-linear-gradient(90deg, #A86F45 0 2px, #C08455 2px 120px)', borderBottom: '3px solid var(--ink)' }} />
       <div className="abs" style={{ left: 0, right: 0, top: 40, height: 74, background: 'repeating-linear-gradient(90deg, var(--berry) 0 30px, var(--cream) 30px 60px)', borderBottom: '3px solid var(--ink)', borderRadius: '0 0 18px 18px' }} />
@@ -63,7 +65,8 @@ export function Shop({ initialTab, initialSection }: { initialTab?: ShopTab; ini
           </button>
         ))}
       </div>
-      <div className="abs scroll" style={{ left: 0, right: 0, top: 246, bottom: sel ? 150 : 0, padding: '0 12px 20px' }}>
+      </Band>
+      <div className="abs scroll" style={{ left: 0, right: 0, top: 246 + lay.top, bottom: sel ? 150 : 0, padding: '0 12px 20px' }}>
         {tab === 'furniture' && <Furniture s={s} section={section} setSection={setSection} sel={sel} setSel={setSel} />}
         {tab === 'decor' && <Decor s={s} sel={sel} setSel={setSel} />}
         {tab === 'plants' && <Plants s={s} sel={sel} setSel={setSel} />}

@@ -5,6 +5,7 @@ import { pipSprite, sprite, type SpriteDef } from '../sprites';
 import { useClosedEyes } from '../sprites/svgEdit';
 import type { GameState } from '../game/types';
 import { t } from '../store';
+import { DESIGN_H, DESIGN_W, frameLayout, type FrameLayout } from './layout';
 
 // ── Navigation ───────────────────────────────────────────────────────────
 
@@ -64,39 +65,77 @@ export function Toasts() {
 
 // ── Phone frame ──────────────────────────────────────────────────────────
 
-/** Scales the 390 × 844 stage to fit the screen; spare space takes the scene's colours. The design
- *  already leaves room for the status bar and the home indicator. */
-const FrameCtx = createContext<{ setBg: (top: string, bottom: string) => void; scale: number }>({ setBg: () => {}, scale: 1 });
+const FrameCtx = createContext<FrameLayout & { setBg: (top: string, bottom: string) => void }>({ setBg: () => {}, scale: 1, h: DESIGN_H, top: 0, bottom: 0 });
 export const useFrame = () => useContext(FrameCtx);
+
+/**
+ * Where each part of a screen goes on this screen. Screens are drawn in the 390 × 844 design's
+ * coordinates; on a shorter screen each part moves up by its shift (design px, ≤ 0):
+ * - `top`: the top bar and anything hung from it;
+ * - `bottom`: the dock, needs bar and anything that sits on them;
+ * - `mid`: things halfway between, such as the Garden's side tabs;
+ * - `low`: things that sit right on the bottom edge (the Map's Next stop bar, a place's games
+ *   panel), which need all the room the design gives them below;
+ * - `scene`: the scene and everything drawn in it. `k` says which end of the scene matters more:
+ *   0 keeps it level with the top bar (its bottom goes under the dock), 1 keeps it level with the
+ *   dock (its top goes under the top bar).
+ * `fit(y)` is the shift for a block that ends at design y: it rides with the top bar while it fits
+ * and rises only as far as it must to stay on screen.
+ */
+export function useLayout(k = 1) {
+  const f = useFrame();
+  return {
+    h: f.h,
+    top: f.top,
+    bottom: f.bottom,
+    mid: (f.top + f.bottom) / 2,
+    low: f.h - DESIGN_H,
+    scene: f.top + k * (f.bottom - f.top),
+    fit: (y: number, margin = 12) => Math.min(f.top, f.h - margin - y),
+  };
+}
+
+/** A copy of the 390 × 844 design frame, moved up by `dy`. Its children keep their design positions. */
+export function Band({ dy, children }: { dy: number; children: ReactNode }) {
+  return (
+    <div className="band" style={{ top: dy }}>
+      {children}
+    </div>
+  );
+}
 
 export function PhoneFrame({ children }: { children: ReactNode }) {
   const safeRef = useRef<HTMLDivElement>(null);
-  const [box, setBox] = useState({ w: 390, h: 844 });
+  const probeRef = useRef<HTMLDivElement>(null);
+  const [box, setBox] = useState({ w: DESIGN_W, h: DESIGN_H, safeBottom: 0 });
   const [bg, setBgState] = useState({ top: '#FBF3E4', bottom: '#FBF3E4' });
   useLayoutEffect(() => {
     const el = safeRef.current!;
-    const ro = new ResizeObserver(() => setBox({ w: el.clientWidth, h: el.clientHeight }));
+    const read = () => setBox({ w: el.clientWidth, h: el.clientHeight, safeBottom: probeRef.current?.offsetHeight ?? 0 });
+    const ro = new ResizeObserver(read);
     ro.observe(el);
     return () => ro.disconnect();
   }, []);
   const desktop = box.w >= 700 && window.matchMedia('(pointer: fine)').matches;
-  const pad = desktop ? 40 : 0;
-  const scale = Math.min((box.w - pad) / 390, (box.h - pad) / 844, desktop ? 1 : 99);
-  const left = (box.w - 390 * scale) / 2;
-  const top = (box.h - 844 * scale) / 2;
-  // Spare width on each side, in design px. Edge-hugging UI (the side tabs, sheets)
-  // reaches out by this much so it meets the real screen edge.
+  const lay = frameLayout(box.w, box.h, box.safeBottom, desktop);
+  const { scale } = lay;
+  const left = (box.w - DESIGN_W * scale) / 2;
+  const top = (box.h - lay.h * scale) / 2;
+  // Spare width on each side, in design px (none when the stage fills the width). Edge-hugging UI
+  // (the side tabs, sheets) reaches out by this much so it meets the real screen edge.
   const edge = desktop ? 0 : Math.max(0, left / scale);
   // setBg keeps one identity and skips no-op updates; a new function each render made
   // useSceneBg's effect re-run and re-render this frame in an endless loop.
   const setBg = useCallback((t: string, b: string) => setBgState((cur) => (cur.top === t && cur.bottom === b ? cur : { top: t, bottom: b })), []);
-  const ctx = useMemo(() => ({ setBg, scale }), [setBg, scale]);
+  const ctx = useMemo(() => ({ setBg, scale, h: lay.h, top: lay.top, bottom: lay.bottom }), [setBg, scale, lay.h, lay.top, lay.bottom]);
+  const vars = { ['--edge' as string]: `${edge}px`, ['--top-dy' as string]: `${lay.top}px`, ['--bottom-dy' as string]: `${lay.bottom}px` };
   return (
     <div className={`viewport ${desktop ? 'desktop' : ''}`} style={{ background: `linear-gradient(${bg.top} 50%, ${bg.bottom} 50%)` }}>
       <div className="safe" ref={safeRef}>
+        <div ref={probeRef} className="safe-probe" aria-hidden />
         {/* The stage spans the full screen width; the 390-wide design sits in its middle. */}
-        <div className="stage" style={{ width: 390 + 2 * edge, transform: `translate(${left - edge * scale}px, ${top}px) scale(${scale})`, ['--edge' as string]: `${edge}px` }}>
-          <div className="design" id="stage">
+        <div className="stage" style={{ width: DESIGN_W + 2 * edge, height: lay.h, transform: `translate(${left - edge * scale}px, ${top}px) scale(${scale})`, ...vars }}>
+          <div className="design" id="stage" style={{ height: lay.h }}>
             <FrameCtx.Provider value={ctx}>{children}</FrameCtx.Provider>
           </div>
         </div>

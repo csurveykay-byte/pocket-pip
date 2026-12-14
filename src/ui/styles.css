@@ -29,15 +29,23 @@ img { -webkit-user-drag: none; user-select: none; }
   margin: env(safe-area-inset-top) 0 0 0;
   overflow: hidden;
 }
+/* Reads env(safe-area-inset-bottom) in px for the layout maths. */
+.safe-probe { position: absolute; left: 0; top: 0; width: 0; height: env(safe-area-inset-bottom); visibility: hidden; pointer-events: none; }
 .stage {
   position: absolute; left: 0; top: 0;
-  width: 390px; height: 844px;
+  width: 390px; height: 844px; /* both set inline */
   transform-origin: 0 0;
   overflow: hidden;
 }
-/* The 390 x 844 design, centred in the stage. Edge-hugging UI (side tabs, sheets)
-   reaches out by --edge to meet the real screen edge. */
+/* The design: 390 wide, centred in the stage, and as tall as the screen allows (844 on a tall
+   phone, less in a browser tab). Edge-hugging UI (side tabs, sheets) reaches out by --edge to
+   meet the real screen edge. */
 .design { position: absolute; left: var(--edge, 0px); top: 0; width: 390px; height: 844px; background: var(--paper); }
+/* A band is the 844-tall design frame moved up (see useLayout in kit.tsx), so its children keep
+   their design positions. It doesn't catch taps itself; its children do. It sets no z-index, so
+   their z-indexes still mix with the rest of the screen. */
+.band { position: absolute; left: 0; width: 390px; height: 844px; pointer-events: none; }
+.band > * { pointer-events: auto; }
 .viewport.desktop { background: #e9dcc4 !important; }
 .viewport.desktop .stage { border-radius: 36px; box-shadow: 0 0 0 10px #3b2a20, 0 30px 60px rgba(0,0,0,.25); }
 
@@ -165,7 +173,7 @@ img { -webkit-user-drag: none; user-select: none; }
 @keyframes pop { from { transform: translateY(-50%) scale(.85); opacity: 0 } }
 
 /* ── Toasts and floats ───────────────────────────────────────────────── */
-.toasts { position: absolute; left: 0; right: 0; top: 110px; z-index: 1000; display: flex; flex-direction: column; align-items: center; gap: 6px; pointer-events: none; }
+.toasts { position: absolute; left: 0; right: 0; top: calc(110px + var(--top-dy, 0px)); z-index: 1000; display: flex; flex-direction: column; align-items: center; gap: 6px; pointer-events: none; }
 .toast { background: var(--ink); color: var(--cream); border-radius: 16px; padding: 8px 14px; font-weight: 700; max-width: 340px; text-align: center; animation: toastin 240ms ease-out; box-shadow: 0 4px 10px rgba(0,0,0,.2); }
 .toast.levelup { background: var(--butter); color: var(--ink); border: 2.5px solid var(--ink); }
 @keyframes toastin { from { transform: translateY(-12px); opacity: 0 } }

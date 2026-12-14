@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { dismissInstallHint } from '../game/actions';
 import { run, useGame } from '../store';
-import { Icon } from './kit';
+import { Icon, useLayout } from './kit';
 
 interface BeforeInstallPromptEvent extends Event {
   prompt: () => Promise<void>;
@@ -26,11 +26,12 @@ export function InstallHint() {
     const id = window.setTimeout(() => setReady(true), 20_000);
     return () => window.clearTimeout(id);
   }, []);
+  const lay = useLayout();
   if (!ready || s.ui.installHintDismissed || standalone() || s.care.careDays < 0) return null;
   const ios = isIos();
   if (!ios && !deferred) return null;
   return (
-    <div className="abs panel row" style={{ left: 16, right: 16, top: 170, padding: 10, zIndex: 730, gap: 10 }}>
+    <div className="abs panel row" style={{ left: 16, right: 16, top: 170 + lay.top, padding: 10, zIndex: 730, gap: 10 }}>
       <Icon id="home" size={32} />
       <div className="grow small">
         <div className="display" style={{ fontSize: 16 }}>

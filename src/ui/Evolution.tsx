@@ -4,7 +4,7 @@ import { STAGES } from '../data';
 import { finishEvolution } from '../game/actions';
 import { run, useGame } from '../store';
 import { sprite } from '../sprites';
-import { lookOf, PipSprite, SpriteFit, useNav } from './kit';
+import { Band, lookOf, PipSprite, SpriteFit, useLayout, useNav } from './kit';
 
 /** About 3 seconds: glow, sparkles, reveal. Then a card with the new form. */
 export function Evolution() {
@@ -19,6 +19,8 @@ export function Evolution() {
   const fx = sprite('fx.evolution');
   const name = STAGES.find((x) => x.id === form)?.name ?? form;
   const before = { ...lookOf(s), stage: 'sproutling' };
+  // Pip and the card end about y 710; on a short screen they rise just enough to fit.
+  const lay = useLayout();
   return (
     <div className="abs" style={{ inset: 0, zIndex: 980, background: 'radial-gradient(circle at 50% 42%, #FFF9EE 0%, #F4C95D 55%, #C98E5A 100%)', animation: 'fade 400ms' }}>
       <style>{`
@@ -26,6 +28,7 @@ export function Evolution() {
         @keyframes evoReveal { 0% { filter: brightness(6) saturate(0); transform: scale(1.15) } 100% { filter: none; transform: scale(1) } }
         @keyframes sparkle { 0% { transform: scale(0) rotate(0) ; opacity: 0 } 50% { opacity: 1 } 100% { transform: scale(1.2) rotate(90deg) translateY(-30px); opacity: 0 } }
       `}</style>
+      <Band dy={lay.fit(710)}>
       {!fx.placeholder && <SpriteFit def={fx} w={320} h={320} style={{ position: 'absolute', left: 35, top: 160 }} />}
       {Array.from({ length: 14 }, (_, i) => (
         <span
@@ -68,6 +71,7 @@ export function Evolution() {
           </div>
         </div>
       )}
+      </Band>
     </div>
   );
 }

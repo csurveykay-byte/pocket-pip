@@ -4,12 +4,13 @@ import { BALANCE } from '../balance';
 import type { Friend, Game, Place } from '../data';
 import type { GameReward } from '../game/actions';
 import { getState, t } from '../store';
-import { Icon, SpriteFit, toast, useNav } from './kit';
+import { Icon, SpriteFit, toast, useLayout, useNav } from './kit';
 
 /** The header panel: the game's name, its host and place, and anything the game shows on the right. */
 export function GameHeader({ g, p, host, children }: { g: Game; p: Place; host: Friend | null | undefined; children?: ReactNode }) {
+  const lay = useLayout();
   return (
-    <div className="abs panel row" style={{ left: 12, right: 12, top: 50, padding: '8px 12px', zIndex: 10 }}>
+    <div className="abs panel row" style={{ left: 12, right: 12, top: 50 + lay.top, padding: '8px 12px', zIndex: 10 }}>
       {host ? <SpriteFit id={host.sprite} w={40} h={44} /> : <Icon id="star" size={32} />}
       <div className="grow" style={{ minWidth: 0 }}>
         <div className="display" style={{ fontSize: 19 }}>
@@ -26,8 +27,9 @@ export function GameHeader({ g, p, host, children }: { g: Game; p: Place; host: 
 
 /** The card before a round: the game's picture, how to play, its Energy cost, Back and Start. */
 export function GameIntro({ g, onStart, onBack, children }: { g: Game; onStart: () => void; onBack: () => void; children: ReactNode }) {
+  const lay = useLayout();
   return (
-    <div className="abs panel" style={{ left: 24, right: 24, top: 200, padding: 20, textAlign: 'center', zIndex: 30 }}>
+    <div className="abs panel" style={{ left: 24, right: 24, top: 200 + lay.top, padding: 20, textAlign: 'center', zIndex: 30 }}>
       <SpriteFit id={g.card} w={280} h={146} style={{ borderRadius: 14, border: '2.5px solid var(--ink)' }} />
       <h2 className="h2" style={{ marginTop: 10 }}>
         {t(g.description).replace(/\bPip's\b/g, `${getState().pip.name}'s`)}
@@ -51,8 +53,9 @@ export function GameIntro({ g, onStart, onBack, children }: { g: Game; onStart: 
 /** The card after a round: stars, what was earned, the daily task, and Back or Again. */
 export function GameResult({ g, p, reward, summary, onAgain }: { g: Game; p: Place; reward: GameReward; summary: ReactNode; onAgain: () => void }) {
   const nav = useNav();
+  const lay = useLayout();
   return (
-    <div className="abs panel" style={{ left: 24, right: 24, top: 170, padding: 20, textAlign: 'center', zIndex: 30, animation: 'pop 300ms ease-out' }}>
+    <div className="abs panel" style={{ left: 24, right: 24, top: 170 + lay.top, padding: 20, textAlign: 'center', zIndex: 30, animation: 'pop 300ms ease-out' }}>
       <div style={{ fontSize: 44, letterSpacing: 6, color: 'var(--butter)', WebkitTextStroke: '2px var(--ink)' }}>
         {'★'.repeat(reward.stars)}
         <span style={{ color: 'var(--parchment)' }}>{'★'.repeat(3 - reward.stars)}</span>
