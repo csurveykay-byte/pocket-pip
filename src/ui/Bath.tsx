@@ -3,12 +3,14 @@ import { BALANCE } from '../balance';
 import { bathComplete, bathRoll } from '../game/actions';
 import { getState, run, useGame } from '../store';
 import { pipSprite } from '../sprites';
-import { Icon, lookOf, Sprite, useNav, useSceneBg } from './kit';
+import { Band, Icon, lookOf, Sprite, useLayout, useNav, useSceneBg } from './kit';
 
 export function BathScreen() {
   const s = useGame();
   const nav = useNav();
   useSceneBg(null, '#F3E6CC');
+  // On a short screen the room keeps the tub in view above the tip panel; the wall goes under the header.
+  const lay = useLayout(1);
   const startClean = useRef(Math.round(s.needs.clean));
   const [rolls, setRolls] = useState(0);
   const [frame, setFrame] = useState(0); // 0 = sitting, 1..6 rolling
@@ -55,19 +57,11 @@ export function BathScreen() {
   const rollDef = frame ? pipSprite(look, 'roll', frame) : null;
 
   return (
-    <div className="screen" style={{ background: 'linear-gradient(#F6EBD6 0 58%, #E6C99E 58% 62%, #D9A86E 62%)' }}>
+    <div className="screen" style={{ background: '#D9A86E' }}>
+      <Band dy={lay.scene}>
+      <div className="abs" style={{ inset: 0, background: 'linear-gradient(#F6EBD6 0 58%, #E6C99E 58% 62%, #D9A86E 62%)' }} />
       <div className="abs" style={{ inset: '0 0 42% 0', backgroundImage: 'linear-gradient(rgba(201,142,90,.25) 1px, transparent 1px), linear-gradient(90deg, rgba(201,142,90,.25) 1px, transparent 1px)', backgroundSize: '38px 38px' }} />
       <div className="abs" style={{ left: 0, right: 0, top: 0, height: 22, background: 'var(--bark)' }} />
-      <button className="btn square abs" style={{ left: 12, top: 52 }} onClick={nav.back} aria-label="Close">
-        ✕
-      </button>
-      <div className="abs pill display" style={{ left: 100, top: 54, height: 46, fontSize: 22, background: 'var(--pond)', borderRadius: 16 }}>
-        <Icon id="sandbath" size={26} /> Sand bath
-      </div>
-      <div className="abs pill" style={{ right: 12, top: 58, height: 38 }}>
-        Rolls {rolls}
-      </div>
-
       {/* The tub, Pip in the sand, and the front wall over him. */}
       <Sprite id="bath.tub.back" anchor="bottom" x={180} y={650} scale={1.0} />
       <button className="abs" aria-label="Roll in the sand" onClick={roll} style={{ left: 60, top: 380, width: 240, height: 260, background: 'none', border: 'none', cursor: 'pointer', zIndex: 5 }} />
@@ -92,21 +86,34 @@ export function BathScreen() {
       )}
       <style>{'@keyframes puff { 0% { transform: scale(.3); opacity: 1 } 100% { transform: translateY(-40px) scale(1.4); opacity: 0 } }'}</style>
 
+      </Band>
+      <Band dy={lay.top}>
+      <button className="btn square abs" style={{ left: 12, top: 52 }} onClick={nav.back} aria-label="Close">
+        ✕
+      </button>
+      <div className="abs pill display" style={{ left: 100, top: 54, height: 46, fontSize: 22, background: 'var(--pond)', borderRadius: 16 }}>
+        <Icon id="sandbath" size={26} /> Sand bath
+      </div>
+      <div className="abs pill" style={{ right: 12, top: 58, height: 38 }}>
+        Rolls {rolls}
+      </div>
+
       {/* Clean meter */}
       <div className="abs" style={{ right: 16, top: 150, width: 48, textAlign: 'center', fontWeight: 800 }}>
         Clean
         <div style={{ margin: '6px auto', width: 38, height: 38, borderRadius: '50%', background: 'var(--butter)', border: '2.5px solid var(--ink)', display: 'grid', placeItems: 'center' }}>
           <Icon id="star" size={22} />
         </div>
-        <div style={{ position: 'relative', margin: '0 auto', width: 32, height: 340, border: '2.5px solid var(--ink)', borderRadius: 999, background: 'var(--barTrack)', overflow: 'hidden' }}>
+        <div style={{ position: 'relative', margin: '0 auto', width: 32, height: Math.min(340, 438 + lay.bottom - lay.top), border: '2.5px solid var(--ink)', borderRadius: 999, background: 'var(--barTrack)', overflow: 'hidden' }}>
           <div style={{ position: 'absolute', left: 0, right: 0, bottom: 0, height: `${clean}%`, background: 'var(--pond)', transition: 'height 400ms' }} />
         </div>
         <div className="pill" style={{ marginTop: 6, padding: '2px 6px', fontSize: 14 }}>
           {clean}%
         </div>
       </div>
+      </Band>
 
-      <div className="abs panel" style={{ left: 12, right: 12, top: 700, padding: '12px 16px' }}>
+      <div className="abs panel" style={{ left: 12, right: 12, top: 700 + lay.bottom, padding: '12px 16px' }}>
         <div className="row" style={{ alignItems: 'flex-start' }}>
           <Icon id="sandbath" size={36} />
           <div className="small" style={{ fontSize: 14 }}>

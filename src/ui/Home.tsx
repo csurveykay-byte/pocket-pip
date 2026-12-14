@@ -8,7 +8,7 @@ import { formatMinSec } from '../game/time';
 import type { GameState } from '../game/types';
 import { getState, onGameEvent, run, t, useGame } from '../store';
 import { pipSprite, sprite } from '../sprites';
-import { Icon, lookOf, Modal, PipSprite, placeRect, PotMenuButton, Sheet, SideTab, Sprite, SpriteFit, toast, comingSoon, toStage, useNav, useSceneBg } from './kit';
+import { Band, Icon, lookOf, Modal, PipSprite, placeRect, PotMenuButton, Sheet, SideTab, Sprite, SpriteFit, toast, comingSoon, toStage, useLayout, useNav, useSceneBg } from './kit';
 import { DecorateLayer, PickedSprites, PlacedItems, thingDepth, usePlaceOnArrival, zOf, type Layered, type Picked } from './Placed';
 import { Currencies, DayTimePill, IconButtons, NameCard, NEED_ICONS, needLow, NeedsBar } from './TopBar';
 
@@ -25,6 +25,8 @@ export function Home() {
   const s = useGame();
   const nav = useNav();
   useSceneBg('scene.home');
+  // On a short screen the room keeps its floor in view: Pip and everything he uses are down there.
+  const lay = useLayout(1);
   const [sheet, setSheet] = useState<null | 'feed' | 'play' | 'menu'>(null);
   const [ask, setAsk] = useState<Ask>(null);
   const [decorating, setDecorating] = useState(false);
@@ -182,6 +184,7 @@ export function Home() {
 
   return (
     <div className="screen">
+      <Band dy={lay.scene}>
       <Sprite id="scene.home" anchor="origin" x={0} y={0} />
       {/* Everything in the room's scene, layered by depth; the interface paints above it. */}
       <div className="scene-layer">
@@ -212,8 +215,6 @@ export function Home() {
           <Icon id={NEED_ICONS[thought]} size={24} />
         </div>
       )}
-      {asleep && <div className="night-dim" style={{ zIndex: 600 }} />}
-
       {floats.map((f) => (
         <div key={f.id} className="float" style={{ left: f.x, top: f.y }}>
           {f.text}
@@ -224,6 +225,9 @@ export function Home() {
           <Icon id="heart" size={22} />
         </div>
       ))}
+      {!decorating && <WheelChip s={s} onTap={tapWheel} minTop={170 + lay.top - lay.scene} />}
+      </Band>
+      {asleep && <div className="night-dim" style={{ zIndex: 600 }} />}
 
       {decorating ? (
         <DecorateLayer
@@ -231,6 +235,7 @@ export function Home() {
           picked={picked}
           setPicked={setPicked}
           others={s.wheel.running ? [] : [pipLayer]}
+          sceneDy={lay.scene}
           onDone={() => {
             setPicked(null);
             setDecorating(false);
@@ -238,13 +243,15 @@ export function Home() {
         />
       ) : (
         <>
-          <NameCard />
-          <Currencies />
-          <DayTimePill />
-          <IconButtons />
-          <SideTab side="right" top={196} height={129} label="Garden" icon="sprout" onClick={() => nav.go({ name: 'garden' })} />
-          <SideTab side="right" top={330} height={147} label="Decorate" icon="brush" onClick={startDecorating} />
-          <WheelChip s={s} onTap={tapWheel} />
+          <Band dy={lay.top}>
+            <NameCard />
+            <Currencies />
+            <DayTimePill />
+            <IconButtons />
+            <SideTab side="right" top={196} height={129} label="Garden" icon="sprout" onClick={() => nav.go({ name: 'garden' })} />
+            <SideTab side="right" top={330} height={147} label="Decorate" icon="brush" onClick={startDecorating} />
+          </Band>
+          <Band dy={lay.bottom}>
           {s.molly.cardPending && <MollyCard />}
           <NeedsBar />
           <Dock
@@ -258,13 +265,14 @@ export function Home() {
             }}
             onMenu={() => setSheet('menu')}
           />
+          </Band>
         </>
       )}
 
       {tip && (
         <>
           <div className="scrim" style={{ background: 'rgba(60,40,30,.25)' }} onClick={() => run(finishTip)} />
-          <div className="abs bubble" style={{ left: 8, top: 600, zIndex: 960, fontSize: 16, width: 250 }}>
+          <div className="abs bubble" style={{ left: 8, top: 600 + lay.bottom, zIndex: 960, fontSize: 16, width: 250 }}>
             {t('{name} looks peckish. Tap Feed, then drag a snack onto {him}.')}
             <button className="btn sm primary" style={{ display: 'block', marginTop: 8 }} onClick={() => run(finishTip)}>
               Got it
@@ -372,7 +380,8 @@ function Wheel({ s, onTap, hide }: { s: GameState; onTap: () => void; hide?: str
   );
 }
 
-function WheelChip({ s, onTap }: { s: GameState; onTap: () => void }) {
+/** The wheel's chip, in the scene's coordinates. `minTop` keeps the Run chip below the top bar. */
+function WheelChip({ s, onTap, minTop }: { s: GameState; onTap: () => void; minTop: number }) {
   const slot = wheelAt(s);
   const now = clock.now();
   if (s.sleep.asleep) return null;
@@ -390,7 +399,7 @@ function WheelChip({ s, onTap }: { s: GameState; onTap: () => void }) {
     );
   }
   return (
-    <button className="abs pill" style={{ left: Math.min(slot.x + 30, 390 - 96), top: Math.max(slot.y - 46, 170), zIndex: 700, height: 38, fontSize: 15 }} onClick={onTap}>
+    <button className="abs pill" style={{ left: Math.min(slot.x + 30, 390 - 96), top: Math.max(slot.y - 46, minTop), zIndex: 700, height: 38, fontSize: 15 }} onClick={onTap}>
       <Icon id="wheel" size={20} /> Run
     </button>
   );

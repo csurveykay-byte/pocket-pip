@@ -9,13 +9,28 @@ import * as SS from '../game/seedShower';
 import { apply, getState, run, t, useGame } from '../store';
 import { sprite, type SpriteDef } from '../sprites';
 import { coatUrlNow, preloadCoat } from '../sprites/svgEdit';
-import { Avatar, Icon, lookOf, Sprite, toast, toStage, useNav, useSceneBg } from './kit';
+import { Avatar, Band, Icon, lookOf, Sprite, toast, toStage, useLayout, useNav, useSceneBg } from './kit';
 import { GameHeader, GameIntro, GameResult } from './GameParts';
 
 const B = BALANCE.seedShower;
 const PIP_K = 0.62; // Pip's 200 × 210 frame, drawn 124 px wide
 const FLOWER_K = 0.78;
 const PIP_POSES = ['cheeks.empty', 'cheeks.little', 'cheeks.half', 'cheeks.full', 'cheeks.overflowing', 'catch', 'run-left', 'run-right', 'stash.1', 'stash.2', 'stash.3'];
+
+/**
+ * Where the game's y lands on screen. The rules work in the 844-tall design's coordinates; on a
+ * shorter screen the play field is squeezed between the header and the cheek meter: the sunflower
+ * heads ride with the header and the ground with the meter, and the sprites keep their size.
+ */
+type ShowY = (y: number) => number;
+function playField(top: number, bottom: number): { show: ShowY; game: ShowY } {
+  const span = B.groundY - B.headY;
+  const c = (span + bottom - top) / span;
+  return {
+    show: (y) => B.headY + top + (y - B.headY) * c,
+    game: (y) => B.headY + (y - B.headY - top) / c,
+  };
+}
 
 /** Draw a sprite so that the point (ax, ay) in its own viewBox lands on (x, y) at scale k. */
 function at(def: SpriteDef, x: number, y: number, k: number, ax: number, ay: number) {
@@ -30,6 +45,9 @@ export function SeedShower({ id }: { id: string }) {
   const p = place(g.place)!;
   const host = g.host ? friend(g.host) : null;
   useSceneBg('scene.game.seed-shower');
+  const lay = useLayout();
+  const field = playField(lay.top, lay.bottom);
+  const Y = field.show;
   const [phase, setPhase] = useState<'intro' | 'play' | 'result'>('intro');
   const [reward, setReward] = useState<GameReward | null>(null);
   const [summary, setSummary] = useState({ basket: 0, golden: 0, spilled: 0 });
@@ -83,7 +101,8 @@ export function SeedShower({ id }: { id: string }) {
   const onDown = (e: React.PointerEvent) => {
     if (phase !== 'play') return;
     const r = round.current;
-    const pt = toStage(e.clientX, e.clientY);
+    const st = toStage(e.clientX, e.clientY);
+    const pt = { x: st.x, y: field.game(st.y) };
     (e.currentTarget as HTMLElement).setPointerCapture?.(e.pointerId);
     const fi = SS.flowerAt(r, pt.x, pt.y);
     if (fi >= 0) {
@@ -103,7 +122,8 @@ export function SeedShower({ id }: { id: string }) {
   const onMove = (e: React.PointerEvent) => {
     const gs = gesture.current;
     if (!gs || gs.id !== e.pointerId) return;
-    const pt = toStage(e.clientX, e.clientY);
+    const st = toStage(e.clientX, e.clientY);
+    const pt = { x: st.x, y: field.game(st.y) };
     if (!gs.moved && Math.hypot(pt.x - gs.x, pt.y - gs.y) > 12) gs.moved = true;
     if (gs.moved || !gs.onPip) SS.setTarget(round.current, pt.x);
   };
@@ -146,17 +166,19 @@ export function SeedShower({ id }: { id: string }) {
 
   return (
     <div className="screen ss" style={{ overflow: 'hidden' }}>
-      <Sprite id="scene.game.seed-shower" anchor="origin" x={0} y={0} />
+      <Band dy={lay.top}>
+        <Sprite id="scene.game.seed-shower" anchor="origin" x={0} y={0} />
+      </Band>
 
       {/* Sunflowers */}
       {r.flowers.map((f, i) => {
         const state = f.state === 'shake' ? (Math.floor((r.t - (f.until - B.shakeMs)) / 150) % 2 ? 'shake-right' : 'shake-left') : f.state;
         const def = sprite(`ss.sunflower.${state}`);
-        return <img key={i} className="sprite" src={def.url} alt="" draggable={false} style={{ ...at(def, f.x, B.headY, FLOWER_K, 80, 80), zIndex: 2 }} />;
+        return <img key={i} className="sprite" src={def.url} alt="" draggable={false} style={{ ...at(def, f.x, Y(B.headY), FLOWER_K, 80, 80), zIndex: 2 }} />;
       })}
 
       {/* The basket, bottom left */}
-      <BasketSprite value={r.basketShown} />
+      <BasketSprite value={r.basketShown} Y={Y} />
 
       {/* Seeds and petals */}
       {r.fallers.map((fa) => {
@@ -170,13 +192,13 @@ export function SeedShower({ id }: { id: string }) {
             src={def.url}
             alt=""
             draggable={false}
-            style={{ ...at(def, fa.x, fa.y, k, 80, 64), zIndex: fa.kind === 'petal' ? 3 : 6, opacity: fade, transform: `rotate(${fa.rot}deg)` }}
+            style={{ ...at(def, fa.x, Y(fa.y), k, 80, 64), zIndex: fa.kind === 'petal' ? 3 : 6, opacity: fade, transform: `rotate(${fa.rot}deg)` }}
           />
         );
       })}
 
       {/* Pip */}
-      <PipInGame r={r} coat={coat} />
+      <PipInGame r={r} coat={coat} Y={Y} />
 
       {/* Seeds flying to the basket */}
       {r.flyers.map((fl) => {
@@ -189,14 +211,14 @@ export function SeedShower({ id }: { id: string }) {
         const x = (1 - u) * (1 - u) * x0 + 2 * (1 - u) * u * cx + u * u * x1;
         const y = (1 - u) * (1 - u) * y0 + 2 * (1 - u) * u * cy + u * u * y1;
         const def = sprite(fl.golden ? 'ss.seed.golden' : 'ss.seed');
-        return <img key={fl.id} className="sprite" src={def.url} alt="" draggable={false} style={{ ...at(def, x, y, 0.22, 80, 64), zIndex: 12, transform: `rotate(${u * 540}deg)` }} />;
+        return <img key={fl.id} className="sprite" src={def.url} alt="" draggable={false} style={{ ...at(def, x, Y(y), 0.22, 80, 64), zIndex: 12, transform: `rotate(${u * 540}deg)` }} />;
       })}
 
       {/* Pops */}
       {r.pops.map((pp) => {
         const age = r.t - pp.at;
         if (age < 0) return null;
-        return <PopFx key={pp.id} pop={pp} age={age} />;
+        return <PopFx key={pp.id} pop={pp} age={age} Y={Y} />;
       })}
 
       {/* Cheeks-full badge over Pip */}
@@ -206,14 +228,14 @@ export function SeedShower({ id }: { id: string }) {
           className="sprite ss-badge"
           src={sprite('ss.fx.cheeks-full').url}
           alt=""
-          style={{ ...at(sprite('ss.fx.cheeks-full'), r.pip.x, 556, 0.42, 100, 76), zIndex: 14 }}
+          style={{ ...at(sprite('ss.fx.cheeks-full'), r.pip.x, Y(556), 0.42, 100, 76), zIndex: 14 }}
         />
       )}
 
       {/* The play area: takes every touch below the header */}
       <div
         className="abs"
-        style={{ left: 0, right: 0, top: 112, bottom: 0, zIndex: 20, touchAction: 'none', cursor: playing ? 'pointer' : 'default' }}
+        style={{ left: 0, right: 0, top: 112 + lay.top, bottom: 0, zIndex: 20, touchAction: 'none', cursor: playing ? 'pointer' : 'default' }}
         onPointerDown={onDown}
         onPointerMove={onMove}
         onPointerUp={onUp}
@@ -229,6 +251,7 @@ export function SeedShower({ id }: { id: string }) {
       </GameHeader>
 
       {/* Seed count, stars so far, and Finish */}
+      <Band dy={lay.top}>
       <div className="abs row" style={{ left: 12, right: 12, top: 120, zIndex: 25, gap: 8, pointerEvents: 'none' }}>
         <div className="pill ss-chip" aria-label="Seeds caught">
           <Icon id="seed" size={20} />
@@ -245,9 +268,10 @@ export function SeedShower({ id }: { id: string }) {
           </button>
         )}
       </div>
+      </Band>
 
       {/* Cheek meter */}
-      <CheekMeter slots={r.cheeks.slots} look={lookOf(s)} />
+      <CheekMeter slots={r.cheeks.slots} look={lookOf(s)} top={750 + lay.bottom} />
 
       {phase === 'intro' && (
         <GameIntro g={g} onStart={begin} onBack={nav.back}>
@@ -277,7 +301,7 @@ function clockText(ms: number) {
   return `${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, '0')}`;
 }
 
-function PipInGame({ r, coat }: { r: SS.Round; coat: string }) {
+function PipInGame({ r, coat, Y }: { r: SS.Round; coat: string; Y: ShowY }) {
   const pose = SS.pipPose(r);
   const def = sprite(`ss.pip.${pose}`);
   const x = r.pip.x;
@@ -287,19 +311,19 @@ function PipInGame({ r, coat }: { r: SS.Round; coat: string }) {
       src={coatUrlNow(def.url, coat)}
       alt=""
       draggable={false}
-      style={{ ...at(def, x, B.groundY, PIP_K, 100, 196), zIndex: 8 }}
+      style={{ ...at(def, x, Y(B.groundY), PIP_K, 100, 196), zIndex: 8 }}
     />
   );
 }
 
-function BasketSprite({ value }: { value: number }) {
+function BasketSprite({ value, Y }: { value: number; Y: ShowY }) {
   const id = value >= 40 ? 'ss.basket.heaped' : value > 0 ? 'ss.basket.some' : 'ss.basket.empty';
   const def = sprite(id);
   // The basket's rim (about y 50 in its drawing) sits at the basket point.
-  return <img className="sprite" src={def.url} alt="" draggable={false} style={{ ...at(def, SS.BASKET.x, SS.BASKET.y, 0.46, 100, 50), zIndex: 4 }} />;
+  return <img className="sprite" src={def.url} alt="" draggable={false} style={{ ...at(def, SS.BASKET.x, Y(SS.BASKET.y), 0.46, 100, 50), zIndex: 4 }} />;
 }
 
-function PopFx({ pop, age }: { pop: SS.Pop; age: number }) {
+function PopFx({ pop, age, Y }: { pop: SS.Pop; age: number; Y: ShowY }) {
   const id = { catch: 'ss.fx.catch-pop', golden: 'ss.fx.golden-pop', basket: 'ss.fx.basket-total', flutter: 'ss.fx.petal-flutter', spill: 'ss.fx.spill' }[pop.kind];
   const def = sprite(id);
   const life = pop.kind === 'basket' ? 1000 : pop.kind === 'golden' ? 800 : 650;
@@ -310,7 +334,7 @@ function PopFx({ pop, age }: { pop: SS.Pop; age: number }) {
   const grow = pop.kind === 'basket' ? Math.min(1, 0.6 + age / 200) : 1;
   const opacity = u < 0.7 ? 1 : 1 - (u - 0.7) / 0.3;
   const [ax, ay] = pop.kind === 'basket' ? [100, 70] : [100, 80];
-  const box = at(def, pop.x, pop.y + rise, k, ax, ay);
+  const box = at(def, pop.x, Y(pop.y) + rise, k, ax, ay);
   const label = pop.kind === 'catch' ? '+1' : pop.kind === 'golden' ? `+${B.goldenValue}` : pop.kind === 'basket' ? `+${pop.value}` : null;
   return (
     <div className="abs" style={{ ...box, zIndex: 16, opacity, transform: `scale(${grow})`, pointerEvents: 'none' }}>
@@ -337,11 +361,11 @@ function PopFx({ pop, age }: { pop: SS.Pop; age: number }) {
 }
 
 /** Pip's face and four segments: butter as the cheeks fill, all coral with a badge when full. */
-function CheekMeter({ slots, look }: { slots: number; look: { stage: string; coat: string; scarf: string } }) {
+function CheekMeter({ slots, look, top }: { slots: number; look: { stage: string; coat: string; scarf: string }; top: number }) {
   const per = B.cheekSlots / B.meterSegments;
   const full = slots >= B.cheekSlots;
   return (
-    <div className="abs ss-meter" style={{ left: 112, right: 12, top: 750, zIndex: 25 }} aria-label={`Cheeks ${slots} of ${B.cheekSlots}`}>
+    <div className="abs ss-meter" style={{ left: 112, right: 12, top, zIndex: 25 }} aria-label={`Cheeks ${slots} of ${B.cheekSlots}`}>
       <Avatar look={look} size={30} />
       {Array.from({ length: B.meterSegments }, (_, i) => (
         <span key={i} className={`seg ${full ? 'full' : slots >= (i + 1) * per ? 'on' : slots > i * per ? 'part' : ''}`} />

@@ -13,7 +13,7 @@ import { placeThing, putAway } from '../game/actions';
 import { areaTakes, isFixedKind, kindOf, nextLayer, spareCount, spotFor, type Area, type Layered, type Rect } from '../game/decor';
 import { getState, run, useGame } from '../store';
 import { sprite } from '../sprites';
-import { placeRect, Sheet, Sprite, SpriteFit, toast, toStage, useNav } from './kit';
+import { Band, placeRect, Sheet, Sprite, SpriteFit, toast, toStage, useFrame, useNav } from './kit';
 import { boostLabel } from './Shop';
 
 
@@ -159,6 +159,7 @@ export function DecorateLayer({
   picked,
   setPicked,
   others = [],
+  sceneDy = 0,
   onDone,
 }: {
   area: Area;
@@ -166,9 +167,12 @@ export function DecorateLayer({
   setPicked: Dispatch<SetStateAction<Picked | null>>;
   /** Pip, crops and anything else in the scene the picked item can go in front of or behind. */
   others?: Layered[];
+  /** How far the screen's scene is moved up (see useLayout); the touch areas follow it. */
+  sceneDy?: number;
   onDone: () => void;
 }) {
   const s = useGame();
+  const frame = useFrame();
   const nav = useNav();
   const [sheet, setSheet] = useState<null | 'add' | 'swap'>(null);
   const stopDrag = useRef<(() => void) | null>(null);
@@ -204,18 +208,20 @@ export function DecorateLayer({
     return (
       <>
         {/* Touch areas over placed items, back to front so the frontmost item is picked up. */}
-        {things.map((t) => {
-          const b = thingBox(area, t.item, t.x, t.y);
-          return (
-            <button
-              key={t.uid}
-              className="slot-hit"
-              aria-label={`Move the ${item(t.item)?.name}`}
-              style={{ left: b.left, top: b.top, width: b.width, height: b.height }}
-              onPointerDown={(e) => begin(e, { uid: t.uid, item: t.item, x: t.x, y: t.y, z: t.z })}
-            />
-          );
-        })}
+        <Band dy={sceneDy}>
+          {things.map((t) => {
+            const b = thingBox(area, t.item, t.x, t.y);
+            return (
+              <button
+                key={t.uid}
+                className="slot-hit"
+                aria-label={`Move the ${item(t.item)?.name}`}
+                style={{ left: b.left, top: b.top, width: b.width, height: b.height }}
+                onPointerDown={(e) => begin(e, { uid: t.uid, item: t.item, x: t.x, y: t.y, z: t.z })}
+              />
+            );
+          })}
+        </Band>
         <div className="abs panel row deco-bar">
           <div className="grow">
             <div className="display" style={{ fontSize: 20 }}>
@@ -270,13 +276,15 @@ export function DecorateLayer({
       done();
     }
   };
-  // Keep the bar clear of the thing being placed.
-  const barAtTop = box.top + box.height > 560;
+  // Keep the bar clear of the thing being placed (the bar is about 284 px tall with its margin).
+  const barAtTop = box.top + box.height + sceneDy > frame.h - 284;
   return (
     <>
       <div className="drag-surface" onPointerDown={(e) => begin(e, picked)} />
-      <div className="abs pick-box" style={{ left: box.left - 4, top: box.top - 4, width: box.width + 8, height: box.height + 8 }} />
-      <div className="abs panel deco-bar" style={{ display: 'block', padding: '10px 12px', ...(barAtTop ? { top: 46, bottom: 'auto' } : null) }}>
+      <Band dy={sceneDy}>
+        <div className="abs pick-box" style={{ left: box.left - 4, top: box.top - 4, width: box.width + 8, height: box.height + 8 }} />
+      </Band>
+      <div className="abs panel deco-bar" style={{ display: 'block', padding: '10px 12px', ...(barAtTop ? { top: 46 + frame.top, bottom: 'auto' } : null) }}>
         <div className="row" style={{ gap: 10 }}>
           <SpriteFit id={it.sprite} w={36} h={36} />
           <div className="grow" style={{ minWidth: 0 }}>

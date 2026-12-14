@@ -4,7 +4,7 @@ import { friend, game, place } from '../data';
 import { finishGame, startGame, type GameReward } from '../game/actions';
 import { apply, getState, run, useGame } from '../store';
 import { clock } from '../game/clock';
-import { Icon, lookOf, PipSprite, Sprite, toast, useNav, useSceneBg } from './kit';
+import { Band, Icon, lookOf, PipSprite, Sprite, toast, useLayout, useNav, useSceneBg } from './kit';
 import { SeedShower } from './SeedShower';
 import { GameHeader, GameIntro, GameResult } from './GameParts';
 
@@ -29,6 +29,8 @@ function StubGame({ id }: { id: string }) {
   const g = game(id)!;
   const p = place(g.place)!;
   useSceneBg(p.scene);
+  // A stand-in game: its play field rides with the bottom of the screen, like the place it's in.
+  const lay = useLayout(1);
   const [phase, setPhase] = useState<'intro' | 'play' | 'result'>('intro');
   const [catches, setCatches] = useState(0);
   const [items, setItems] = useState<Faller[]>([]);
@@ -103,7 +105,7 @@ function StubGame({ id }: { id: string }) {
 
   return (
     <div className="screen">
-      {p.scene && <Sprite id={p.scene} anchor="origin" x={0} y={0} />}
+      <Band dy={lay.scene}>{p.scene && <Sprite id={p.scene} anchor="origin" x={0} y={0} />}</Band>
       <div className="abs" style={{ inset: 0, background: 'rgba(251,243,228,.55)' }} />
       <GameHeader g={g} p={p} host={host}>
         {phase === 'play' && (
@@ -119,6 +121,7 @@ function StubGame({ id }: { id: string }) {
         )}
       </GameHeader>
 
+      <Band dy={lay.scene}>
       {phase === 'play' &&
         items.map((f) => {
           const y = 130 + ((now - f.born) / BALANCE.stub.fallMs) * (FLOOR - 130);
@@ -148,6 +151,7 @@ function StubGame({ id }: { id: string }) {
           hehe!
         </div>
       )}
+      </Band>
 
       {phase === 'play' && (
         <button className="btn sm abs" style={{ left: 12, bottom: 24, zIndex: 10 }} onClick={finish}>

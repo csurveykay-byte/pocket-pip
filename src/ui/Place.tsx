@@ -4,7 +4,7 @@ import { gameLock, gameSeeds, visitPlace } from '../game/actions';
 import { clock } from '../game/clock';
 import { timeOfDay } from '../game/time';
 import { run, t, useGame } from '../store';
-import { comingSoon, Icon, lookOf, PipSprite, SeedAmount, Sprite, SpriteFit, toast, useNav, useSceneBg } from './kit';
+import { Band, comingSoon, Icon, lookOf, PipSprite, SeedAmount, Sprite, SpriteFit, toast, useLayout, useNav, useSceneBg } from './kit';
 import { placeUnlocked } from './MapScreen';
 import type { GameState } from '../game/types';
 
@@ -15,6 +15,9 @@ export function PlaceScreen({ id }: { id: string }) {
   const nav = useNav();
   const p = place(id)!;
   useSceneBg(p.scene);
+  // On a short screen the games panel keeps its full height, and the scene rises with it so Pip and
+  // the host stay in view above it; the sky goes under the header.
+  const lay = useLayout();
   const unlocked = placeUnlocked(s, p);
   useEffect(() => {
     if (unlocked) run(visitPlace, id);
@@ -26,6 +29,7 @@ export function PlaceScreen({ id }: { id: string }) {
   const lines = Object.entries(p.hostLines);
   return (
     <div className="screen">
+      <Band dy={lay.low}>
       {p.scene && <Sprite id={p.scene} anchor="origin" x={0} y={0} />}
       {pipSlot && (
         <div className={`pip ${s.sleep.asleep ? '' : 'idle'} abs`} style={{ left: pipSlot.x, top: pipSlot.y, width: 200 * pipSlot.scale, height: 210 * pipSlot.scale }}>
@@ -50,7 +54,9 @@ export function PlaceScreen({ id }: { id: string }) {
           </div>
         );
       })}
+      </Band>
 
+      <Band dy={lay.top}>
       <button className="btn abs" style={{ left: 12, top: 52, height: 48, zIndex: 10 }} onClick={() => nav.go({ name: 'map' })}>
         ‹ Map
       </button>
@@ -95,17 +101,18 @@ export function PlaceScreen({ id }: { id: string }) {
           <Icon id="camera" size={26} />
         </button>
       </div>
+      </Band>
 
-      <GamesPanel s={s} games={p.games.map((g) => game(g)!)} unlocked={unlocked} />
+      <GamesPanel s={s} games={p.games.map((g) => game(g)!)} unlocked={unlocked} top={572 + lay.low} />
     </div>
   );
 }
 
-function GamesPanel({ s, games, unlocked }: { s: GameState; games: Game[]; unlocked: boolean }) {
+function GamesPanel({ s, games, unlocked, top }: { s: GameState; games: Game[]; unlocked: boolean; top: number }) {
   const nav = useNav();
   const now = clock.now();
   return (
-    <div className="abs" style={{ left: 0, right: 0, top: 572, bottom: 0, background: 'var(--cream)', borderTop: '2.5px solid var(--ink)', borderRadius: '28px 28px 0 0', zIndex: 10, padding: '10px 0 0' }}>
+    <div className="abs" style={{ left: 0, right: 0, top, bottom: 0, background: 'var(--cream)', borderTop: '2.5px solid var(--ink)', borderRadius: '28px 28px 0 0', zIndex: 10, padding: '10px 0 0' }}>
       <div className="grab" style={{ width: 48, height: 5, borderRadius: 3, background: 'var(--parchment)', margin: '0 auto 6px' }} />
       <div className="row" style={{ padding: '0 18px' }}>
         <span className="h2 grow">Games here</span>

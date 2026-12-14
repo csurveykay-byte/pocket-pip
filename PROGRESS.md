@@ -20,6 +20,10 @@
   - Garden: the Pot House sign shows the player's chosen name; the sun and moon rise and set on the game clock, with a sky that moves through dawn, day, dusk and night (stars, a night tint on the land, a glowing window and lantern); a new blue rural mailbox after the user's reference; the yellow butterfly flits just above the mailbox and follows it; the pink bud is gone from the roof leaf; vines now trail over the front of the Pot House.
   - Seed Shower (Sunflower Meadow) is the first full mini-game, with the canvas asset sheet's art: shake ripe sunflowers, catch seeds in Pip's cheeks, stash them in the basket. Every other game is still the stub.
 
+- Dec 14, 2026 · filling the screen:
+  - On phones the game now fills the screen's width in a browser tab too, with no bands down the sides. The bars use the spare status-bar and home-indicator room first, then each scene keeps its important part in view (see DECISIONS.md, "Filling the screen").
+  - The Map's and the journal's Back buttons could be hidden behind the page title; they're fully tappable now.
+
 ## Next
 - **Fix at the next update (noted Dec 14, 2026):**
   - Seed Shower: draw Pip's game poses (cheek stages, catch, run, stash) for the Seedling, Sproutling and final forms too, so the game shows Pip at his real growth stage, not always as a Pipling.

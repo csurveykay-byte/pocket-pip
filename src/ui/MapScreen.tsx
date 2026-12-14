@@ -3,7 +3,8 @@ import { clock } from '../game/clock';
 import { formatHour, localHour } from '../game/time';
 import type { GameState } from '../game/types';
 import { useGame } from '../store';
-import { comingSoon, Icon, Sprite, toast, useNav, useSceneBg } from './kit';
+import { Band, comingSoon, Icon, Sprite, toast, useLayout, useNav, useSceneBg } from './kit';
+import { DESIGN_H } from './layout';
 import { plotSpots } from './Garden';
 
 const MAP_X = 25;
@@ -48,6 +49,8 @@ export function MapScreen() {
   const s = useGame();
   const nav = useNav();
   useSceneBg(null, '#FBF6EA');
+  // On a short screen the page scrolls under the Next stop bar, which stays put.
+  const lay = useLayout();
   const now = clock.now();
   const visited = PLACES.filter((p) => s.places.visited.includes(p.id)).length;
   const today = todayList(s, now);
@@ -59,15 +62,20 @@ export function MapScreen() {
   };
   return (
     <div className="screen dots" style={{ background: '#FBF6EA' }}>
+      <div className="abs scroll" style={{ inset: 0 }}>
+      {/* The page keeps the design's height (less the status-bar room); a short screen scrolls it. */}
+      <div style={{ position: 'relative', height: DESIGN_H + lay.top, overflow: 'hidden' }}>
       {/* Notebook margin and spiral */}
       <div className="abs" style={{ left: 16, top: 0, bottom: 0, width: 2, background: '#F2A7A0' }} />
+      <Band dy={lay.top}>
       {Array.from({ length: 28 }, (_, i) => (
         <div key={i} className="abs" style={{ left: -6, top: 22 + i * 30, width: 18, height: 9, borderRadius: 6, border: '2.5px solid var(--ink)', background: '#C9BFB0' }} />
       ))}
       <button className="btn square abs" style={{ left: 22, top: 50 }} onClick={nav.back} aria-label="Back">
         ‹
       </button>
-      <h1 className="h1 abs" style={{ left: 0, right: 0, top: 56, textAlign: 'center', textDecoration: 'underline', textDecorationColor: 'var(--berry)', textUnderlineOffset: 6 }}>
+      {/* The title spans the page, so it lets taps through to the buttons either side. */}
+      <h1 className="h1 abs" style={{ left: 0, right: 0, top: 56, pointerEvents: 'none', textAlign: 'center', textDecoration: 'underline', textDecorationColor: 'var(--berry)', textUnderlineOffset: 6 }}>
         {s.pip.name}'s map
       </h1>
       <button className="btn square abs" style={{ right: 12, top: 50 }} onClick={() => comingSoon('Map notes')} aria-label="Notes">
@@ -128,8 +136,11 @@ export function MapScreen() {
           {today.length === 0 && <li>A quiet day. Lovely.</li>}
         </ul>
       </div>
+      </Band>
+      </div>
+      </div>
 
-      <div className="abs row" style={{ left: 22, right: 22, top: 770, height: 60, background: 'var(--ink)', color: 'var(--cream)', borderRadius: 20, padding: '0 8px 0 16px' }}>
+      <div className="abs row" style={{ left: 22, right: 22, top: 770 + lay.low, height: 60, background: 'var(--ink)', color: 'var(--cream)', borderRadius: 20, padding: '0 8px 0 16px' }}>
         <div className="grow">
           <div className="label" style={{ opacity: 0.7, fontSize: 11 }}>
             Next stop
