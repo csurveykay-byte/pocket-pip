@@ -224,3 +224,34 @@ input.text { font: inherit; font-size: 22px; font-family: 'Fredoka'; border: var
    order never mixes with the interface's: the top bar, dock and buttons always paint above it. */
 .scene-layer { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
 .scene-layer .pip, .scene-layer .scene-hit { pointer-events: auto; }
+
+/* Feed tray: a sideways row the player swipes through */
+.feed-row { scrollbar-width: none; overscroll-behavior-x: contain; }
+.feed-row::-webkit-scrollbar { display: none; }
+
+/* Garden sky, night light and the mailbox butterfly */
+.sky { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.sky .star { position: absolute; animation: twinkle 3.2s ease-in-out infinite; }
+@keyframes twinkle { 0%, 100% { opacity: .35; transform: scale(.8) } 50% { opacity: 1; transform: scale(1) } }
+.night-tint { position: absolute; inset: 0; pointer-events: none; -webkit-mask-size: 390px 844px; mask-size: 390px 844px; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; }
+.house-glow { position: absolute; pointer-events: none; border-radius: 50%; background: radial-gradient(circle, rgba(255,214,120,.85) 0, rgba(255,214,120,.35) 40%, rgba(255,214,120,0) 70%); }
+.butterfly { position: absolute; pointer-events: none; animation: flit 3.6s ease-in-out infinite; }
+.butterfly img { display: block; animation: flap 300ms ease-in-out infinite alternate; transform-origin: 50% 50%; }
+@keyframes flit { 0%, 100% { translate: 0 0 } 30% { translate: 4px -5px } 60% { translate: -2px -2px } 80% { translate: 3px 2px } }
+@keyframes flap { from { transform: scaleX(1) } to { transform: scaleX(.55) } }
+.nameplate { position: absolute; display: flex; align-items: center; justify-content: center; box-sizing: border-box; background: #FFF3DF; border: 1.84px solid var(--ink); border-radius: 2.8px; font-family: 'Fredoka', sans-serif; font-weight: 600; color: var(--ink); white-space: nowrap; pointer-events: none; letter-spacing: .02em; }
+@media (prefers-reduced-motion: reduce) {
+  .sky .star, .butterfly, .butterfly img { animation: none; }
+}
+
+/* Seed Shower */
+.ss-chip { display: inline-flex; align-items: center; gap: 6px; height: 40px; padding: 0 12px 0 8px; font-size: 20px; background: var(--cream); }
+.ss-chip .display { font-size: 21px; min-width: 2ch; }
+.ss-stars { font-size: 19px; line-height: 1; letter-spacing: 1px; color: var(--butter); -webkit-text-stroke: .9px var(--ink); margin-left: 2px; }
+.ss-meter { display: flex; align-items: center; gap: 6px; height: 46px; padding: 0 10px 0 6px; background: var(--cream); border: 2.5px solid var(--ink); border-radius: 24px; box-shadow: 0 3px 0 var(--ink); }
+.ss-meter .seg { flex: 1; height: 18px; border: 2.2px solid var(--ink); border-radius: 9px; background: #F3E6CC; }
+.ss-meter .seg.part { background: linear-gradient(90deg, var(--butter) 50%, #F3E6CC 50%); }
+.ss-meter .seg.on { background: var(--butter); }
+.ss-meter .seg.full { background: var(--berry); }
+.ss-meter-badge { width: 22px; height: 22px; flex: none; border-radius: 50%; background: #C2412D; border: 2px solid var(--ink); color: #fff; font: 700 14px/18px 'Fredoka', sans-serif; text-align: center; }
+.ss-badge { animation: pop 260ms ease-out; }
